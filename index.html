@@ -132,6 +132,78 @@ a{color:inherit}
 @media (max-width:1100px){.agents{grid-template-columns:repeat(2,1fr)}.top{flex-direction:column;align-items:flex-start}.kpis{justify-content:flex-start}
  .cols,.row{grid-template-columns:56px minmax(180px,2fr) 120px 220px 90px 56px 110px}.hide-md{display:none!important}}
 @media (max-width:760px){.agents{grid-template-columns:1fr}.cols,.row{grid-template-columns:48px 1fr 50px 100px}.hide-sm{display:none!important}.wrap{padding:14px}.dots span{font-size:0;gap:0;justify-content:center}}
+
+/* Client Health */
+:root{--amberH:#b45309;--amberHbg:#fef3c7;--red:#b91c1c;--redbg:#fee2e2;--yellowDot:#d99a2b}
+.vtabs{display:flex;gap:4px;padding:4px;background:var(--stone);border:1px solid var(--line);border-radius:12px;margin-left:6px}
+.vtab{font:inherit;font-size:13px;font-weight:600;border:0;background:transparent;color:var(--muted);border-radius:9px;padding:7px 14px;cursor:pointer;text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;gap:7px}
+.vtab:hover{color:var(--ink)}
+.vtab[aria-selected=true]{background:var(--forest);color:#f4efe3;box-shadow:0 1px 2px rgba(10,52,41,.2)}
+.vtab .dot{width:8px;height:8px;border-radius:50%;background:linear-gradient(90deg,var(--em) 0 50%,var(--yellowDot) 50% 80%,var(--red) 80%)}
+[hidden]{display:none!important}
+.simnote{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:600;color:var(--forest);background:var(--mint);border:1px solid #cfe7da;border-radius:99px;padding:5px 11px;margin-top:10px}
+.simnote i{width:7px;height:7px;border-radius:50%;background:var(--em)}
+.hkpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:14px}
+.hk{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.hk .k{display:block;font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.hk .v{display:block;font-family:'Zodiak',serif;font-size:28px;color:var(--forest);line-height:1.15;margin-top:4px}
+.hk .s{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+.hk.green .v{color:var(--em)} .hk.yellow .v{color:var(--amberH)} .hk.red .v{color:var(--red)}
+.hk .k i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.hk.green .k i{background:var(--em)} .hk.yellow .k i{background:var(--yellowDot)} .hk.red .k i{background:var(--red)}
+.hmodel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px 16px;margin-bottom:22px}
+.hmodel .top2{display:flex;justify-content:space-between;gap:14px;align-items:baseline;flex-wrap:wrap;margin-bottom:10px}
+.hmodel .top2 b{font-size:13px;font-weight:600}
+.hmodel .top2 span{font-size:12px;color:var(--muted)}
+.hbar{display:flex;height:14px;border-radius:99px;overflow:hidden;background:var(--stone);gap:2px}
+.hbar span{display:block;height:100%}
+.hbar .g{background:var(--em)} .hbar .y{background:var(--yellowDot)} .hbar .r{background:var(--red)}
+.hlegend{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px;font-size:12px;color:var(--muted)}
+.hlegend b{color:var(--ink);font-weight:600}
+.hlegend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.hcols,.hrow{display:grid;grid-template-columns:64px minmax(220px,2fr) 140px 210px 92px 104px minmax(220px,2.2fr) 116px;align-items:center;gap:10px;padding:0 22px}
+.hcols{height:38px;background:var(--paper2);border-bottom:1px solid var(--line);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.hrow{height:52px;border-bottom:1px solid var(--line);cursor:pointer;font-size:13.5px}
+.hrow:hover{background:var(--mint)} .hrow.sel{background:var(--mint2)}
+.hrow .idx{font-variant-numeric:tabular-nums;color:var(--muted);font-size:12px}
+.hb{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:99px;padding:4px 10px}
+.hb i{width:8px;height:8px;border-radius:50%}
+.hb b{font-weight:700;letter-spacing:0;font-variant-numeric:tabular-nums;opacity:.9}
+.hb.green{background:var(--mint2);color:var(--em2)} .hb.green i{background:var(--em)}
+.hb.yellow{background:var(--amberHbg);color:var(--amberH)} .hb.yellow i{background:var(--yellowDot)}
+.hb.red{background:var(--redbg);color:var(--red)} .hb.red i{background:var(--red)}
+.bf{display:flex;gap:10px;font-size:12.5px;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
+.bf span{display:inline-flex;align-items:baseline;gap:3px}
+.bf small{font-size:10px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.lt{font-variant-numeric:tabular-nums;font-weight:600}
+.bill{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:3px 9px}
+.bill.cur{background:var(--mint);color:var(--em2);border:1px solid #cfe7da}
+.bill.pd{background:var(--red);color:#fff}
+.why{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hrow .open{justify-self:end}
+.hsort{font:inherit;font-size:12.5px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 10px;cursor:pointer}
+.hpill i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.hpill.g i{background:var(--em)} .hpill.y i{background:var(--yellowDot)} .hpill.r i,.hpill.pd i{background:var(--red)}
+.sig{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.sig div{background:var(--mint);border-radius:10px;padding:10px 12px}
+.sig b{display:block;font-family:'Zodiak',serif;font-weight:400;font-size:22px;color:var(--forest)}
+.sig span{font-size:11px;color:var(--muted)}
+.sig.yellow div{background:#fffbeb} .sig.yellow b{color:var(--amberH)}
+.sig.red div{background:#fef2f2} .sig.red b{color:var(--red)}
+.alog{display:flex;flex-direction:column}
+.ai{display:grid;grid-template-columns:26px 1fr;gap:10px;position:relative;padding-bottom:14px}
+.ai:not(:last-child)::before{content:"";position:absolute;left:12px;top:26px;bottom:0;width:2px;background:var(--line)}
+.ai .ic{width:26px;height:26px;border-radius:50%;background:var(--mint2);color:var(--forest);font-size:9px;font-weight:700;display:grid;place-items:center;letter-spacing:.02em}
+.ai .ic.billing{background:var(--redbg);color:var(--red)}
+.ai b{display:block;font-size:13px;font-weight:600;line-height:1.35}
+.ai small{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+.scorebox{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.scorebox .num{font-family:'Zodiak',serif;font-size:40px;line-height:1;color:var(--forest)}
+.scorebox.yellow .num{color:var(--amberH)} .scorebox.red .num{color:var(--red)}
+.scorebox .lbl{font-size:11px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+.scorebox .why2{font-size:13px;margin-top:4px}
+@media (max-width:1100px){.hkpis{grid-template-columns:repeat(3,1fr)}.hcols,.hrow{grid-template-columns:56px minmax(180px,2fr) 130px 120px 100px 110px}.hm-md{display:none!important}.top .l{flex-wrap:wrap}}
+@media (max-width:760px){.hkpis{grid-template-columns:repeat(2,1fr)}.hcols,.hrow{grid-template-columns:48px 1fr 110px}.hm-sm{display:none!important}.vtabs{margin-left:0}}
 </style>
 </head>
 <body>
@@ -141,6 +213,10 @@ a{color:inherit}
     <a href="https://irdept.app" target="_blank" rel="noopener"><img class="lock" src="previews/assets/irdept-lockup-dark.svg" alt="IR Dept" /></a>
     <span class="div"></span>
     <div class="crumb">Control Center <i>/</i> Onboarding Switchboard</div>
+    <nav class="vtabs" role="tablist" aria-label="Control Center views">
+      <a class="vtab" id="tabSwitch" role="tab" href="#switchboard" aria-selected="true" aria-controls="viewSwitch">Switchboard</a>
+      <a class="vtab" id="tabHealth" role="tab" href="#health" aria-selected="false" aria-controls="viewHealth"><span class="dot" aria-hidden="true"></span>Client Health</a>
+    </nav>
   </div>
   <div class="kpis">
     <div class="kpi"><span class="k">Issuers</span><span class="v">1,010 Issuers</span><span class="s">10 Private Previews + 1,000 Scale Simulation</span></div>
@@ -151,6 +227,7 @@ a{color:inherit}
 </header>
 
 <main class="wrap">
+<div id="viewSwitch" role="tabpanel" aria-labelledby="tabSwitch">
   <section class="agents" aria-label="Five agent pipeline">
     <div class="ag"><div class="h"><span class="num">1</span><h3>Prospect Agent</h3><span class="st">READY</span></div><p>Sourcing and outreach</p><div class="chips"><span>SEC EDGAR</span><span>Global Exchanges</span><span>Partner Feeds</span><span>irdept.app</span></div></div>
     <div class="ag"><div class="h"><span class="num">2</span><h3>Draft Agent</h3><span class="st">READY</span></div><p>Builds the preview, badged D</p><div class="chips"><span>Site Builder</span><span>Brand Kit</span><span>Edge Preview</span></div></div>
@@ -194,6 +271,67 @@ a{color:inherit}
       <div>Click any row to inspect its agent timeline, costs and QA. Scroll to move from #0001 to #1010. <a href="directory.html">Site directory</a> &#183; <a href="previews/index.html">Private preview hub</a></div>
     </div>
   </section>
+</div>
+
+<div id="viewHealth" role="tabpanel" aria-labelledby="tabHealth" hidden>
+  <section class="board" style="margin-bottom:16px;border:0;background:transparent;overflow:visible">
+    <div class="bh" style="padding:0 2px 14px">
+      <div><div class="eyebrow">IR Dept Control Center</div><h1>Client Health</h1>
+        <div class="simnote"><i></i>Simulated 21-day health telemetry across 1,010 issuers</div></div>
+      <div class="stats">
+        <div><b>21 days</b><span>Rolling window</span></div>
+        <div><b>4</b><span>Signals scored</span></div>
+      </div>
+    </div>
+  </section>
+  <div class="hkpis" id="hkpis">
+    <div class="hk"><span class="k">Total Issuers</span><span class="v" id="hTotal">1,010</span><span class="s">10 Private Previews + 1,000 Scale Simulation</span></div>
+    <div class="hk green"><span class="k"><i></i>Green</span><span class="v" id="hGreen">0</span><span class="s" id="hGreenS">Healthy, engaged, billing current</span></div>
+    <div class="hk yellow"><span class="k"><i></i>Yellow</span><span class="v" id="hYellow">0</span><span class="s" id="hYellowS">Quiet or watch, billing current</span></div>
+    <div class="hk red"><span class="k"><i></i>Red</span><span class="v" id="hRed">0</span><span class="s" id="hRedS">At risk</span></div>
+    <div class="hk"><span class="k">21-Day Back-and-Forth Interactions</span><span class="v" id="hInter">0</span><span class="s">Emails, portal logins and client requests</span></div>
+    <div class="hk"><span class="k">Median Response Time</span><span class="v" id="hResp">0</span><span class="s">Agent first reply to client</span></div>
+  </div>
+  <div class="hmodel">
+    <div class="top2"><b>Health across all 1,010 issuers</b><span>Green: active engagement and current billing &#183; Yellow: low activity or aging open request &#183; Red: silent 15 to 21 days, or any past-due payment</span></div>
+    <div class="hbar" id="hbar" role="img" aria-label="Health distribution"><span class="g"></span><span class="y"></span><span class="r"></span></div>
+    <div class="hlegend" id="hlegend"></div>
+  </div>
+  <section class="board">
+    <div class="tools" style="padding-top:16px">
+      <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="hq" type="search" placeholder="Search by company, ticker, or #..." autocomplete="off" aria-label="Search client health" /></label>
+      <div class="pills" id="hpills" role="group" aria-label="Health filters">
+        <button class="pill" data-hf="all" aria-pressed="true">All (1,010)</button>
+        <button class="pill hpill g" data-hf="green" aria-pressed="false"><i></i>Green (0)</button>
+        <button class="pill hpill y" data-hf="yellow" aria-pressed="false"><i></i>Yellow (0)</button>
+        <button class="pill hpill r" data-hf="red" aria-pressed="false"><i></i>Red (0)</button>
+        <button class="pill hpill pd" data-hf="pastdue" aria-pressed="false"><i></i>Past Due (0)</button>
+        <button class="pill" data-hf="follow" aria-pressed="false">Needs Follow-Up (0)</button>
+      </div>
+      <label style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)">Sort
+        <select class="hsort" id="hsort" aria-label="Sort client health">
+          <option value="default">Default #0001 to #1010</option>
+          <option value="low">Lowest Health Score first</option>
+          <option value="high">Highest Health Score first</option>
+          <option value="recent">Most Recent Activity</option>
+          <option value="pastdue">Past Due first</option>
+        </select></label>
+      <div class="count" id="hcount">Showing 1,010 of 1,010 issuers</div>
+    </div>
+    <div class="hcols">
+      <div>#</div><div>Issuer</div><div>Health</div><div class="hm-md">21D Back &amp; Forth</div><div class="hm-sm">Last Touch</div><div class="hm-sm">Billing</div><div class="hm-md">Reason / Signal</div><div style="text-align:right" class="hm-sm">Site</div>
+    </div>
+    <div class="scroller" id="hscroller" tabindex="0" aria-label="Client health rows">
+      <div class="spacer" id="hspacer"><div class="rows" id="hrows"></div></div>
+      <div class="empty" id="hempty" hidden>No issuers match this search.</div>
+    </div>
+    <div class="foot">
+      <div class="legend"><span><i class="d g"></i>Green: healthy</span><span><i class="d" style="background:var(--yellowDot)"></i>Yellow: quiet / watch</span><span><i class="d" style="background:var(--red)"></i>Red: at risk or past due</span></div>
+      <div>Click any row to see its 21-day signals and recent back-and-forth. Simulated telemetry, standalone demo. <a href="directory.html">Site directory</a></div>
+    </div>
+  </section>
+</div>
 </main>
 
 <div class="scrim" id="scrim"></div>
@@ -341,6 +479,199 @@ fetch('switchboard/issuers.json').then(r=>r.json()).then(data=>{
   const m=/^#issuer-(\d{4})$/.exec(location.hash); if(m) openDrawer(+m[1]);
   window.__switchboardReady=true;
 }).catch(err=>{ $('empty').hidden=false; $('empty').textContent='Could not load issuer data.'; console.error(err); });
+})();
+</script>
+
+<script>
+(function(){
+const ROW=52, BUF=8;
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(4,'0');
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=n=>Number(n).toLocaleString('en-US');
+const pct=(a,b)=>(100*a/b).toFixed(1)+'%';
+let ISS=[], H=[], ROWS=[], VIEW=[], filter='all', query='', sort='default', hsel=null, view='switchboard', loaded=null, pendingHash=null;
+const scroller=$('hscroller'), rowsEl=$('hrows'), spacer=$('hspacer');
+const drawer=$('drawer'), scrim=$('scrim');
+const BAND={green:'Green',yellow:'Yellow',red:'Red'};
+const KIND={email:'EM',agent:'AI',login:'IN',updates:'UP',news:'NW',phone:'PH',billing:'$'};
+
+function touch(d){ return d===0?'Today':d+'d'; }
+function resp(s){ return Math.floor(s/60)+'m '+String(s%60).padStart(2,'0')+'s'; }
+function hay(r){ if(!r._hh){ r._hh=[r.name,r.ticker,r.exchange,r.sector,r.slug,'#'+pad(r.n),pad(r.n)].join(' ').toLowerCase(); } return r._hh; }
+
+function load(){
+  if(loaded) return loaded;
+  loaded=Promise.all([fetch('switchboard/issuers.json').then(r=>r.json()), fetch('switchboard/health.json').then(r=>r.json())]).then(([iss,h])=>{
+    ISS=iss; const byN={}; h.forEach(x=>byN[x.n]=x);
+    ROWS=iss.map(r=>Object.assign({}, r, byN[r.n]));
+    H=h; summary(); apply();
+    window.__healthReady=true;
+  }).catch(err=>{ $('hempty').hidden=false; $('hempty').textContent='Could not load client health data.'; console.error(err); });
+  return loaded;
+}
+
+function summary(){
+  const t=ROWS.length;
+  const g=ROWS.filter(r=>r.health_band==='green').length, y=ROWS.filter(r=>r.health_band==='yellow').length, rd=ROWS.filter(r=>r.health_band==='red').length;
+  const pd=ROWS.filter(r=>r.billing_status==='Past Due').length, fu=ROWS.filter(r=>r.needs_follow_up).length;
+  const inter=ROWS.reduce((a,r)=>a+r.emails_21d+r.portal_logins_21d+r.requests_21d,0);
+  const rs=ROWS.map(r=>r.response_seconds).sort((a,b)=>a-b);
+  const med=t%2?rs[(t-1)/2]:(rs[t/2-1]+rs[t/2])/2;
+  $('hTotal').textContent=fmt(t);
+  $('hGreen').textContent=fmt(g); $('hGreenS').textContent=pct(g,t)+' of issuers, engaged and current';
+  $('hYellow').textContent=fmt(y); $('hYellowS').textContent=pct(y,t)+' of issuers, quiet or watch';
+  $('hRed').textContent=fmt(rd); $('hRedS').textContent=pct(rd,t)+' of issuers, '+pd+' Past Due auto-flagged';
+  $('hInter').textContent=fmt(inter);
+  $('hResp').textContent=resp(Math.round(med));
+  const segs=$('hbar').children; segs[0].style.width=(100*g/t)+'%'; segs[1].style.width=(100*y/t)+'%'; segs[2].style.width=(100*rd/t)+'%';
+  $('hlegend').innerHTML='<span><i style="background:var(--em)"></i><b>Green '+fmt(g)+'</b> ('+pct(g,t)+')</span>'
+    +'<span><i style="background:var(--yellowDot)"></i><b>Yellow '+fmt(y)+'</b> ('+pct(y,t)+')</span>'
+    +'<span><i style="background:var(--red)"></i><b>Red '+fmt(rd)+'</b> ('+pct(rd,t)+'), including '+pd+' Past Due</span>';
+  const pills=$('hpills').children;
+  pills[0].textContent='All ('+fmt(t)+')';
+  pills[1].innerHTML='<i></i>Green ('+fmt(g)+')';
+  pills[2].innerHTML='<i></i>Yellow ('+fmt(y)+')';
+  pills[3].innerHTML='<i></i>Red ('+fmt(rd)+')';
+  pills[4].innerHTML='<i></i>Past Due ('+fmt(pd)+')';
+  pills[5].textContent='Needs Follow-Up ('+fmt(fu)+')';
+}
+
+function apply(){
+  const q=query.trim().toLowerCase().replace(/^#/,'');
+  VIEW=ROWS.filter(r=>{
+    if(filter==='green'&&r.health_band!=='green')return false;
+    if(filter==='yellow'&&r.health_band!=='yellow')return false;
+    if(filter==='red'&&r.health_band!=='red')return false;
+    if(filter==='pastdue'&&r.billing_status!=='Past Due')return false;
+    if(filter==='follow'&&!r.needs_follow_up)return false;
+    if(!q)return true;
+    if(/^\d{1,4}$/.test(q)) return r.n===parseInt(q,10);
+    return q.split(/\s+/).every(t=>hay(r).includes(t));
+  });
+  const pdd=r=>r.billing_status==='Past Due'?0:1;
+  if(sort==='low') VIEW.sort((a,b)=>a.health_score-b.health_score||a.n-b.n);
+  else if(sort==='high') VIEW.sort((a,b)=>b.health_score-a.health_score||a.n-b.n);
+  else if(sort==='recent') VIEW.sort((a,b)=>a.last_touch_days-b.last_touch_days||b.health_score-a.health_score||a.n-b.n);
+  else if(sort==='pastdue') VIEW.sort((a,b)=>pdd(a)-pdd(b)||a.health_score-b.health_score||a.n-b.n);
+  else VIEW.sort((a,b)=>a.n-b.n);
+  spacer.style.height=(VIEW.length*ROW)+'px';
+  $('hempty').hidden=VIEW.length>0;
+  $('hcount').textContent='Showing '+fmt(VIEW.length)+' of '+fmt(ROWS.length)+' issuers';
+  scroller.scrollTop=0;
+  render(true);
+}
+
+function rowHtml(r){
+  return '<div class="hrow'+(hsel===r.n?' sel':'')+'" data-n="'+r.n+'" role="button" tabindex="-1">'
+   +'<div class="idx">#'+pad(r.n)+'</div>'
+   +'<div class="iss"><span class="nm">'+esc(r.name)+'</span>'+(r.ticker?'<span class="tk">'+esc(r.exchange)+': '+esc(r.ticker)+'</span>':'')
+     +'<span class="tag'+(r.kind==='sim'?' sim':'')+'">'+esc(r.tag)+'</span></div>'
+   +'<div><span class="hb '+r.health_band+'"><i></i>'+BAND[r.health_band]+' <b>'+r.health_score+'</b></span></div>'
+   +'<div class="bf hm-md"><span>'+r.emails_21d+' <small>emails</small></span><span>'+r.portal_logins_21d+' <small>logins</small></span><span>'+r.requests_21d+' <small>requests</small></span></div>'
+   +'<div class="lt hm-sm">'+touch(r.last_touch_days)+'</div>'
+   +'<div class="hm-sm"><span class="bill '+(r.billing_status==='Past Due'?'pd':'cur')+'">'+esc(r.billing_status)+'</span></div>'
+   +'<div class="why hm-md" title="'+esc(r.health_reason)+'">'+esc(r.health_reason)+'</div>'
+   +'<div class="hm-sm" style="text-align:right"><a class="open" href="'+esc(r.url)+'" target="_blank" rel="noopener">Open Site &rarr;</a></div>'
+   +'</div>';
+}
+let lastStart=-1,lastLen=-1;
+function render(force){
+  if(view!=='health')return;
+  const top=scroller.scrollTop, h=scroller.clientHeight||600;
+  const start=Math.max(0,Math.floor(top/ROW)-BUF), end=Math.min(VIEW.length,Math.ceil((top+h)/ROW)+BUF);
+  if(!force&&start===lastStart&&VIEW.length===lastLen)return;
+  lastStart=start; lastLen=VIEW.length;
+  let html='';
+  for(let i=start;i<end;i++) html+=rowHtml(VIEW[i]);
+  rowsEl.style.transform='translateY('+(start*ROW)+'px)';
+  rowsEl.innerHTML=html;
+}
+let ticking=false;
+scroller.addEventListener('scroll',()=>{ if(!ticking){ticking=true;requestAnimationFrame(()=>{ticking=false;render();});} },{passive:true});
+window.addEventListener('resize',()=>render(true));
+rowsEl.addEventListener('click',e=>{
+  if(e.target.closest('a.open'))return;
+  const row=e.target.closest('.hrow'); if(row) openHealth(+row.dataset.n);
+});
+$('hq').addEventListener('input',e=>{query=e.target.value;apply();});
+$('hsort').addEventListener('change',e=>{sort=e.target.value;apply();});
+$('hpills').addEventListener('click',e=>{
+  const b=e.target.closest('.pill'); if(!b)return;
+  filter=b.dataset.hf;
+  [...$('hpills').children].forEach(p=>p.setAttribute('aria-pressed',p===b?'true':'false'));
+  apply();
+});
+
+function healthDrawerHtml(r){
+  const b=r.health_band;
+  const log=r.recent_activity.map(a=>'<div class="ai"><span class="ic'+(a.kind==='billing'?' billing':'')+'">'+esc(KIND[a.kind]||'')+'</span><div><b>'+esc(a.title)+'</b><small>'+esc(a.when)+' &#183; '+esc(a.by)+'</small></div></div>').join('');
+  const idx=ROWS.findIndex(x=>x.n===r.n);
+  return '<div class="dh"><div><div class="eyebrow">#'+pad(r.n)+' &#183; Client Health &#183; '+esc(r.tag)+'</div><h2 id="dName">'+esc(r.name)+'</h2>'
+    +'<div class="meta">'+(r.ticker?esc(r.exchange)+': '+esc(r.ticker)+' &#183; ':'')+esc(r.sector)+'</div></div>'
+    +'<button class="x" id="hdClose" aria-label="Close">&times;</button></div>'
+    +'<div class="db">'
+    +'<div class="scorebox '+b+'"><div><div class="lbl">Health Score</div><div class="num">'+r.health_score+'</div></div>'
+      +'<div style="flex:1"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="hb '+b+'"><i></i>'+BAND[b]+'</span><span class="bill '+(r.billing_status==='Past Due'?'pd':'cur')+'">'+esc(r.billing_status)+'</span></div>'
+      +'<div class="why2">'+esc(r.health_reason)+'</div></div></div>'
+    +'<a class="big" href="'+esc(r.url)+'" target="_blank" rel="noopener">Open Live IR Site &rarr;</a>'
+    +'<div class="card"><h4>21-Day Signal Breakdown</h4><div class="sig '+b+'">'
+      +'<div><b>'+r.emails_21d+'</b><span>Emails / back-and-forth</span></div>'
+      +'<div><b>'+r.portal_logins_21d+'</b><span>Portal logins</span></div>'
+      +'<div><b>'+r.requests_21d+'</b><span>Client requests'+(r.open_requests?', '+r.open_requests+' open':'')+'</span></div>'
+      +'<div><b>'+touch(r.last_touch_days)+'</b><span>Last touch</span></div>'
+    +'</div><div class="kv" style="margin-top:8px"><span>Agent response time</span><span>'+resp(r.response_seconds)+'</span></div>'
+    +'<div class="kv"><span>Billing status</span><span class="st">'+esc(r.billing_status)+'</span></div></div>'
+    +'<div class="card"><h4>Recent Back-and-Forth Activity Log</h4><div class="alog">'+log+'</div></div>'
+    +'<div class="card"><h4>Telemetry</h4><div style="font-size:12.5px;color:var(--muted)">Simulated 21-day health telemetry for this '+(r.kind==='preview'?'real private preview':'scale simulation issuer')+'. Scored the way IR Dept Client Health scores clients: email activity, portal logins, client requests and payment status over a rolling 21-day window.</div></div>'
+    +'<div class="nav"><button id="hdPrev">&larr; Previous issuer</button><button id="hdNext">Next issuer &rarr;</button></div>'
+    +'</div>';
+}
+function openHealth(n){
+  const r=ROWS.find(x=>x.n===n); if(!r)return; hsel=n;
+  drawer.innerHTML=healthDrawerHtml(r); drawer.scrollTop=0; drawer.classList.add('on'); drawer.setAttribute('aria-hidden','false'); scrim.classList.add('on');
+  const i=VIEW.findIndex(x=>x.n===n);
+  $('hdClose').onclick=closeHealth;
+  $('hdPrev').onclick=()=>{ if(i>0) openHealth(VIEW[i-1].n); else if(i<0) openHealth(n); };
+  $('hdNext').onclick=()=>{ if(i>=0&&i<VIEW.length-1) openHealth(VIEW[i+1].n); };
+  render(true);
+  if(history.replaceState) history.replaceState(null,'','#health-'+pad(n));
+}
+function closeHealth(){
+  drawer.classList.remove('on'); drawer.setAttribute('aria-hidden','true'); scrim.classList.remove('on'); hsel=null; render(true);
+  if(history.replaceState) history.replaceState(null,'','#health');
+}
+function hideDrawer(){ drawer.classList.remove('on'); drawer.setAttribute('aria-hidden','true'); scrim.classList.remove('on'); hsel=null; }
+
+function setView(v){
+  if(v===view) return;
+  view=v;
+  const health=v==='health';
+  $('viewSwitch').hidden=health;
+  const ag=document.querySelector('.agents'); if(ag) ag.hidden=health;
+  $('viewHealth').hidden=!health;
+  $('tabSwitch').setAttribute('aria-selected',health?'false':'true');
+  $('tabHealth').setAttribute('aria-selected',health?'true':'false');
+  const crumb=document.querySelector('.crumb'); if(crumb) crumb.innerHTML='Control Center <i>/</i> '+(health?'Client Health':'Onboarding Switchboard');
+  document.title=health?'IR Dept Control Center | Client Health':'IR Dept Control Center | Onboarding Switchboard';
+  hideDrawer();
+}
+
+function route(){
+  const h=location.hash||'';
+  let m;
+  if(h==='#health'){ setView('health'); hideDrawer(); load().then(()=>render(true)); }
+  else if((m=/^#health-(\d{4})$/.exec(h))){ setView('health'); const n=+m[1]; load().then(()=>openHealth(n)); }
+  else if(h==='#switchboard'||h===''){ setView('switchboard'); }
+  else if((m=/^#issuer-(\d{4})$/.exec(h))){ setView('switchboard'); }
+}
+window.addEventListener('hashchange',route);
+
+// Keep the shared drawer and scrim in Client Health mode when that tab is active.
+scrim.addEventListener('click',e=>{ if(view==='health'){ e.stopImmediatePropagation(); closeHealth(); } },true);
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&view==='health'&&drawer.classList.contains('on')){ e.stopImmediatePropagation(); closeHealth(); } },true);
+
+route();
 })();
 </script>
 </body>
