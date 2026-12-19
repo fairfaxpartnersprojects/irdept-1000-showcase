@@ -56,7 +56,8 @@ a{color:inherit}
 .pill:hover{background:var(--paper2)}
 .pill[aria-pressed=true]{background:var(--forest);border-color:var(--forest);color:#f4efe3}
 .count{font-size:12.5px;color:var(--muted);white-space:nowrap;margin-left:auto}
-.cols,.row{display:grid;grid-template-columns:64px minmax(230px,2.2fr) minmax(150px,1.4fr) 130px 250px 100px 64px 120px;align-items:center;gap:10px;padding:0 22px}
+.cols,.row{display:grid;grid-template-columns:60px minmax(200px,2fr) minmax(120px,1fr) 128px 440px 88px 52px 112px;align-items:center;gap:10px;padding:0 22px}
+@media (min-width:1101px) and (max-width:1320px){#viewSwitch .cols,#viewSwitch .row{grid-template-columns:56px minmax(200px,2fr) 124px 440px 52px 112px}#viewSwitch .src,#viewSwitch .cost,#viewSwitch .cols .src-col,#viewSwitch .cols .cost-col{display:none!important}}
 .cols{height:38px;background:var(--paper2);border-bottom:1px solid var(--line);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .cols .r,.row .r{text-align:right}
 .scroller{height:calc(100vh - 120px);min-height:480px;overflow:auto;position:relative;background:var(--card)}
@@ -130,6 +131,31 @@ a{color:inherit}
 @media (max-width:1100px){.agents{grid-template-columns:repeat(2,1fr)}.top{flex-direction:column;align-items:flex-start}.kpis{justify-content:flex-start}
  .cols,.row{grid-template-columns:56px minmax(180px,2fr) 120px 220px 90px 56px 110px}.hide-md{display:none!important}}
 @media (max-width:760px){.agents{grid-template-columns:1fr}.cols,.row{grid-template-columns:48px 1fr 50px 100px}.hide-sm{display:none!important}.wrap{padding:14px}.dots span{font-size:0;gap:0;justify-content:center}}
+
+/* Connection progress pills (bird's-eye) */
+.cpills{display:flex;gap:4px;align-items:center;min-width:0;flex-wrap:nowrap}
+.cp{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:600;letter-spacing:.01em;line-height:1;border-radius:99px;padding:4px 7px 4px 5px;white-space:nowrap;border:1px solid transparent;font-variant-numeric:tabular-nums}
+.cp i{width:12px;height:12px;border-radius:50%;display:inline-grid;place-items:center;flex:none;font-style:normal;font-size:8px;font-weight:700;color:#fff}
+.cp.g{background:var(--mint);border-color:#cfe7da;color:var(--forest)}
+.cp.g i{background:var(--em)}
+.cp.g i::before{content:"\\2713"}
+.cp.a{background:var(--amberbg);border-color:#ecd9b0;color:var(--amber)}
+.cp.a i{background:#d99a2b}
+.cp.a i::before{content:"" ;width:5px;height:5px;border-radius:50%;background:#fff;display:block}
+.cp.h{background:var(--paper2);border-color:var(--line);color:var(--muted)}
+.cp.h i{background:transparent;border:1.5px solid var(--hollow)}
+.d.ck{width:12px;height:12px;display:inline-grid;place-items:center;color:#fff;font-size:8px;font-weight:700}
+.d.ck::before{content:"\\2713"}
+/* Drawer connection rows */
+.sw{display:grid;grid-template-columns:minmax(92px,auto) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:13px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.sw:last-child{border-bottom:0}
+.sw .lab{color:var(--muted);font-weight:500}
+.sw .val{color:var(--ink);font-weight:600;min-width:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.sw .val small{display:block;font-weight:500;font-size:11px;color:var(--muted);margin-top:1px}
+.sw .st{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:12px;white-space:nowrap;border-radius:99px;padding:3px 8px}
+.sw .st.ok{background:var(--mint);color:var(--forest)}
+.sw .st.warn{background:var(--amberbg);color:var(--amber)}
+@media (max-width:420px){.sw{grid-template-columns:minmax(0,1fr) auto;row-gap:2px}.sw .lab{grid-column:1;grid-row:1}.sw .val{grid-column:1;grid-row:2}.sw .st{grid-column:2;grid-row:1 / span 2}}
 
 /* Client Health */
 :root{--amberH:#b45309;--amberHbg:#fef3c7;--red:#b91c1c;--redbg:#fee2e2;--yellowDot:#d99a2b}
@@ -251,6 +277,103 @@ a{color:inherit}
  .cols,.row{grid-template-columns:52px minmax(0,2.4fr) 110px 44px 104px}
  .dots-col,.row .dots{display:none!important}
 }
+/* Switchboard connection pills: tablet and mobile put the 6 pills on a second sub-line */
+@media (max-width:1100px){
+ #viewSwitch .cols{display:none}
+ #viewSwitch .row{grid-template-columns:46px minmax(0,1fr) auto 36px 96px;grid-template-rows:auto auto;column-gap:8px;row-gap:5px;padding:8px 16px;height:80px;align-content:center}
+ #viewSwitch .row .idx{grid-column:1;grid-row:1}
+ #viewSwitch .row .iss{grid-column:2;grid-row:1}
+ #viewSwitch .row .stg{grid-column:3;grid-row:1;display:block!important}
+ #viewSwitch .row .grd{grid-column:4;grid-row:1}
+ #viewSwitch .row .site-col{grid-column:5;grid-row:1}
+ #viewSwitch .row .cpills{grid-column:2 / -1;grid-row:2;display:flex!important}
+ #viewSwitch .row .src,#viewSwitch .row .cost{display:none!important}
+}
+@media (max-width:760px){
+ #viewSwitch .row{grid-template-columns:40px minmax(0,1fr) 30px 80px;column-gap:6px;row-gap:6px;padding:7px 10px;height:88px}
+ #viewSwitch .row .stg{display:none!important}
+ #viewSwitch .row .grd{grid-column:3}
+ #viewSwitch .row .site-col{grid-column:4}
+ #viewSwitch .row .cpills{grid-column:1 / -1;gap:3px;justify-content:space-between}
+ #viewSwitch .row .cp{font-size:9.5px;padding:3px 5px 3px 4px;gap:3px}
+ #viewSwitch .row .cp i{width:10px;height:10px;font-size:7px}
+}
+@media (max-width:374px){
+ #viewSwitch .row .cp{font-size:9px;padding:3px 4px 3px 3px;gap:2px}
+ #viewSwitch .row .cpills{gap:2px}
+}
+/* Lead source tags */
+.ls{display:inline-block;font-size:10.5px;font-weight:600;letter-spacing:.02em;border-radius:99px;padding:3px 8px;white-space:nowrap;border:1px solid var(--line);background:var(--paper2);color:var(--ink);max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.ls.dm{background:var(--mint2);border-color:#bfe6cd;color:var(--forest)}
+.ls.sedar{background:#f1f7f4;border-color:#cfe7da;color:var(--em2)}
+.ls.edgar{background:#f4f1ea;border-color:#e3dccb;color:#6b5a33}
+.ls.tsxv{background:var(--stone);border-color:var(--line);color:var(--ink)}
+.ls.asx{background:#eef3f1;border-color:#d5e0db;color:var(--forest)}
+.ls.nw{background:#fbf3e2;border-color:#ecd9b0;color:var(--amber)}
+.iss .ls{display:none}
+.trail{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px}
+.trail span{font-size:11.5px;font-weight:600;border:1px solid var(--line);background:var(--paper2);border-radius:99px;padding:3px 9px;color:var(--ink)}
+.trail span.k{background:var(--mint2);border-color:#bfe6cd;color:var(--forest)}
+.trail i{font-style:normal;color:var(--muted);font-size:12px}
+.trail .gb{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:5px;font-family:'Zodiak',serif;font-size:10px;margin-left:4px;vertical-align:middle}
+/* Prospect Agent scoreboard */
+.pkpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:14px}
+.pk{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.pk .k{display:block;font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.pk .v{display:block;font-family:'Zodiak',serif;font-size:28px;color:var(--forest);line-height:1.15;margin-top:4px}
+.pk .s{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+.pgrid{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;margin-bottom:22px}
+.funnel{display:flex;flex-direction:column;gap:8px}
+.fstep{display:grid;grid-template-columns:190px minmax(0,1fr) 64px;gap:10px;align-items:center;font-size:12.5px}
+.fstep .fl{font-weight:600;display:flex;align-items:center;gap:7px}
+.fstep .fl .n{width:20px;height:20px;border-radius:50%;background:var(--em);color:#fff;font-size:10px;font-weight:700;display:grid;place-items:center;flex:none}
+.fstep .bar{height:16px;border-radius:99px;background:var(--stone);overflow:hidden}
+.fstep .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--forest),var(--em));border-radius:99px}
+.fstep .fv{text-align:right;font-weight:600;color:var(--forest);font-variant-numeric:tabular-nums}
+.fnote{font-size:12px;color:var(--muted);margin-top:12px;line-height:1.45}
+.srcbars{display:flex;flex-direction:column;gap:9px}
+.sb{display:grid;grid-template-columns:130px minmax(0,1fr) 78px;gap:10px;align-items:center;font-size:12.5px}
+.sb .bar{height:12px;border-radius:99px;background:var(--stone);overflow:hidden}
+.sb .bar i{display:block;height:100%;background:var(--em);border-radius:99px}
+.sb .sv{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+.sb .sv b{color:var(--ink)}
+.pcols,.prow{display:grid;grid-template-columns:64px minmax(220px,2.2fr) 160px 180px 120px minmax(170px,1.4fr) 56px 116px;align-items:center;gap:10px;padding:0 22px}
+.pcols{height:38px;background:var(--paper2);border-bottom:1px solid var(--line);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.pcols .r,.prow .r{text-align:right}
+.prow{height:52px;border-bottom:1px solid var(--line);cursor:pointer;font-size:13.5px}
+.prow:hover{background:var(--mint)} .prow.sel{background:var(--mint2)}
+.prow .idx{font-variant-numeric:tabular-nums;color:var(--muted);font-size:12px}
+.pstage{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:99px;padding:3px 9px;background:var(--mint2);color:var(--forest);white-space:nowrap}
+.dp{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--muted)}
+.dp .grade{width:22px;height:22px;font-size:13px;margin:0}
+.dp .grade.off{opacity:.35}
+.oreply{font-size:12.5px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.oreply small{color:var(--muted)}
+@media (max-width:1100px){.pkpis{grid-template-columns:repeat(3,1fr)}.pgrid{grid-template-columns:1fr}
+ .pcols,.prow{grid-template-columns:52px minmax(0,2fr) 140px 150px 96px 44px 104px;gap:8px;padding:0 16px}.pm-or{display:none!important}}
+@media (min-width:761px) and (max-width:960px){.pcols,.prow{grid-template-columns:52px minmax(0,2fr) 140px 96px 44px 104px}.pcols .pm-st,.prow .pm-st{display:none!important}}
+@media (max-width:1100px){.iss .ls{display:inline-block;font-size:10px;padding:2px 7px}}
+@media (max-width:760px){.pkpis{grid-template-columns:repeat(2,1fr)}.pk{padding:12px}.pk .v{font-size:24px}
+ .fstep{grid-template-columns:minmax(0,1fr) 52px;row-gap:4px}.fstep .bar{grid-column:1 / -1;grid-row:2}
+ .sb{grid-template-columns:112px minmax(0,1fr) 70px;gap:8px}
+ .pcols,.prow{grid-template-columns:40px minmax(0,1fr) 30px 80px;gap:6px;padding:0 10px}
+ .pm-md,.pm-sm{display:none!important}
+ .prow{height:64px}
+ .prow .iss .ls{display:inline-block}
+ .vtabs .vtab{font-size:12.5px;padding:9px 8px}
+}
+/* Three header tabs: keep KPI cards from overlapping the tabs on wide screens */
+@media (min-width:1101px) and (max-width:1560px){
+ .top{flex-wrap:wrap;row-gap:10px}
+ .top .l{flex:1 1 auto}
+ .kpis{width:100%;justify-content:flex-start}
+}
+.psub{display:none}
+@media (max-width:760px){
+ .prow .psub{display:block;max-width:100%;font-size:9.5px;font-weight:600;color:var(--forest);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .prow{height:80px}
+ .prow .iss{gap:2px}
+}
 </style>
 </head>
 <body>
@@ -260,6 +383,7 @@ a{color:inherit}
     <span class="div"></span>
     <div class="crumb">Control Center <i>/</i> Onboarding Switchboard</div>
     <nav class="vtabs" role="tablist" aria-label="Control Center views">
+      <button type="button" class="vtab" id="tabProspect" role="tab" aria-selected="false" aria-controls="viewProspect">Prospect Agent</button>
       <button type="button" class="vtab" id="tabSwitch" role="tab" aria-selected="true" aria-controls="viewSwitch">Switchboard</button>
       <button type="button" class="vtab" id="tabHealth" role="tab" aria-selected="false" aria-controls="viewHealth"><span class="dot" aria-hidden="true"></span>Client Health</button>
     </nav>
@@ -306,15 +430,53 @@ a{color:inherit}
       <div class="count" id="count">Showing 1,010 of 1,010 issuers</div>
     </div>
     <div class="cols">
-      <div>#</div><div>Issuer</div><div class="hide-md">Source</div><div class="hide-sm">Stage</div><div class="hide-sm dots-col">Site &#183; 24/7 Phone &#183; IR Inbox &#183; On-site Agent &#183; Newswire</div><div class="r hide-md">Build Cost</div><div class="r">Grade</div><div class="r site-col">Site</div>
+      <div>#</div><div>Issuer</div><div class="hide-md src-col">Lead Source</div><div class="hide-sm">Stage</div><div class="hide-sm dots-col">Connections: Site &#183; Phone &#183; Email &#183; Newswire &#183; Agent &#183; IR Dept</div><div class="r hide-md cost-col">Build Cost</div><div class="r">Grade</div><div class="r site-col">Site</div>
     </div>
     <div class="scroller" id="scroller" tabindex="0" aria-label="Issuer rows">
       <div class="spacer" id="spacer"><div class="rows" id="rows"></div></div>
       <div class="empty" id="empty" hidden>No issuers match this search.</div>
     </div>
     <div class="foot">
-      <div class="legend"><span><i class="d g"></i>Live</span><span><i class="d a"></i>Wiring in progress</span><span><i class="d h"></i>Not started</span></div>
+      <div class="legend"><span><i class="d g"></i>Live / Confirmed</span><span><i class="d a"></i>In progress / Flagged</span><span><i class="d h"></i>Not started</span></div>
       <div>Click any row to inspect its agent timeline, costs and QA. Scroll to move from #0001 to #1010. <a href="directory.html">Site directory</a> &#183; <a href="previews/index.html">Private preview hub</a></div>
+    </div>
+  </section>
+</div>
+
+<div id="viewProspect" role="tabpanel" aria-labelledby="tabProspect" hidden>
+  <section class="board" style="margin-bottom:16px;border:0;background:transparent;overflow:visible">
+    <div class="bh" style="padding:0 2px 14px">
+      <div><div class="eyebrow">IR Dept Control Center / Prospect Agent</div><h1>Prospect Agent Scoreboard</h1>
+        <div class="simnote"><i></i>Simulated prospecting telemetry feeding all 1,010 issuers</div></div>
+      <div class="stats">
+        <div><b>6</b><span>Lead sources</span></div>
+        <div><b>5</b><span>Funnel stages</span></div>
+      </div>
+    </div>
+  </section>
+  <div class="pkpis" id="pkpis"></div>
+  <div class="pgrid">
+    <div class="card"><h4>Prospecting Funnel into Onboarding</h4><div class="funnel" id="pfunnel"></div>
+      <div class="fnote">Prospect Agent sources the issuer, Draft Agent builds the preview badged D, Prospect Agent sends the preview, the issuer subscribes, and Onboarding Agent takes over with Build Agent and Inspector Agent through to P.</div></div>
+    <div class="card"><h4>Lead Source Breakdown</h4><div class="srcbars" id="psrc"></div></div>
+  </div>
+  <section class="board">
+    <div class="tools" style="padding-top:16px">
+      <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="pq" type="search" placeholder="Search by company, ticker, lead source, or #..." autocomplete="off" aria-label="Search prospects" /></label>
+      <div class="pills" id="ppills" role="group" aria-label="Lead source filters"></div>
+      <div class="count" id="pcount">Showing 1,010 of 1,010 issuers</div>
+    </div>
+    <div class="pcols">
+      <div>#</div><div>Issuer</div><div class="pm-md">Lead Source</div><div class="pm-md">Prospect Stage</div><div class="pm-sm">Draft Preview</div><div class="pm-md">Outreach / Reply</div><div class="r">Grade</div><div class="r site-col">Site</div>
+    </div>
+    <div class="scroller" id="pscroller" tabindex="0" aria-label="Prospect rows">
+      <div class="spacer" id="pspacer"><div class="rows" id="prows"></div></div>
+      <div class="empty" id="pempty" hidden>No issuers match this search.</div>
+    </div>
+    <div class="foot">
+      <div class="legend"><span><i class="d g"></i>Replied and subscribed</span><span><span class="grade D" style="width:18px;height:18px;font-size:11px;margin:0">D</span>Draft preview</span><span><span class="grade P" style="width:18px;height:18px;font-size:11px;margin:0">P</span>Live after Inspector QA</span></div>
+      <div>Click any row to open its issuer drawer on the Switchboard. Simulated prospecting telemetry, standalone demo.</div>
     </div>
   </section>
 </div>
@@ -386,7 +548,7 @@ a{color:inherit}
 <script>
 (function(){
 const BUF=8;
-const rowH=()=>window.matchMedia('(max-width:760px)').matches?60:52;
+const rowH=()=>window.matchMedia('(max-width:760px)').matches?88:(window.matchMedia('(max-width:1100px)').matches?80:52);
 const $=id=>document.getElementById(id);
 const pad=n=>String(n).padStart(4,'0');
 const cad=v=>'C$'+Number(v).toFixed(2);
@@ -394,6 +556,25 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;',
 let ALL=[], VIEW=[], filter='all', query='', sel=null;
 const scroller=$('scroller'), rowsEl=$('rows'), spacer=$('spacer');
 
+const LEADS=['DealMaker Close','SEDAR+ Filing','EDGAR Form D','TSX-V / CSE Feed','ASX / AIM Feed','Newswire Alert'];
+const LSCLS={'DealMaker Close':'dm','SEDAR+ Filing':'sedar','EDGAR Form D':'edgar','TSX-V / CSE Feed':'tsxv','ASX / AIM Feed':'asx','Newswire Alert':'nw'};
+function leadSource(r){
+  if(r._ls) return r._ls;
+  let v;
+  if(r.kind==='preview') v='DealMaker Close';
+  else {
+    const h=((r.n*2654435761)>>>0)%100, ex=r.exchange||'', nw=String(r.source||'').startsWith('Newswire feed');
+    if(h<9) v='DealMaker Close';
+    else if(nw && h<62) v='Newswire Alert';
+    else if(ex==='NASDAQ'||ex==='OTCQB') v=(h<80)?'EDGAR Form D':'Newswire Alert';
+    else if(ex==='TSX') v=(h<82)?'SEDAR+ Filing':'Newswire Alert';
+    else if(ex==='TSXV'||ex==='CSE') v=(h<84)?'TSX-V / CSE Feed':'SEDAR+ Filing';
+    else if(ex==='AIM'||ex==='ASX') v=(h<86)?'ASX / AIM Feed':'Newswire Alert';
+    else v='SEDAR+ Filing';
+  }
+  r._ls=v; return v;
+}
+function lsTag(r){ const v=leadSource(r); return '<span class="ls '+LSCLS[v]+'" title="Lead Source: '+esc(v)+'">'+esc(v)+'</span>'; }
 const stageCls=s=>s==='Live'?'live':(s==='Draft'?'draft':'qa');
 function hay(r){ if(!r._h){ r._h=[r.name,r.ticker,r.exchange,r.sector,r.slug,r.source,'#'+pad(r.n),pad(r.n),r.tag].join(' ').toLowerCase(); } return r._h; }
 
@@ -410,23 +591,43 @@ function apply(){
     return q.split(/\s+/).every(t=>hay(r).includes(t));
   });
   spacer.style.height=(VIEW.length*rowH())+'px';
+  lastStart=-1;
   $('empty').hidden=VIEW.length>0;
   $('count').textContent='Showing '+VIEW.length.toLocaleString('en-US')+' of 1,010 issuers';
   scroller.scrollTop=0;
   render();
 }
 
+const CONN=[['site','Site','Site'],['phone','Phone','24/7 Phone'],['email','Email','IR Email'],['wire','Newswire','Newswire'],['agent','Agent','Agent Trained'],['irdept','IR Dept','Connected to IR Dept']];
+function conn(r){
+  if(r.kind==='preview'||!r.checks){ const o={}; CONN.forEach(c=>o[c[0]]='g'); return o; }
+  const c=r.checks, q=r.qa||{};
+  return {
+    site:c.site_live_qa?'g':'a',
+    phone:c.phone_agent?'g':'a',
+    email:c.welcome_sla?'g':'a',
+    wire:c.newswire_stock?'g':'a',
+    agent:(q.agent===false)?'a':'g',
+    irdept:c.login_verified?'g':'a'
+  };
+}
+function pillsHtml(r){
+  const st=conn(r);
+  return '<div class="cpills" aria-label="Connection progress">'+CONN.map(c=>{
+    const v=st[c[0]], word=v==='g'?'Live / Confirmed':(v==='a'?'In progress / Flagged':'Not started');
+    return '<span class="cp '+v+'" title="'+esc(c[2]+': '+word)+'"><i aria-hidden="true"></i>'+c[1]+'</span>';
+  }).join('')+'</div>';
+}
 function rowHtml(r,i){
-  const dots=r.dots.map(d=>'<span><i class="d '+d+'"></i></span>').join('');
   return '<div class="row'+(sel===r.n?' sel':'')+'" data-n="'+r.n+'" data-i="'+i+'" role="button" tabindex="-1">'
    +'<div class="idx">#'+pad(r.n)+'</div>'
    +'<div class="iss"><span class="nm">'+esc(r.name)+'</span>'+(r.ticker?'<span class="tk">'+esc(r.exchange)+': '+esc(r.ticker)+'</span>':'')
-     +'<span class="tag'+(r.kind==='sim'?' sim':'')+'">'+esc(r.tag)+'</span><span class="msub">'+esc(r.tag)+(r.ticker?' &#183; '+esc(r.exchange)+': '+esc(r.ticker):'')+'</span></div>'
-   +'<div class="src hide-md">'+esc(r.source)+'</div>'
-   +'<div class="hide-sm"><span class="stage '+stageCls(r.stage)+'">'+esc(r.stage)+'</span></div>'
-   +'<div class="dots hide-sm">'+dots+'</div>'
+     +'<span class="tag'+(r.kind==='sim'?' sim':'')+'">'+esc(r.tag)+'</span><span class="msub">'+esc(r.tag)+(r.ticker?' &#183; '+esc(r.exchange)+': '+esc(r.ticker):'')+'</span>'+lsTag(r)+'</div>'
+   +'<div class="src hide-md">'+lsTag(r)+'</div>'
+   +'<div class="stg hide-sm"><span class="stage '+stageCls(r.stage)+'">'+esc(r.stage)+'</span></div>'
+   +pillsHtml(r)
    +'<div class="r cost hide-md">'+cad(r.cost)+'</div>'
-   +'<div class="r"><span class="grade '+r.grade+'">'+r.grade+'</span></div>'
+   +'<div class="r grd"><span class="grade '+r.grade+'">'+r.grade+'</span></div>'
    +'<div class="r site-col"><a class="open" href="'+esc(r.url)+'" target="_blank" rel="noopener">Live Site &rarr;</a></div>'
    +'</div>';
 }
@@ -443,7 +644,7 @@ function render(force){
 }
 let ticking=false;
 scroller.addEventListener('scroll',()=>{ if(!ticking){ticking=true;requestAnimationFrame(()=>{ticking=false;render();});} },{passive:true});
-window.addEventListener('resize',()=>render(true));
+window.addEventListener('resize',()=>{ spacer.style.height=(VIEW.length*rowH())+'px'; render(true); });
 
 rowsEl.addEventListener('click',e=>{
   if(e.target.closest('a.open'))return;
@@ -465,6 +666,36 @@ const AGENTS=[
  ['Build Agent','Live edits applied to bring the site to launch quality.'],
  ['Inspector Agent','Independent QA across five categories, grade flips to P.']
 ];
+function cleanDomain(r){
+  if(r.kind==='preview') return r.slug.replace(/[^a-z0-9-]/g,'')+'.example';
+  return r.slug.replace(/-\d{4}$/,'')+'.example';
+}
+function irPhone(r){
+  const pfx=['888','844','877','866'][r.n%4];
+  const x=String(100+((r.n*7919)%9900)).slice(-4).padStart(4,'0');
+  return '+1 ('+pfx+') 555-'+x;
+}
+function swRow(label,val,sub,ok,okTxt,badTxt){
+  return '<div class="sw"><span class="lab">'+label+'</span><span class="val">'+val+(sub?'<small>'+sub+'</small>':'')+'</span>'
+   +'<span class="st '+(ok?'ok':'warn')+'"><i class="d '+(ok?'g ck':'a')+'"></i>'+(ok?okTxt:badTxt)+'</span></div>';
+}
+function switchesHtml(r){
+  const prev=r.kind==='preview'||!r.checks;
+  const c=prev?{site_live_qa:true,phone_agent:true,login_verified:true,newswire_stock:true,welcome_sla:true,deck_hosted:true}:r.checks;
+  const q=r.qa||{};
+  const dom=cleanDomain(r);
+  const path=esc(r.url.replace(/index\.html$/,''));
+  const wire=prev?'DealMaker Feed':(r.newswire||'Not set');
+  return ''
+   +swRow('Site', esc(dom), (c.site_live_qa?'Live at ':'Preview at ')+path+(c.site_live_qa?'':' &#183; custom domain cutover on hold'), c.site_live_qa, 'Live', 'DNS cutover hold')
+   +swRow('Phone Number', irPhone(r), '24/7 IR phone line, answered by the IR agent (synthetic demo number)', c.phone_agent, 'Live', 'In progress')
+   +swRow('IR Email', 'ir@'+esc(dom), 'IR inbox monitored by the IR agent', c.welcome_sla, 'Live', 'In progress')
+   +swRow('Newswire', esc(wire), c.newswire_stock?'Feed mapped and smoke tested':'Feed schema not recognized, mapping pending', c.newswire_stock, 'Connected', 'Feed error')
+   +swRow('Agent Trained', q.agent===false?'Training incomplete':'Confirmed (filings, deck &amp; FAQ)', 'Issuer knowledge loaded for phone, email and on-site IR agent', q.agent!==false, 'Live', 'In progress')
+   +swRow('IR Dept Connected', c.login_verified?'Confirmed (portal &amp; CRM synced)':'Login pending', 'Client portal login and IR Dept CRM', c.login_verified, 'Live', 'Login pending')
+   +swRow('Investor Deck', c.deck_hosted?'Hosted &amp; verified':'Link flagged', c.deck_hosted?'Deck link checked by Inspector QA':'Deck link returned an error in automated QA', c.deck_hosted, 'Live', 'Link flagged')
+   +swRow('Welcome', c.welcome_sla?'Welcome sent, updates@ within SLA':'Welcome pending', '', c.welcome_sla, 'Live', 'In progress');
+}
 const SWITCH=[['site_live_qa','Site'],['phone_agent','24/7 Phone'],['login_verified','IR Inbox'],['newswire_stock','Newswire'],['deck_hosted','Investor Deck'],['welcome_sla','Welcome']];
 
 function drawerHtml(r){
@@ -477,12 +708,7 @@ function drawerHtml(r){
     if(k===3&&r.stage==='Draft'){txt='Fixes queued from Inspector QA findings.';}
     return '<div class="step'+(pending?' pending':'')+'"><span class="n">'+(k+1)+'</span><div><b>'+a[0]+'</b>'+badge+'<small>'+esc(txt)+'</small></div><div class="c">'+cad(r.steps[k])+'</div></div>';
   }).join('');
-  let checks;
-  if(r.kind==='preview'){
-    checks=['Site','24/7 Phone','IR Inbox','On-site Agent','Newswire'].map((s,k)=>'<div class="kv"><span>'+s+'</span><span class="st"><i class="d '+r.dots[k]+'"></i>Live</span></div>').join('');
-  } else {
-    checks=SWITCH.map(([k,l])=>{const ok=r.checks[k];return '<div class="kv"><span>'+l+'</span><span class="st"><i class="d '+(ok?'g':'a')+'"></i>'+(ok?'Live':'In progress')+'</span></div>';}).join('');
-  }
+  const checks=switchesHtml(r);
   let checksHtml;
   if(r.kind==='preview'){
     checksHtml='<div class="kv"><span>Desktop and mobile browser QA</span><span class="st"><i class="d g"></i>Passed</span></div><div class="kv"><span>Fonts, logos and imagery loaded</span><span class="st"><i class="d g"></i>Passed</span></div>';
@@ -491,7 +717,7 @@ function drawerHtml(r){
   }
   const qaLine=r.kind==='preview'?'Browser QA passed on desktop and mobile.':(r.qa.passed?'Automated QA passed (HTTP '+r.qa.http+', footer lockup, IR agent panel, contact form and deck checks).':'Automated QA flagged: '+(r.qa.findings||[]).join('; '));
   return '<div class="dh"><div><div class="eyebrow">#'+pad(r.n)+' &#183; '+esc(r.tag)+'</div><h2 id="dName">'+esc(r.name)+'</h2>'
-    +'<div class="meta">'+(r.ticker?esc(r.exchange)+': '+esc(r.ticker)+' &#183; ':'')+esc(r.sector)+' &#183; Source: '+esc(r.source)+'</div></div>'
+    +'<div class="meta">'+(r.ticker?esc(r.exchange)+': '+esc(r.ticker)+' &#183; ':'')+esc(r.sector)+' &#183; Lead Source: '+esc(leadSource(r))+'</div></div>'
     +'<button class="x" id="dClose" aria-label="Close">&times;</button></div>'
     +'<div class="db">'
     +'<div style="display:flex;gap:8px;align-items:center"><span class="stage '+stageCls(r.stage)+'">'+esc(r.stage)+'</span><span class="grade '+r.grade+'" style="margin-left:0">'+r.grade+'</span><span style="margin-left:auto;font-weight:600;color:var(--forest)">Build + QA '+cad(r.cost)+'</span></div>'
@@ -500,7 +726,7 @@ function drawerHtml(r){
     +'<div class="card"><h4>Five Agent Timeline and Compute Cost</h4><div class="tl">'+steps+'</div><div class="total"><span>Total build + QA compute</span><span>'+cad(r.cost)+'</span></div></div>'
     +'<div class="card"><h4>Inspector QA Checks</h4>'+checksHtml+'<div style="font-size:12px;color:var(--muted);margin-top:8px">'+esc(qaLine)+'</div></div>'
     +'<div class="card"><h4>System Switches</h4>'+checks+'</div>'
-    +'<div class="card"><h4>Site</h4><div class="kv"><span>Folder</span><span>'+esc(r.url.replace('/index.html',''))+'/</span></div>'+(r.kind==='sim'?'<div class="kv"><span>Plan</span><span>IR Dept '+esc(r.tier)+'</span></div><div class="kv"><span>Newswire</span><span>'+esc(r.newswire)+'</span></div>':'<div class="kv"><span>Type</span><span>Real private preview</span></div>')+'</div>'
+    +'<div class="card"><h4>Site / Origin</h4><div class="kv"><span>Lead Source</span><span>'+lsTag(r)+'</span></div><div class="kv"><span>Discovered via</span><span>'+esc(r.source)+'</span></div><div class="kv" style="display:block"><span>Handoff Trail</span><div class="trail"><span class="k">Prospect Agent</span><i>&rarr;</i><span>Draft Agent <b class="gb grade D">D</b></span><i>&rarr;</i><span>Prospect Agent sends preview</span><i>&rarr;</i><span>Subscribed</span><i>&rarr;</i><span class="k">Onboarding Agent</span><i>&rarr;</i><span>Build Agent + Inspector Agent'+(r.grade==='P'?' <b class="gb grade P">P</b>':' <b class="gb grade D">D</b>')+'</span></div></div><div class="kv"><span>Folder</span><span>'+esc(r.url.replace('/index.html',''))+'/</span></div>'+(r.kind==='sim'?'<div class="kv"><span>Plan</span><span>IR Dept '+esc(r.tier)+'</span></div><div class="kv"><span>Newswire</span><span>'+esc(r.newswire)+'</span></div>':'<div class="kv"><span>Type</span><span>Real private preview</span></div>')+'</div>'
     +'<div class="nav"><button id="dPrev">&larr; Previous issuer</button><button id="dNext">Next issuer &rarr;</button></div>'
     +'</div>';
 }
@@ -519,6 +745,7 @@ document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeDrawer(); });
 
 fetch('switchboard/issuers.json').then(r=>r.json()).then(data=>{
   ALL=data;
+  window.__issuers=data; window.__openIssuerDrawer=(n)=>{ setTimeout(()=>openDrawer(n),0); };
   $('sLive').textContent=ALL.filter(r=>r.stage==='Live').length.toLocaleString('en-US');
   $('kAvg').textContent=cad(ALL.reduce((a,r)=>a+r.cost,0)/ALL.length);
   apply();
@@ -691,18 +918,23 @@ function hideDrawer(){ drawer.classList.remove('on'); drawer.setAttribute('aria-
 function setView(v){
   if(v===view) return;
   view=v;
-  const health=v==='health';
-  $('viewSwitch').hidden=health;
-  const ag=document.querySelector('.agents'); if(ag) ag.hidden=health;
+  const health=v==='health', prospect=v==='prospect';
+  $('viewSwitch').hidden=health||prospect;
   $('viewHealth').hidden=!health;
-  $('tabSwitch').setAttribute('aria-selected',health?'false':'true');
+  $('viewProspect').hidden=!prospect;
+  $('tabSwitch').setAttribute('aria-selected',(!health&&!prospect)?'true':'false');
   $('tabHealth').setAttribute('aria-selected',health?'true':'false');
-  const crumb=document.querySelector('.crumb'); if(crumb) crumb.innerHTML='Control Center <i>/</i> '+(health?'Client Health':'Onboarding Switchboard');
-  document.title=health?'IR Dept Control Center | Client Health':'IR Dept Control Center | Onboarding Switchboard';
+  $('tabProspect').setAttribute('aria-selected',prospect?'true':'false');
+  const label=health?'Client Health':(prospect?'Prospect Agent':'Onboarding Switchboard');
+  const crumb=document.querySelector('.crumb'); if(crumb) crumb.innerHTML='Control Center <i>/</i> '+label;
+  document.title='IR Dept Control Center | '+(prospect?'Prospect Agent Scoreboard':label);
   hideDrawer();
   if(health) load().then(()=>render(true));
+  if(prospect && window.__prospectShow) window.__prospectShow();
+  if(history.replaceState) history.replaceState(null,'',location.pathname);
 }
 
+$('tabProspect').addEventListener('click',()=>setView('prospect'));
 $('tabSwitch').addEventListener('click',()=>setView('switchboard'));
 $('tabHealth').addEventListener('click',()=>setView('health'));
 
@@ -717,6 +949,119 @@ if(location.hash && location.hash.startsWith('#health')){
 // Keep the shared drawer and scrim in Client Health mode when that tab is active.
 scrim.addEventListener('click',e=>{ if(view==='health'){ e.stopImmediatePropagation(); closeHealth(); } },true);
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&view==='health'&&drawer.classList.contains('on')){ e.stopImmediatePropagation(); closeHealth(); } },true);
+})();
+</script>
+<script>
+(function(){
+const BUF=8;
+const rowH=()=>window.matchMedia('(max-width:760px)').matches?80:52;
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(4,'0');
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=n=>Number(n).toLocaleString('en-US');
+const LEADS=['DealMaker Close','SEDAR+ Filing','EDGAR Form D','TSX-V / CSE Feed','ASX / AIM Feed','Newswire Alert'];
+const LSCLS={'DealMaker Close':'dm','SEDAR+ Filing':'sedar','EDGAR Form D':'edgar','TSX-V / CSE Feed':'tsxv','ASX / AIM Feed':'asx','Newswire Alert':'nw'};
+function leadSource(r){
+  if(r._ls) return r._ls;
+  let v;
+  if(r.kind==='preview') v='DealMaker Close';
+  else {
+    const h=((r.n*2654435761)>>>0)%100, ex=r.exchange||'', nw=String(r.source||'').startsWith('Newswire feed');
+    if(h<9) v='DealMaker Close';
+    else if(nw && h<62) v='Newswire Alert';
+    else if(ex==='NASDAQ'||ex==='OTCQB') v=(h<80)?'EDGAR Form D':'Newswire Alert';
+    else if(ex==='TSX') v=(h<82)?'SEDAR+ Filing':'Newswire Alert';
+    else if(ex==='TSXV'||ex==='CSE') v=(h<84)?'TSX-V / CSE Feed':'SEDAR+ Filing';
+    else if(ex==='AIM'||ex==='ASX') v=(h<86)?'ASX / AIM Feed':'Newswire Alert';
+    else v='SEDAR+ Filing';
+  }
+  r._ls=v; return v;
+}
+let ALL=[], VIEW=[], filter='all', query='', built=false;
+const scroller=$('pscroller'), rowsEl=$('prows'), spacer=$('pspacer');
+function hay(r){ if(!r._ph){ r._ph=[r.name,r.ticker,r.exchange,r.sector,r.slug,leadSource(r),'#'+pad(r.n),pad(r.n)].join(' ').toLowerCase(); } return r._ph; }
+function build(){
+  if(built) return; built=true;
+  const N=ALL.length, cnt={}; LEADS.forEach(l=>cnt[l]=0); ALL.forEach(r=>cnt[leadSource(r)]++);
+  const liveP=ALL.filter(r=>r.grade==='P').length;
+  const kpis=[
+   ['Total Prospects Sourced',fmt(N),'Across 6 lead sources'],
+   ['Draft Previews Built',fmt(N),'Draft Agent, badged D'],
+   ['Outreach Sent',fmt(N),'Preview sent by Prospect Agent'],
+   ['Replied and Subscribed',fmt(N),'Handed to Onboarding Agent'],
+   ['Live at P',fmt(liveP),fmt(N-liveP)+' still in Build / Inspector QA at D']
+  ];
+  $('pkpis').innerHTML=kpis.map(k=>'<div class="pk"><span class="k">'+k[0]+'</span><span class="v">'+k[1]+'</span><span class="s">'+k[2]+'</span></div>').join('');
+  const steps=[['Sourced',N,'Prospect Agent'],['Draft Preview (D)',N,'Draft Agent'],['Outreach Sent',N,'Prospect Agent sends preview'],['Replied and Subscribed',N,'Issuer subscribes'],['Handed to Onboarding',N,'Onboarding Agent']];
+  $('pfunnel').innerHTML=steps.map((s,i)=>'<div class="fstep"><span class="fl"><span class="n">'+(i+1)+'</span><span>'+s[1-1]+'<small style="display:block;font-weight:500;color:var(--muted);font-size:11px">'+s[2]+'</small></span></span><span class="bar"><i style="width:'+(100*s[1]/N)+'%"></i></span><span class="fv">'+fmt(s[1])+'</span></div>').join('');
+  const max=Math.max(...LEADS.map(l=>cnt[l]),1);
+  $('psrc').innerHTML=LEADS.map(l=>'<div class="sb"><span class="ls '+LSCLS[l]+'" style="justify-self:start">'+esc(l)+'</span><span class="bar"><i style="width:'+(100*cnt[l]/max)+'%"></i></span><span class="sv"><b>'+fmt(cnt[l])+'</b> &#183; '+(100*cnt[l]/N).toFixed(1)+'%</span></div>').join('');
+  $('ppills').innerHTML='<button class="pill" data-pf="all" aria-pressed="true">All ('+fmt(N)+')</button>'+LEADS.map(l=>'<button class="pill" data-pf="'+esc(l)+'" aria-pressed="false">'+esc(l)+' ('+fmt(cnt[l])+')</button>').join('');
+}
+function apply(){
+  const q=query.trim().toLowerCase().replace(/^#/,'');
+  VIEW=ALL.filter(r=>{
+    if(filter!=='all'&&leadSource(r)!==filter) return false;
+    if(!q) return true;
+    if(/^\d{1,4}$/.test(q)) return r.n===parseInt(q,10);
+    return q.split(/\s+/).every(t=>hay(r).includes(t));
+  });
+  spacer.style.height=(VIEW.length*rowH())+'px';
+  lastStart=-1;
+  $('pempty').hidden=VIEW.length>0;
+  $('pcount').textContent='Showing '+fmt(VIEW.length)+' of '+fmt(ALL.length)+' issuers';
+  scroller.scrollTop=0;
+  render(true);
+}
+function rowHtml(r){
+  const ls=leadSource(r), p=r.grade==='P';
+  return '<div class="prow" data-n="'+r.n+'" role="button" tabindex="-1">'
+   +'<div class="idx">#'+pad(r.n)+'</div>'
+   +'<div class="iss"><span class="nm">'+esc(r.name)+'</span>'+(r.ticker?'<span class="tk">'+esc(r.exchange)+': '+esc(r.ticker)+'</span>':'')
+     +'<span class="tag'+(r.kind==='sim'?' sim':'')+'">'+esc(r.tag)+'</span><span class="msub">'+esc(r.tag)+(r.ticker?' &#183; '+esc(r.exchange)+': '+esc(r.ticker):'')+'</span><span class="ls '+LSCLS[ls]+'">'+esc(ls)+'</span><span class="psub">Onboarding &#183; '+(p?'D &rarr; P':'Still D')+' &#183; Subscribed</span></div>'
+   +'<div class="pm-md"><span class="ls '+LSCLS[ls]+'">'+esc(ls)+'</span></div>'
+   +'<div class="pm-md pm-st"><span class="pstage">Handed to Onboarding</span></div>'
+   +'<div class="pm-sm"><span class="dp"><span class="grade D">D</span>&rarr;<span class="grade '+(p?'P':'D off')+'">'+(p?'P':'D')+'</span></span></div>'
+   +'<div class="pm-md pm-or oreply">Preview sent &#183; <small>Replied, subscribed</small></div>'
+   +'<div class="r"><span class="grade '+r.grade+'">'+r.grade+'</span></div>'
+   +'<div class="r site-col"><a class="open" href="'+esc(r.url)+'" target="_blank" rel="noopener">Live Site &rarr;</a></div>'
+   +'</div>';
+}
+let lastStart=-1,lastLen=-1;
+function render(force){
+  if($('viewProspect').hidden) return;
+  const top=scroller.scrollTop, h=scroller.clientHeight||600;
+  const start=Math.max(0,Math.floor(top/rowH())-BUF), end=Math.min(VIEW.length,Math.ceil((top+h)/rowH())+BUF);
+  if(!force&&start===lastStart&&VIEW.length===lastLen)return;
+  lastStart=start; lastLen=VIEW.length;
+  let html='';
+  for(let i=start;i<end;i++) html+=rowHtml(VIEW[i]);
+  rowsEl.style.transform='translateY('+(start*rowH())+'px)';
+  rowsEl.innerHTML=html;
+}
+let ticking=false;
+scroller.addEventListener('scroll',()=>{ if(!ticking){ticking=true;requestAnimationFrame(()=>{ticking=false;render();});} },{passive:true});
+window.addEventListener('resize',()=>{ spacer.style.height=(VIEW.length*rowH())+'px'; render(true); });
+rowsEl.addEventListener('click',e=>{
+  if(e.target.closest('a.open'))return;
+  const row=e.target.closest('.prow'); if(!row)return;
+  const n=+row.dataset.n;
+  $('tabSwitch').click();
+  if(window.__openIssuerDrawer) window.__openIssuerDrawer(n);
+  if(history.replaceState) history.replaceState(null,'','#issuer-'+pad(n));
+});
+$('pq').addEventListener('input',e=>{query=e.target.value;apply();});
+$('ppills').addEventListener('click',e=>{
+  const b=e.target.closest('.pill'); if(!b)return;
+  filter=b.dataset.pf;
+  [...$('ppills').children].forEach(p=>p.setAttribute('aria-pressed',p===b?'true':'false'));
+  apply();
+});
+function start(){
+  if(window.__issuers){ ALL=window.__issuers; build(); apply(); window.__prospectReady=true; }
+  else setTimeout(start,60);
+}
+window.__prospectShow=()=>{ start(); requestAnimationFrame(()=>render(true)); };
 })();
 </script>
 </body>
