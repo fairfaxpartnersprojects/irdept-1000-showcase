@@ -10,7 +10,7 @@
   --hero-bg: #101f17;
   --hero-ink: #ffffff;
   --hero-muted: rgba(238,245,240,0.88);
-  --hero-gradient: linear-gradient(110deg, rgba(16,31,23,0.92) 0%, rgba(16,31,23,0.72) 55%, rgba(16,31,23,0.44) 100%);
+  --hero-gradient: linear-gradient(110deg, rgba(14,26,19,0.84) 0%, rgba(14,26,19,0.54) 52%, rgba(14,26,19,0.28) 100%);
   --bg: #f8f9f6;
   --surface-alt: #ecf0ea;
   --card-bg: #ffffff;

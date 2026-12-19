@@ -654,3 +654,64 @@ tr:last-child td { border-bottom: none; }
   .section { padding: 44px 0; }
   .deck-stage { padding: 22px; min-height: 360px; }
 }
+
+/* Staged Simulation & Unofficial Preview Disclosure Banners */
+.sim-banner {
+  background: #0a3429;
+  color: #fcfaf6;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+.sim-banner.preview-mode {
+  background: #14362c;
+}
+.sim-banner-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.sim-pill {
+  display: inline-block;
+  background: #dcf7e1;
+  color: #0a3429;
+  font-weight: 700;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 99px;
+  margin-right: 8px;
+  white-space: nowrap;
+}
+.sim-data-tag {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #0a3429;
+  background: #dcf7e1;
+  border: 1px solid #b6e3c2;
+  border-radius: 99px;
+  padding: 2px 8px;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+.ir-agent-scope {
+  background: #f1f7f4;
+  color: #0a3429;
+  font-size: 0.74rem;
+  line-height: 1.38;
+  padding: 8px 14px;
+  border-bottom: 1px solid #dce9e2;
+}
+.ir-agent-scope strong {
+  font-weight: 700;
+}
+@media (max-width: 760px) {
+  .sim-banner { font-size: 0.73rem; padding: 7px 0; }
+}

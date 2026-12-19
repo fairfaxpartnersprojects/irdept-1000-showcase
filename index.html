@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="robots" content="noindex, nofollow" />
-<title>IR Dept Control Center | Onboarding Switchboard</title>
+<title>IR Dept Control Center (Staged Simulation & Preview) | Onboarding Switchboard</title>
 <link rel="icon" href="previews/assets/irdept-lockup-dark.svg" />
 <style>
 @font-face{font-family:'Switzer';font-weight:400;src:url(previews/assets/Switzer-400.woff2) format('woff2');font-display:swap}
@@ -90,7 +90,7 @@ a{color:inherit}
 .open{justify-self:end;font-size:12.5px;font-weight:600;color:var(--em);text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--card);white-space:nowrap}
 .open:hover{background:var(--forest);color:#fff;border-color:var(--forest)}
 .foot{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 22px;border-top:1px solid var(--line);background:var(--paper2);font-size:12px;color:var(--muted);flex-wrap:wrap}
-.legend{display:flex;gap:16px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;row-gap:6px}
 .legend span{display:flex;align-items:center;gap:6px}
 .empty{padding:40px;text-align:center;color:var(--muted)}
 .scrim{position:fixed;inset:0;background:rgba(10,52,41,.28);opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
@@ -337,7 +337,7 @@ a{color:inherit}
 .sb .bar i{display:block;height:100%;background:var(--em);border-radius:99px}
 .sb .sv{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
 .sb .sv b{color:var(--ink)}
-.pcols,.prow{display:grid;grid-template-columns:64px minmax(220px,2.2fr) 160px 180px 120px minmax(170px,1.4fr) 56px 116px;align-items:center;gap:10px;padding:0 22px}
+.pcols,.prow{display:grid;grid-template-columns:64px minmax(220px,2.2fr) 160px 180px 120px minmax(170px,1.4fr) 76px 116px;align-items:center;gap:10px;padding:0 22px}
 .pcols{height:38px;background:var(--paper2);border-bottom:1px solid var(--line);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .pcols .r,.prow .r{text-align:right}
 .prow{height:52px;border-bottom:1px solid var(--line);cursor:pointer;font-size:13.5px}
@@ -347,16 +347,20 @@ a{color:inherit}
 .dp{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--muted)}
 .dp .grade{width:22px;height:22px;font-size:13px;margin:0}
 .dp .grade.off{opacity:.35}
+.prow .grade.gated,.prow .grade.sim,.legend .grade.gated,.legend .grade.sim,#drawer .gb.grade.gated,#drawer .gb.grade.sim{width:auto;min-width:0;height:22px;padding:0 8px;border-radius:99px;font-family:'Switzer',sans-serif;font-size:10px;font-weight:700;letter-spacing:.08em;line-height:1;white-space:nowrap;display:inline-grid;place-items:center}
+.prow .grade.gated,.legend .grade.gated,#drawer .gb.grade.gated{background:var(--forest);color:#f4efe3;border:1px solid var(--forest)}
+.prow .grade.sim,.legend .grade.sim,#drawer .gb.grade.sim{background:#eeece8;color:#5d5d66;border:1px solid #dcd8d2}
+#drawer .gb.grade.gated,#drawer .gb.grade.sim{height:18px;padding:0 6px;font-size:9px;margin-left:6px}
 .oreply{font-size:12.5px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .oreply small{color:var(--muted)}
 @media (max-width:1100px){.pkpis{grid-template-columns:repeat(3,1fr)}.pgrid{grid-template-columns:1fr}
- .pcols,.prow{grid-template-columns:52px minmax(0,2fr) 140px 150px 96px 44px 104px;gap:8px;padding:0 16px}.pm-or{display:none!important}}
-@media (min-width:761px) and (max-width:960px){.pcols,.prow{grid-template-columns:52px minmax(0,2fr) 140px 96px 44px 104px}.pcols .pm-st,.prow .pm-st{display:none!important}}
+ .pcols,.prow{grid-template-columns:52px minmax(0,2fr) 140px 150px 96px 70px 104px;gap:8px;padding:0 16px}.pm-or{display:none!important}}
+@media (min-width:761px) and (max-width:960px){.pcols,.prow{grid-template-columns:52px minmax(0,2fr) 140px 96px 70px 104px}.pcols .pm-st,.prow .pm-st{display:none!important}}
 @media (max-width:1100px){.iss .ls{display:inline-block;font-size:10px;padding:2px 7px}}
 @media (max-width:760px){.pkpis{grid-template-columns:repeat(2,1fr)}.pk{padding:12px}.pk .v{font-size:24px}
  .fstep{grid-template-columns:minmax(0,1fr) 52px;row-gap:4px}.fstep .bar{grid-column:1 / -1;grid-row:2}
  .sb{grid-template-columns:112px minmax(0,1fr) 70px;gap:8px}
- .pcols,.prow{grid-template-columns:40px minmax(0,1fr) 30px 80px;gap:6px;padding:0 10px}
+ .pcols,.prow{grid-template-columns:40px minmax(0,1fr) 62px 80px;gap:6px;padding:0 10px}
  .pm-md,.pm-sm{display:none!important}
  .prow{height:64px}
  .prow .iss .ls{display:inline-block}
@@ -374,9 +378,57 @@ a{color:inherit}
  .prow{height:80px}
  .prow .iss{gap:2px}
 }
+
+.sim-top-ribbon{background:var(--forest);color:#fcfaf6;font-size:12px;line-height:1.4;padding:9px 28px;border-bottom:1px solid rgba(255,255,255,.14);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.sim-top-ribbon .badge{display:inline-block;background:var(--mint2);color:var(--forest);font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:2px 8px;border-radius:99px;margin-right:8px}
+.mm-strip{display:grid;grid-template-columns:1.35fr 1fr;gap:12px;padding:0 22px 16px}
+.mm-box{border:1px solid var(--line);border-radius:12px;padding:11px 14px;background:var(--paper2);font-size:12px;line-height:1.45;color:var(--ink)}
+.mm-box.measured{background:#f1f7f4;border-color:#c6e2d2}
+.mm-box.modeled{background:#fbf8f0;border-color:#e5dbc2}
+.mm-box .mm-k{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px;padding:2px 7px;border-radius:99px}
+.mm-box.measured .mm-k{background:var(--mint2);color:var(--forest)}
+.mm-box.modeled .mm-k{background:var(--amberbg);color:#7c5211}
+.stage.gated{background:var(--mint2);color:var(--forest)}
+.stage.struct{background:#eef2f0;color:#2c4a3e}
+.stage.prev{background:#e3f3ea;color:var(--forest)}
+@media (max-width:960px){.mm-strip{grid-template-columns:1fr;padding:0 14px 12px}.sim-top-ribbon{padding:8px 16px;font-size:11.5px}}
+
+@media (min-width:1101px){.cols,.row{grid-template-columns:56px minmax(200px,1.7fr) 126px 158px minmax(420px,2.5fr) 82px 46px 124px!important}}
+.cpills{overflow:hidden;flex-wrap:nowrap;gap:4px}
+.cp{font-size:10px!important;padding:3px 6px!important;white-space:nowrap}
+
+/* HQ surgical fix: honest GATED / SIM status pills and non-overlapping switchboard columns */
+#viewSwitch .grd .grade.gated,#viewSwitch .grd .grade.sim,#drawer .grade.gated,#drawer .grade.sim{width:auto;min-width:0;height:22px;padding:0 9px;border-radius:99px;font-family:'Switzer',sans-serif;font-size:10px;font-weight:700;letter-spacing:.09em;line-height:1;white-space:nowrap}
+#viewSwitch .grd .grade.gated,#drawer .grade.gated{background:var(--forest);color:#f4efe3;border:1px solid var(--forest)}
+#viewSwitch .grd .grade.sim,#drawer .grade.sim{background:#eeece8;color:#5d5d66;border:1px solid #dcd8d2}
+@media (min-width:1101px){
+ #viewSwitch .cols,#viewSwitch .row{grid-template-columns:52px minmax(170px,1.5fr) 112px 140px minmax(470px,max-content) 70px 64px 118px!important;gap:8px!important;padding:0 18px!important}
+ #viewSwitch .cpills{overflow:visible;gap:4px}
+}
+@media (min-width:1101px) and (max-width:1339px){
+ #viewSwitch .cols,#viewSwitch .row{grid-template-columns:48px minmax(150px,1.4fr) 136px minmax(470px,max-content) 64px 116px!important;gap:8px!important;padding:0 16px!important}
+ #viewSwitch .src,#viewSwitch .cost,#viewSwitch .cols .src-col,#viewSwitch .cols .cost-col{display:none!important}
+}
+@media (min-width:761px) and (max-width:1100px){
+ #viewSwitch .row{grid-template-columns:46px minmax(0,1fr) auto 60px 100px!important}
+}
+@media (max-width:760px){
+ #viewSwitch .row{grid-template-columns:40px minmax(0,1fr) 58px 84px!important}
+ #viewSwitch .row .site-col .open{padding:7px 6px;font-size:11px}
+}
+/* HQ mobile fix: at <=760px the 6 rail pills wrap onto two lines inside the card, no clipping */
+@media (max-width:760px){
+ #viewSwitch .row{height:112px!important;align-content:center}
+ #viewSwitch .row .cpills{flex-wrap:wrap!important;overflow:visible!important;justify-content:flex-start!important;gap:4px 4px!important;width:100%;max-width:100%;min-width:0}
+ #viewSwitch .row .cpills .cp{flex:none;max-width:100%}
+ /* Open button overflowed its 84px column and was clipped by the card edge */
+ #viewSwitch .row{grid-template-columns:40px minmax(0,1fr) 58px 100px!important}
+ #viewSwitch .row .site-col .open{max-width:100%;box-sizing:border-box}
+}
 </style>
 </head>
 <body>
+<div class="sim-top-ribbon" role="note" aria-label="Staged simulation notice"><div><span class="badge">Staged Simulation</span>Standalone showcase for review only. Not live client delivery and not connected to live issuer telephony, email, or newswire systems.</div><div><strong>Unpublished Local Preview</strong></div></div>
 <header class="top">
   <div class="l">
     <a href="https://irdept.app" target="_blank" rel="noopener"><img class="lock" src="previews/assets/irdept-lockup-dark.svg" alt="IR Dept" /></a>
@@ -389,31 +441,41 @@ a{color:inherit}
     </nav>
   </div>
   <div class="kpis">
-    <div class="kpi"><span class="k">Issuers</span><span class="v">1,010 Issuers</span><span class="s">10 Private Previews + 1,000 Scale Simulation</span></div>
-    <div class="kpi"><span class="k">Avg Build + QA</span><span class="v" id="kAvg">C$3.94</span><span class="s">Compute per issuer</span></div>
-    <div class="kpi"><span class="k">Automated Provisioning</span><span class="v">~17 hrs</span><span class="s">1,000 issuers</span></div>
-    <div class="kpi"><span class="k">Autonomous Pass</span><span class="v">95.2%</span><span class="s">Through the same five agents</span></div>
+    <div class="kpi"><span class="k">Measured: Browser-Gated</span><span class="v">35 / 35</span><span class="s">10 Previews + 25 Stratified Sim Sample</span></div>
+    <div class="kpi"><span class="k">Measured: Structural QA</span><span class="v">1,000 / 1,000</span><span class="s">13,000 HTML files, 0 defects (10.35s)</span></div>
+    <div class="kpi"><span class="k">Measured: Sim Run</span><span class="v">26m 03s</span><span class="s">Full 1,010-site build + sample gate</span></div>
+    <div class="kpi"><span class="k">Modeled: Full 1,000 Gate</span><span class="v">~140m (5x)</span><span class="s">Modeled estimate (~35m at 20x)</span></div>
   </div>
 </header>
 
 <main class="wrap">
 <div id="viewSwitch" role="tabpanel" aria-labelledby="tabSwitch">
   <section class="agents" aria-label="Five agent pipeline">
-    <div class="ag"><div class="h"><span class="num">1</span><h3>Prospect Agent</h3><span class="st">READY</span></div><p>Sourcing and outreach</p><div class="chips"><span>SEC EDGAR</span><span>Global Exchanges</span><span>Partner Feeds</span><span>irdept.app</span></div></div>
-    <div class="ag"><div class="h"><span class="num">2</span><h3>Draft Agent</h3><span class="st">READY</span></div><p>Builds the preview, badged D</p><div class="chips"><span>Site Builder</span><span>Brand Kit</span><span>Edge Preview</span></div></div>
-    <div class="ag"><div class="h"><span class="num">3</span><h3>Onboarding Agent</h3><span class="st">READY</span></div><p>Client liaison after subscription</p><div class="chips"><span>update@ inbox</span><span>Client Requests</span><span>Approvals</span></div></div>
-    <div class="ag"><div class="h"><span class="num">4</span><h3>Build Agent</h3><span class="st">READY</span></div><p>Live site edits</p><div class="chips"><span>Live Code Patcher</span><span>Content Sync</span><span>Deploy</span></div></div>
-    <div class="ag"><div class="h"><span class="num">5</span><h3>Inspector Agent</h3><span class="st">READY</span></div><p>Independent QA, flips to P</p><div class="chips"><span>QA Rubric</span><span>Category Scores</span><span>Link Check</span></div></div>
+    <div class="ag"><div class="h"><span class="num">1</span><h3>Prospect Agent</h3><span class="st">SIMULATED</span></div><p>Sourcing and outreach</p><div class="chips"><span>SEC EDGAR</span><span>Global Exchanges</span><span>Partner Feeds</span><span>irdept.app</span></div></div>
+    <div class="ag"><div class="h"><span class="num">2</span><h3>Draft Agent</h3><span class="st">SIMULATED</span></div><p>Builds the preview, badged D</p><div class="chips"><span>Site Builder</span><span>Brand Kit</span><span>Edge Preview</span></div></div>
+    <div class="ag"><div class="h"><span class="num">3</span><h3>Onboarding Agent</h3><span class="st">SIMULATED</span></div><p>Client liaison after subscription</p><div class="chips"><span>update@ inbox</span><span>Client Requests</span><span>Approvals</span></div></div>
+    <div class="ag"><div class="h"><span class="num">4</span><h3>Build Agent</h3><span class="st">SIMULATED</span></div><p>Preview &amp; simulation builds</p><div class="chips"><span>Template Builder</span><span>Content Sync</span><span>Deploy</span></div></div>
+    <div class="ag"><div class="h"><span class="num">5</span><h3>Inspector Agent</h3><span class="st">SIMULATED</span></div><p>Independent QA, flips to P</p><div class="chips"><span>QA Rubric</span><span>Category Scores</span><span>Link Check</span></div></div>
   </section>
 
   <section class="board">
     <div class="bh">
-      <div><div class="eyebrow">IR Dept Control Center</div><h1>Onboarding Switchboard</h1></div>
+      <div><div class="eyebrow">IR Dept Control Center (Staged Simulation)</div><h1>Onboarding Switchboard</h1></div>
       <div class="stats">
-        <div><b>1,010</b><span>Issuers</span></div>
-        <div><b id="sLive">993</b><span>Live / P</span></div>
-        <div><b>10</b><span>Private Previews</span></div>
-        <div><b>5</b><span>Agents</span></div>
+        <div><b>1,010</b><span>Total Staged</span></div>
+        <div><b id="sGated">35</b><span>Browser-Gated</span></div>
+        <div><b>1,000</b><span>Structural Pass</span></div>
+        <div><b>10</b><span>Unofficial Previews</span></div>
+      </div>
+    </div>
+    <div class="mm-strip" aria-label="Measured results versus modeled estimates">
+      <div class="mm-box measured">
+        <span class="mm-k">Measured (This Run)</span><br />
+        <strong>10/10</strong> DealMaker previews browser-gated via Playwright Inspector Gate (8+ all 6 categories). <strong>25/25</strong> stratified simulated sites browser-gated (2.5% sample across all 5 sectors and 12 archetypes). <strong>1,000/1,000</strong> simulated sites passed deterministic structural checks across 13,000 HTML files (0 defects, 10.35s).
+      </div>
+      <div class="mm-box modeled">
+        <span class="mm-k">Modeled Estimates (Not Live Delivery)</span><br />
+        Extrapolated full 1,000-site Playwright browser gating is modeled at ~140 min (5x concurrency) or ~35 min (20x). Telephony, email, newswire, and portal rails shown below are <strong>offline mock indicators</strong>. Real client delivery adds asset sourcing, editorial sign-off, DNS cutover, and live rail provisioning.
       </div>
     </div>
     <div class="tools">
@@ -421,23 +483,22 @@ a{color:inherit}
         <input id="q" type="search" placeholder="Search all 1,010 issuers by name, ticker, or sector..." autocomplete="off" aria-label="Search issuers" /></label>
       <div class="pills" id="pills" role="group" aria-label="Filters">
         <button class="pill" data-f="all" aria-pressed="true">All (1,010)</button>
-        <button class="pill" data-f="preview" aria-pressed="false">10 Real Previews</button>
-        <button class="pill" data-f="sim" aria-pressed="false">1,000 Scale Simulation</button>
-        <button class="pill" data-f="live" aria-pressed="false">Live / P</button>
-        <button class="pill" data-f="qa" aria-pressed="false">QA / Onboarding</button>
-        <button class="pill" data-f="draft" aria-pressed="false">Draft / D</button>
+        <button class="pill" data-f="preview" aria-pressed="false">10 DealMaker Previews</button>
+        <button class="pill" data-f="sim" aria-pressed="false">1,000 Simulated Issuers</button>
+        <button class="pill" data-f="gated" aria-pressed="false">Browser-Gated (35)</button>
+        <button class="pill" data-f="struct" aria-pressed="false">Structural Pass Only (975)</button>
       </div>
       <div class="count" id="count">Showing 1,010 of 1,010 issuers</div>
     </div>
     <div class="cols">
-      <div>#</div><div>Issuer</div><div class="hide-md src-col">Lead Source</div><div class="hide-sm">Stage</div><div class="hide-sm dots-col">Connections: Site &#183; Phone &#183; Email &#183; Newswire &#183; Agent &#183; IR Dept</div><div class="r hide-md cost-col">Build Cost</div><div class="r">Grade</div><div class="r site-col">Site</div>
+      <div>#</div><div>Issuer</div><div class="hide-md src-col">Lead Source</div><div class="hide-sm">Stage</div><div class="hide-sm dots-col">Simulated Rails (Offline / Mock): Site &#183; Phone &#183; Email &#183; Wire &#183; Demo Agent &#183; Portal</div><div class="r hide-md cost-col">Modeled Cost</div><div class="r">Grade</div><div class="r site-col">Site</div>
     </div>
     <div class="scroller" id="scroller" tabindex="0" aria-label="Issuer rows">
       <div class="spacer" id="spacer"><div class="rows" id="rows"></div></div>
       <div class="empty" id="empty" hidden>No issuers match this search.</div>
     </div>
     <div class="foot">
-      <div class="legend"><span><i class="d g"></i>Live / Confirmed</span><span><i class="d a"></i>In progress / Flagged</span><span><i class="d h"></i>Not started</span></div>
+      <div class="legend"><span><i class="d g"></i>Simulated Rail Ready (Offline Mock)</span><span><i class="d a"></i>In progress / Flagged</span><span><i class="d h"></i>Not started</span></div>
       <div>Click any row to inspect its agent timeline, costs and QA. Scroll to move from #0001 to #1010. <a href="directory.html">Site directory</a> &#183; <a href="previews/index.html">Private preview hub</a></div>
     </div>
   </section>
@@ -475,7 +536,7 @@ a{color:inherit}
       <div class="empty" id="pempty" hidden>No issuers match this search.</div>
     </div>
     <div class="foot">
-      <div class="legend"><span><i class="d g"></i>Replied and subscribed</span><span><span class="grade D" style="width:18px;height:18px;font-size:11px;margin:0">D</span>Draft preview</span><span><span class="grade P" style="width:18px;height:18px;font-size:11px;margin:0">P</span>Live after Inspector QA</span></div>
+      <div class="legend"><span><i class="d g"></i>Replied and subscribed</span><span><span class="grade D" style="width:18px;height:18px;font-size:11px;margin:0">D</span>Draft preview</span><span><span class="grade gated" style="margin:0">GATED</span>Browser-gated</span><span><span class="grade sim" style="margin:0">SIM</span>Structural pass only</span></div>
       <div>Click any row to open its issuer drawer on the Switchboard. Simulated prospecting telemetry, standalone demo.</div>
     </div>
   </section>
@@ -548,7 +609,7 @@ a{color:inherit}
 <script>
 (function(){
 const BUF=8;
-const rowH=()=>window.matchMedia('(max-width:760px)').matches?88:(window.matchMedia('(max-width:1100px)').matches?80:52);
+const rowH=()=>window.matchMedia('(max-width:760px)').matches?112:(window.matchMedia('(max-width:1100px)').matches?80:52);
 const $=id=>document.getElementById(id);
 const pad=n=>String(n).padStart(4,'0');
 const cad=v=>'C$'+Number(v).toFixed(2);
@@ -575,7 +636,15 @@ function leadSource(r){
   r._ls=v; return v;
 }
 function lsTag(r){ const v=leadSource(r); return '<span class="ls '+LSCLS[v]+'" title="Lead Source: '+esc(v)+'">'+esc(v)+'</span>'; }
-const stageCls=s=>s==='Live'?'live':(s==='Draft'?'draft':'qa');
+const GATED25=new Set(["aero-energy-0601", "aether-systems-0201", "alba-therapeutics-0401", "anchor-industrials-0801", "aurelia-biologics-0500", "aurelia-oncology-0600", "boreal-metals-0001", "flux-robotics-0300", "flux-technologies-0400", "joule-grid-0650", "joule-materials-0750", "landmark-group-0950", "landmark-infrastructure-0850", "novus-diagnostics-0450", "novus-medtech-0550", "pinnacle-gold-0100", "pinnacle-ventures-0200", "quanta-intelligence-0250", "quanta-networks-0350", "westport-equipment-1000", "westport-manufacturing-0900", "windward-hydrogen-0700", "windward-solutions-0800", "yukon-exploration-0150", "yukon-minerals-0050"]);
+function honestStage(r){
+  if(r.kind==='preview') return {label:'PREVIEW / GATE PASS', cls:'prev', badge:'GATED', gated:true};
+  if(GATED25.has(r.slug)) return {label:'SIM / GATE PASS', cls:'gated', badge:'GATED', gated:true};
+  return {label:'SIM / STRUCTURAL PASS', cls:'struct', badge:'SIM', gated:false};
+}
+window.honestStage=honestStage;
+function openBtnLabel(r){ return r.kind==='preview' ? 'Open Preview &rarr;' : 'Open Sim Site &rarr;'; }
+
 function hay(r){ if(!r._h){ r._h=[r.name,r.ticker,r.exchange,r.sector,r.slug,r.source,'#'+pad(r.n),pad(r.n),r.tag].join(' ').toLowerCase(); } return r._h; }
 
 function apply(){
@@ -583,9 +652,8 @@ function apply(){
   VIEW=ALL.filter(r=>{
     if(filter==='preview'&&r.kind!=='preview')return false;
     if(filter==='sim'&&r.kind!=='sim')return false;
-    if(filter==='live'&&r.stage!=='Live')return false;
-    if(filter==='qa'&&r.stage!=='QA / Onboarding')return false;
-    if(filter==='draft'&&r.stage!=='Draft')return false;
+    if(filter==='gated'&&!honestStage(r).gated)return false;
+    if(filter==='struct'&&(r.kind!=='sim'||GATED25.has(r.slug)))return false;
     if(!q)return true;
     if(/^\d{1,4}$/.test(q)) return r.n===parseInt(q,10);
     return q.split(/\s+/).every(t=>hay(r).includes(t));
@@ -598,7 +666,7 @@ function apply(){
   render();
 }
 
-const CONN=[['site','Site','Site'],['phone','Phone','24/7 Phone'],['email','Email','IR Email'],['wire','Newswire','Newswire'],['agent','Agent','Agent Trained'],['irdept','IR Dept','Connected to IR Dept']];
+const CONN=[['site','Site','Local Staged Site'],['phone','Phone (Sim)','Simulated Phone Rail (Offline Mock)'],['email','Email (Sim)','Simulated Email Rail (Offline Mock)'],['wire','Wire (Sim)','Simulated Newswire Rail (Offline Mock)'],['agent','Demo Agent','On-Site Demo IR Agent (Page Scope)'],['irdept','Portal (Sim)','Simulated Portal Rail (Offline Mock)']];
 function conn(r){
   if(r.kind==='preview'||!r.checks){ const o={}; CONN.forEach(c=>o[c[0]]='g'); return o; }
   const c=r.checks, q=r.qa||{};
@@ -624,11 +692,11 @@ function rowHtml(r,i){
    +'<div class="iss"><span class="nm">'+esc(r.name)+'</span>'+(r.ticker?'<span class="tk">'+esc(r.exchange)+': '+esc(r.ticker)+'</span>':'')
      +'<span class="tag'+(r.kind==='sim'?' sim':'')+'">'+esc(r.tag)+'</span><span class="msub">'+esc(r.tag)+(r.ticker?' &#183; '+esc(r.exchange)+': '+esc(r.ticker):'')+'</span>'+lsTag(r)+'</div>'
    +'<div class="src hide-md">'+lsTag(r)+'</div>'
-   +'<div class="stg hide-sm"><span class="stage '+stageCls(r.stage)+'">'+esc(r.stage)+'</span></div>'
+   +'<div class="stg hide-sm"><span class="stage '+honestStage(r).cls+'">'+esc(honestStage(r).label)+'</span></div>'
    +pillsHtml(r)
    +'<div class="r cost hide-md">'+cad(r.cost)+'</div>'
-   +'<div class="r grd"><span class="grade '+r.grade+'">'+r.grade+'</span></div>'
-   +'<div class="r site-col"><a class="open" href="'+esc(r.url)+'" target="_blank" rel="noopener">Live Site &rarr;</a></div>'
+   +'<div class="r grd"><span class="grade '+(honestStage(r).gated?'gated':'sim')+'" title="'+(honestStage(r).gated?'Browser-Gated Pass (Playwright Inspector Gate)':'Programmatic Structural Pass Only, not browser-gated')+'">'+honestStage(r).badge+'</span></div>'
+   +'<div class="r site-col"><a class="open" href="'+esc(r.url)+'" target="_blank" rel="noopener">'+(r.kind==='preview'?'Open Preview &rarr;':'Open Sim Site &rarr;')+'</a></div>'
    +'</div>';
 }
 let lastStart=-1,lastLen=-1;
@@ -686,15 +754,15 @@ function switchesHtml(r){
   const dom=cleanDomain(r);
   const path=esc(r.url.replace(/index\.html$/,''));
   const wire=prev?'DealMaker Feed':(r.newswire||'Not set');
+  const hs = honestStage(r);
   return ''
-   +swRow('Site', esc(dom), (c.site_live_qa?'Live at ':'Preview at ')+path+(c.site_live_qa?'':' &#183; custom domain cutover on hold'), c.site_live_qa, 'Live', 'DNS cutover hold')
-   +swRow('Phone Number', irPhone(r), '24/7 IR phone line, answered by the IR agent (synthetic demo number)', c.phone_agent, 'Live', 'In progress')
-   +swRow('IR Email', 'ir@'+esc(dom), 'IR inbox monitored by the IR agent', c.welcome_sla, 'Live', 'In progress')
-   +swRow('Newswire', esc(wire), c.newswire_stock?'Feed mapped and smoke tested':'Feed schema not recognized, mapping pending', c.newswire_stock, 'Connected', 'Feed error')
-   +swRow('Agent Trained', q.agent===false?'Training incomplete':'Confirmed (filings, deck &amp; FAQ)', 'Issuer knowledge loaded for phone, email and on-site IR agent', q.agent!==false, 'Live', 'In progress')
-   +swRow('IR Dept Connected', c.login_verified?'Confirmed (portal &amp; CRM synced)':'Login pending', 'Client portal login and IR Dept CRM', c.login_verified, 'Live', 'Login pending')
-   +swRow('Investor Deck', c.deck_hosted?'Hosted &amp; verified':'Link flagged', c.deck_hosted?'Deck link checked by Inspector QA':'Deck link returned an error in automated QA', c.deck_hosted, 'Live', 'Link flagged')
-   +swRow('Welcome', c.welcome_sla?'Welcome sent, updates@ within SLA':'Welcome pending', '', c.welcome_sla, 'Live', 'In progress');
+   +swRow('Staged Site', esc(dom), 'Local staged path: '+path+' (unpublished preview)', true, hs.gated?'Gate Pass':'Structural Pass', 'Pending')
+   +swRow('Phone Rail', irPhone(r), 'Synthetic placeholder number only (not connected to live telephony)', false, 'Mock (Offline)', 'Mock (Offline)')
+   +swRow('IR Email Rail', 'ir@'+esc(dom), 'Placeholder address only (not connected to live issuer inbox)', false, 'Mock (Offline)', 'Mock (Offline)')
+   +swRow('Newswire Rail', esc(wire), 'Simulated feed mapping only (no live newswire ingestion)', false, 'Mock (Offline)', 'Mock (Offline)')
+   +swRow('Demo IR Agent', 'Page-grounded Q&amp;A', 'Answers from local page disclosures with explicit scope notice', true, 'Preview Demo', 'Preview Demo')
+   +swRow('IR Dept Portal', 'Standalone showcase', 'Offline simulation indicator (not connected to live irdept.app)', false, 'Mock (Offline)', 'Mock (Offline)')
+   +swRow('Investor Deck', '9-slide interactive deck', 'Verified locally inside staged multi-page build', true, 'Staged Demo', 'Staged Demo');
 }
 const SWITCH=[['site_live_qa','Site'],['phone_agent','24/7 Phone'],['login_verified','IR Inbox'],['newswire_stock','Newswire'],['deck_hosted','Investor Deck'],['welcome_sla','Welcome']];
 
@@ -703,7 +771,7 @@ function drawerHtml(r){
   const steps=AGENTS.map((a,k)=>{
     let pending=false, txt=a[1], badge='';
     if(k===1) badge='<span class="gb grade D" style="margin-left:6px">D</span>';
-    if(k===4){ if(live) badge='<span class="gb grade P">P</span>'; else {pending=true; txt=r.stage==='Draft'?'Inspector QA flagged this issuer. Held at D for Build Agent fixes.':'Inspector QA in progress. Still badged D.';} }
+    if(k===4){ if(live) badge='<span class="gb grade '+(honestStage(r).gated?'gated':'sim')+'">'+honestStage(r).badge+'</span>'; else {pending=true; txt=r.stage==='Draft'?'Inspector QA flagged this issuer. Held at D for Build Agent fixes.':'Inspector QA in progress. Still badged D.';} }
     if(k===2&&r.stage==='Draft'){txt='Onboarding complete, handed to Build Agent.';}
     if(k===3&&r.stage==='Draft'){txt='Fixes queued from Inspector QA findings.';}
     return '<div class="step'+(pending?' pending':'')+'"><span class="n">'+(k+1)+'</span><div><b>'+a[0]+'</b>'+badge+'<small>'+esc(txt)+'</small></div><div class="c">'+cad(r.steps[k])+'</div></div>';
@@ -720,13 +788,13 @@ function drawerHtml(r){
     +'<div class="meta">'+(r.ticker?esc(r.exchange)+': '+esc(r.ticker)+' &#183; ':'')+esc(r.sector)+' &#183; Lead Source: '+esc(leadSource(r))+'</div></div>'
     +'<button class="x" id="dClose" aria-label="Close">&times;</button></div>'
     +'<div class="db">'
-    +'<div style="display:flex;gap:8px;align-items:center"><span class="stage '+stageCls(r.stage)+'">'+esc(r.stage)+'</span><span class="grade '+r.grade+'" style="margin-left:0">'+r.grade+'</span><span style="margin-left:auto;font-weight:600;color:var(--forest)">Build + QA '+cad(r.cost)+'</span></div>'
+    +'<div style="display:flex;gap:8px;align-items:center"><span class="stage '+honestStage(r).cls+'">'+esc(honestStage(r).label)+'</span><span class="grade '+(honestStage(r).gated?'gated':'sim')+'" style="margin-left:0">'+honestStage(r).badge+'</span><span style="margin-left:auto;font-weight:600;color:var(--forest)">Modeled Compute '+cad(r.cost)+'</span></div>'
     +(r.exception?'<div class="note">Exception: '+esc(r.exception)+'</div>':'')
-    +'<a class="big" href="'+esc(r.url)+'" target="_blank" rel="noopener">Open Live IR Site &rarr;</a>'
-    +'<div class="card"><h4>Five Agent Timeline and Compute Cost</h4><div class="tl">'+steps+'</div><div class="total"><span>Total build + QA compute</span><span>'+cad(r.cost)+'</span></div></div>'
+    +'<a class="big" href="'+esc(r.url)+'" target="_blank" rel="noopener">'+(r.kind==='preview'?'Open Unofficial Preview Site &rarr;':'Open Simulated Issuer Site &rarr;')+'</a>'
+    +'<div class="card"><h4>Simulated Five-Agent Timeline (Modeled Compute)</h4><div class="tl">'+steps+'</div><div class="total"><span>Modeled compute estimate</span><span>'+cad(r.cost)+'</span></div></div>'
     +'<div class="card"><h4>Inspector QA Checks</h4>'+checksHtml+'<div style="font-size:12px;color:var(--muted);margin-top:8px">'+esc(qaLine)+'</div></div>'
-    +'<div class="card"><h4>System Switches</h4>'+checks+'</div>'
-    +'<div class="card"><h4>Site / Origin</h4><div class="kv"><span>Lead Source</span><span>'+lsTag(r)+'</span></div><div class="kv"><span>Discovered via</span><span>'+esc(r.source)+'</span></div><div class="kv" style="display:block"><span>Handoff Trail</span><div class="trail"><span class="k">Prospect Agent</span><i>&rarr;</i><span>Draft Agent <b class="gb grade D">D</b></span><i>&rarr;</i><span>Prospect Agent sends preview</span><i>&rarr;</i><span>Subscribed</span><i>&rarr;</i><span class="k">Onboarding Agent</span><i>&rarr;</i><span>Build Agent + Inspector Agent'+(r.grade==='P'?' <b class="gb grade P">P</b>':' <b class="gb grade D">D</b>')+'</span></div></div><div class="kv"><span>Folder</span><span>'+esc(r.url.replace('/index.html',''))+'/</span></div>'+(r.kind==='sim'?'<div class="kv"><span>Plan</span><span>IR Dept '+esc(r.tier)+'</span></div><div class="kv"><span>Newswire</span><span>'+esc(r.newswire)+'</span></div>':'<div class="kv"><span>Type</span><span>Real private preview</span></div>')+'</div>'
+    +'<div class="card"><h4>Simulated Rails &amp; Demo Components (Offline)</h4>'+checks+'</div>'
+    +'<div class="card"><h4>Site / Origin</h4><div class="kv"><span>Lead Source</span><span>'+lsTag(r)+'</span></div><div class="kv"><span>Discovered via</span><span>'+esc(r.source)+'</span></div><div class="kv" style="display:block"><span>Handoff Trail</span><div class="trail"><span class="k">Prospect Agent</span><i>&rarr;</i><span>Draft Agent <b class="gb grade D">D</b></span><i>&rarr;</i><span>Prospect Agent sends preview</span><i>&rarr;</i><span>Subscribed</span><i>&rarr;</i><span class="k">Onboarding Agent</span><i>&rarr;</i><span>Build Agent + Inspector Agent'+(r.grade==='P'?' <b class="gb grade '+(honestStage(r).gated?'gated':'sim')+'">'+honestStage(r).badge+'</b>':' <b class="gb grade D">D</b>')+'</span></div></div><div class="kv"><span>Folder</span><span>'+esc(r.url.replace('/index.html',''))+'/</span></div>'+(r.kind==='sim'?'<div class="kv"><span>Plan</span><span>IR Dept '+esc(r.tier)+'</span></div><div class="kv"><span>Newswire</span><span>'+esc(r.newswire)+'</span></div>':'<div class="kv"><span>Type</span><span>Real private preview</span></div>')+'</div>'
     +'<div class="nav"><button id="dPrev">&larr; Previous issuer</button><button id="dNext">Next issuer &rarr;</button></div>'
     +'</div>';
 }
@@ -746,8 +814,7 @@ document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeDrawer(); });
 fetch('switchboard/issuers.json').then(r=>r.json()).then(data=>{
   ALL=data;
   window.__issuers=data; window.__openIssuerDrawer=(n)=>{ setTimeout(()=>openDrawer(n),0); };
-  $('sLive').textContent=ALL.filter(r=>r.stage==='Live').length.toLocaleString('en-US');
-  $('kAvg').textContent=cad(ALL.reduce((a,r)=>a+r.cost,0)/ALL.length);
+  if($('sGated')) $('sGated').textContent=ALL.filter(r=>honestStage(r).gated).length.toLocaleString('en-US');
   apply();
   const m=/^#issuer-(\d{4})$/.exec(location.hash); if(m) openDrawer(+m[1]);
   window.__switchboardReady=true;
@@ -846,7 +913,7 @@ function rowHtml(r){
    +'<div class="lt hm-sm">'+touch(r.last_touch_days)+'</div>'
    +'<div class="hm-sm"><span class="bill '+(r.billing_status==='Past Due'?'pd':'cur')+'">'+esc(r.billing_status)+'</span></div>'
    +'<div class="why hm-md" title="'+esc(r.health_reason)+'">'+esc(r.health_reason)+'</div>'
-   +'<div class="site-col" style="text-align:right"><a class="open" href="'+esc(r.url)+'" target="_blank" rel="noopener">Live Site &rarr;</a></div>'
+   +'<div class="site-col" style="text-align:right"><a class="open" href="'+esc(r.url)+'" target="_blank" rel="noopener">'+(r.kind==='preview'?'Open Preview &rarr;':'Open Sim Site &rarr;')+'</a></div>'
    +'</div>';
 }
 let lastStart=-1,lastLen=-1;
@@ -888,7 +955,7 @@ function healthDrawerHtml(r){
     +'<div class="scorebox '+b+'"><div><div class="lbl">Health Score</div><div class="num">'+r.health_score+'</div></div>'
       +'<div style="flex:1"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="hb '+b+'"><i></i>'+BAND[b]+'</span><span class="bill '+(r.billing_status==='Past Due'?'pd':'cur')+'">'+esc(r.billing_status)+'</span></div>'
       +'<div class="why2">'+esc(r.health_reason)+'</div></div></div>'
-    +'<a class="big" href="'+esc(r.url)+'" target="_blank" rel="noopener">Open Live IR Site &rarr;</a>'
+    +'<a class="big" href="'+esc(r.url)+'" target="_blank" rel="noopener">'+(r.kind==='preview'?'Open Unofficial Preview Site &rarr;':'Open Simulated Issuer Site &rarr;')+'</a>'
     +'<div class="card"><h4>21-Day Signal Breakdown</h4><div class="sig '+b+'">'
       +'<div><b>'+r.emails_21d+'</b><span>Emails / back-and-forth</span></div>'
       +'<div><b>'+r.portal_logins_21d+'</b><span>Portal logins</span></div>'
@@ -1018,13 +1085,13 @@ function rowHtml(r){
   return '<div class="prow" data-n="'+r.n+'" role="button" tabindex="-1">'
    +'<div class="idx">#'+pad(r.n)+'</div>'
    +'<div class="iss"><span class="nm">'+esc(r.name)+'</span>'+(r.ticker?'<span class="tk">'+esc(r.exchange)+': '+esc(r.ticker)+'</span>':'')
-     +'<span class="tag'+(r.kind==='sim'?' sim':'')+'">'+esc(r.tag)+'</span><span class="msub">'+esc(r.tag)+(r.ticker?' &#183; '+esc(r.exchange)+': '+esc(r.ticker):'')+'</span><span class="ls '+LSCLS[ls]+'">'+esc(ls)+'</span><span class="psub">Onboarding &#183; '+(p?'D &rarr; P':'Still D')+' &#183; Subscribed</span></div>'
+     +'<span class="tag'+(r.kind==='sim'?' sim':'')+'">'+esc(r.tag)+'</span><span class="msub">'+esc(r.tag)+(r.ticker?' &#183; '+esc(r.exchange)+': '+esc(r.ticker):'')+'</span><span class="ls '+LSCLS[ls]+'">'+esc(ls)+'</span><span class="psub">Onboarding &#183; '+(p?(honestStage(r).gated?'D &rarr; GATED':'D &rarr; SIM'):'Still D')+' &#183; Subscribed</span></div>'
    +'<div class="pm-md"><span class="ls '+LSCLS[ls]+'">'+esc(ls)+'</span></div>'
    +'<div class="pm-md pm-st"><span class="pstage">Handed to Onboarding</span></div>'
-   +'<div class="pm-sm"><span class="dp"><span class="grade D">D</span>&rarr;<span class="grade '+(p?'P':'D off')+'">'+(p?'P':'D')+'</span></span></div>'
+   +'<div class="pm-sm"><span class="dp"><span class="grade D">D</span>&rarr;<span class="grade '+(p?(honestStage(r).gated?'gated':'sim'):'D off')+'">'+(p?honestStage(r).badge:'D')+'</span></span></div>'
    +'<div class="pm-md pm-or oreply">Preview sent &#183; <small>Replied, subscribed</small></div>'
-   +'<div class="r"><span class="grade '+r.grade+'">'+r.grade+'</span></div>'
-   +'<div class="r site-col"><a class="open" href="'+esc(r.url)+'" target="_blank" rel="noopener">Live Site &rarr;</a></div>'
+   +'<div class="r"><span class="grade '+(honestStage(r).gated?'gated':'sim')+'" title="'+(honestStage(r).gated?'Browser-Gated Pass (Playwright Inspector Gate)':'Programmatic Structural Pass Only, not browser-gated')+'">'+honestStage(r).badge+'</span></div>'
+   +'<div class="r site-col"><a class="open" href="'+esc(r.url)+'" target="_blank" rel="noopener">'+(r.kind==='preview'?'Open Preview &rarr;':'Open Sim Site &rarr;')+'</a></div>'
    +'</div>';
 }
 let lastStart=-1,lastLen=-1;
