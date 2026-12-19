@@ -1,0 +1,27 @@
+:root {
+  --font-display: 'Barlow Condensed', system-ui, sans-serif;
+  --font-body: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --header-bg: #131b24;
+  --header-ink: #ffffff;
+  --header-muted: rgba(232,238,245,0.84);
+  --header-border: rgba(194,65,12,0.3);
+  --header-hover: rgba(194,65,12,0.18);
+  --hero-bg: #131b24;
+  --hero-ink: #ffffff;
+  --hero-muted: rgba(232,238,245,0.88);
+  --hero-gradient: linear-gradient(125deg, #131b24 0%, #1e2c3b 100%);
+  --bg: #f4f6f8;
+  --surface-alt: #e8edf2;
+  --card-bg: #ffffff;
+  --ink: #141c24;
+  --heading: #141c24;
+  --muted: #4c5966;
+  --border: #d3dce6;
+  --accent: #c2410c;
+  --accent-soft: #fb923c;
+  --btn-primary-ink: #ffffff;
+  --radius: 6px;
+  --radius-sm: 4px;
+  --logo-h: 34px;
+}

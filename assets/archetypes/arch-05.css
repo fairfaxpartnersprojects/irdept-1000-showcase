@@ -1,0 +1,27 @@
+:root {
+  --font-display: 'Outfit', system-ui, sans-serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --header-bg: #0f172a;
+  --header-ink: #ffffff;
+  --header-muted: rgba(241,245,249,0.84);
+  --header-border: rgba(37,99,235,0.3);
+  --header-hover: rgba(37,99,235,0.18);
+  --hero-bg: #0f172a;
+  --hero-ink: #ffffff;
+  --hero-muted: rgba(226,232,240,0.88);
+  --hero-gradient: linear-gradient(120deg, #0f172a 0%, #1e293b 100%);
+  --bg: #ffffff;
+  --surface-alt: #f1f5f9;
+  --card-bg: #ffffff;
+  --ink: #0f172a;
+  --heading: #0f172a;
+  --muted: #475569;
+  --border: #e2e8f0;
+  --accent: #1d4ed8;
+  --accent-soft: #60a5fa;
+  --btn-primary-ink: #ffffff;
+  --radius: 14px;
+  --radius-sm: 8px;
+  --logo-h: 34px;
+}

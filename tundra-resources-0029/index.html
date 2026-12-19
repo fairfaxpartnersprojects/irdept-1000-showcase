@@ -1,709 +1,104 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 40%27%3E%3Crect width=%2740%27 height=%2740%27 fill=%27%230A0D12%27/%3E%3Cpolygon points=%2720,4 36,13 36,27 20,36 4,27 4,13%27 fill=%27none%27 stroke=%27%23C9A15B%27 stroke-width=%272%27/%3E%3C/svg%3E" />
-  <title>Tundra Resources Corp. (AIM: SUND) | Investor Relations</title>
-  <meta name="description" content="Investor relations for Tundra Resources Corp., a fictional sandbox issuer advancing mineral exploration in British Columbia and Yukon." />
-  <style>
-@font-face {
-  font-family: 'Cormorant Garamond';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(../assets/fonts/cormorant-garamond-400-latin-ext.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-@font-face {
-  font-family: 'Cormorant Garamond';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(../assets/fonts/cormorant-garamond-400-latin.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: 'Cormorant Garamond';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url(../assets/fonts/cormorant-garamond-500-latin-ext.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-@font-face {
-  font-family: 'Cormorant Garamond';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url(../assets/fonts/cormorant-garamond-500-latin.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: 'Cormorant Garamond';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url(../assets/fonts/cormorant-garamond-600-latin-ext.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-@font-face {
-  font-family: 'Cormorant Garamond';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url(../assets/fonts/cormorant-garamond-600-latin.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: 'JetBrains Mono';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(../assets/fonts/jetbrains-mono-400-latin-ext.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-@font-face {
-  font-family: 'JetBrains Mono';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(../assets/fonts/jetbrains-mono-400-latin.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: 'JetBrains Mono';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url(../assets/fonts/jetbrains-mono-500-latin-ext.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-@font-face {
-  font-family: 'JetBrains Mono';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url(../assets/fonts/jetbrains-mono-500-latin.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: 'Plus Jakarta Sans';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(../assets/fonts/plus-jakarta-sans-400-latin-ext.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-@font-face {
-  font-family: 'Plus Jakarta Sans';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(../assets/fonts/plus-jakarta-sans-400-latin.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: 'Plus Jakarta Sans';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url(../assets/fonts/plus-jakarta-sans-500-latin-ext.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-@font-face {
-  font-family: 'Plus Jakarta Sans';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url(../assets/fonts/plus-jakarta-sans-500-latin.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: 'Plus Jakarta Sans';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url(../assets/fonts/plus-jakarta-sans-600-latin-ext.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-@font-face {
-  font-family: 'Plus Jakarta Sans';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url(../assets/fonts/plus-jakarta-sans-600-latin.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-    :root {
-      --obsidian: #0A0D12; --charcoal: #121720; --charcoal-2: #171D28; --gold: #C9A15B; --gold-soft: #E2C58C;
-      --alabaster: #F4F1EA; --stone: #9CA3AF; --hair: 1px solid rgba(255,255,255,0.08);
-      --serif: "Cormorant Garamond", "Georgia", serif; --sans: "Plus Jakarta Sans", system-ui, sans-serif; --mono: "JetBrains Mono", ui-monospace, monospace;
-    }
-    *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    html, body { margin: 0; padding: 0; background: var(--obsidian); color: var(--alabaster); font-family: var(--sans); font-weight: 400; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
-    img { max-width: 100%; }
-    a { color: inherit; }
-    .wrap { max-width: 1240px; margin: 0 auto; padding: 0 32px; }
-    .mono { font-family: var(--mono); }
-    h1, h2, h3 { font-family: var(--serif); font-weight: 500; letter-spacing: -0.005em; margin: 0; }
-    .eyebrow { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); }
-    .section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 40px; }
-    .section-head h2 { font-size: clamp(2.1rem, 3.4vw, 3rem); line-height: 1.05; margin-top: 12px; }
-    .section-head p { color: var(--stone); max-width: 40ch; margin: 0; font-size: 0.95rem; }
-    section.block { padding: 104px 0; border-top: var(--hair); }
-
-    .topbar { position: sticky; top: 0; z-index: 50; background: rgba(10,13,18,0.82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: var(--hair); }
-    .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 76px; }
-    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; min-width: 0; }
-    .emblem { width: 34px; height: 34px; flex: none; }
-    .wordmark { font-family: var(--serif); font-size: 1.45rem; font-weight: 600; letter-spacing: 0.01em; white-space: nowrap; }
-    .wordmark small { display: block; font-family: var(--mono); font-size: 0.58rem; letter-spacing: 0.28em; color: var(--stone); font-weight: 400; margin-top: -4px; }
-    .ticker-pill { display: inline-flex; align-items: center; gap: 12px; border: 1px solid rgba(201,161,91,0.35); border-radius: 999px; padding: 6px 14px; font-family: var(--mono); font-size: 0.78rem; background: rgba(201,161,91,0.06); white-space: nowrap; }
-    .ticker-pill .sym { color: var(--gold); }
-    .ticker-pill .chg.up { color: #7BC79A; } .ticker-pill .chg.down { color: #E08A7A; }
-    .nav { display: flex; align-items: center; gap: 28px; }
-    .nav a { text-decoration: none; font-size: 0.86rem; color: rgba(244,241,234,0.78); letter-spacing: 0.02em; transition: color .2s; }
-    .nav a:hover { color: var(--gold-soft); }
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 24px; font-family: var(--sans); font-weight: 600; font-size: 0.86rem; letter-spacing: 0.04em; text-decoration: none; border: 1px solid transparent; cursor: pointer; transition: all .2s ease; white-space: nowrap; }
-    .btn-gold { background: var(--gold); color: #0A0D12; }
-    .btn-gold:hover { background: var(--gold-soft); }
-    .btn-ghost { border-color: rgba(244,241,234,0.35); color: var(--alabaster); background: rgba(10,13,18,0.25); }
-    .btn-ghost:hover { border-color: var(--gold); color: var(--gold-soft); }
-    .btn-sm { padding: 9px 18px; font-size: 0.8rem; }
-
-    .hero { position: relative; min-height: 82vh; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; background: var(--obsidian); }
-    .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 45%; }
-    .hero-overlay { position: absolute; inset: 0; background:
-        linear-gradient(90deg, rgba(10,13,18,0.92) 0%, rgba(10,13,18,0.7) 38%, rgba(10,13,18,0.18) 72%, rgba(10,13,18,0.35) 100%),
-        linear-gradient(180deg, rgba(10,13,18,0.55) 0%, rgba(10,13,18,0.05) 35%, rgba(10,13,18,0.55) 78%, rgba(10,13,18,0.98) 100%); }
-    .hero-content { position: relative; padding-top: 96px; padding-bottom: 64px; }
-    .hero .eyebrow { display: flex; align-items: center; gap: 14px; }
-    .hero .eyebrow::before { content: ""; width: 42px; height: 1px; background: var(--gold); }
-    .hero h1 { font-size: clamp(2.8rem, 5.6vw, 5rem); line-height: 1.0; margin: 22px 0 22px; max-width: 17.5ch; font-weight: 500; }
-    .hero h1 em { font-style: italic; color: var(--gold-soft); }
-    .hero-thesis { max-width: 56ch; color: rgba(244,241,234,0.82); font-size: 1.05rem; margin: 0 0 34px; }
-    .cta-row { display: flex; gap: 14px; flex-wrap: wrap; }
-    .kpi-strip { position: relative; border-top: var(--hair); background: rgba(10,13,18,0.55); backdrop-filter: blur(8px); }
-    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    .kpi { padding: 26px 28px; border-left: var(--hair); }
-    .kpi:first-child { border-left: 0; padding-left: 0; }
-    .kpi .label { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--stone); }
-    .kpi .value { font-family: var(--mono); font-size: 1.7rem; color: var(--alabaster); margin-top: 6px; line-height: 1.2; }
-    .kpi .value span { color: var(--gold); font-size: 1rem; margin-left: 4px; }
-    .kpi .sub { font-size: 0.78rem; color: var(--stone); margin-top: 2px; }
-
-    .market-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 28px; align-items: stretch; }
-    .panel { background: var(--charcoal); border: var(--hair); }
-    .chart-panel { padding: 28px 28px 18px; display: flex; flex-direction: column; }
-    .chart-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; margin-bottom: 10px; }
-    .chart-quote .sym { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.18em; color: var(--gold); }
-    .chart-quote .px { display: flex; align-items: baseline; gap: 12px; margin-top: 4px; }
-    .chart-quote .px strong { font-family: var(--mono); font-weight: 500; font-size: 2.1rem; }
-    .chart-quote .px .chg { font-family: var(--mono); font-size: 0.9rem; }
-    .up { color: #7BC79A; } .down { color: #E08A7A; }
-    .chart-quote .asof { font-size: 0.74rem; color: var(--stone); }
-    .tf { display: inline-flex; border: var(--hair); }
-    .tf button { background: transparent; color: var(--stone); border: 0; border-left: var(--hair); padding: 7px 14px; font-family: var(--mono); font-size: 0.75rem; cursor: pointer; }
-    .tf button:first-child { border-left: 0; }
-    .tf button.active { background: rgba(201,161,91,0.14); color: var(--gold-soft); }
-    .chart-wrap { position: relative; flex: 1; min-height: 300px; }
-    .chart-wrap svg { width: 100%; height: 100%; display: block; position: absolute; inset: 0; }
-    .chart-tip { position: absolute; pointer-events: none; background: var(--obsidian); border: 1px solid rgba(201,161,91,0.45); padding: 6px 10px; font-family: var(--mono); font-size: 0.72rem; transform: translate(-50%, -120%); display: none; white-space: nowrap; }
-    .chart-foot { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 0.7rem; color: var(--stone); margin-top: 8px; }
-    .share-card { padding: 28px; display: flex; flex-direction: column; }
-    .share-card h3 { font-size: 1.6rem; margin: 8px 0 18px; }
-    .share-row { display: flex; justify-content: space-between; align-items: baseline; padding: 13px 0; border-top: var(--hair); font-size: 0.88rem; }
-    .share-row span:first-child { color: var(--stone); }
-    .share-row span:last-child { font-family: var(--mono); }
-    .range { padding: 14px 0 6px; border-top: var(--hair); }
-    .range .lbl { display: flex; justify-content: space-between; font-size: 0.88rem; color: var(--stone); }
-    .range-track { position: relative; height: 3px; background: rgba(255,255,255,0.1); margin: 18px 0 8px; }
-    .range-fill { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(90deg, rgba(201,161,91,0.35), var(--gold)); }
-    .range-dot { position: absolute; top: 50%; width: 11px; height: 11px; border-radius: 50%; background: var(--gold); border: 2px solid var(--obsidian); transform: translate(-50%, -50%); }
-    .range-ends { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 0.75rem; }
-    .own { margin-top: 14px; padding-top: 14px; border-top: var(--hair); }
-    .own .lbl { font-size: 0.88rem; color: var(--stone); margin-bottom: 10px; }
-    .own-bar { display: flex; height: 8px; width: 100%; overflow: hidden; }
-    .own-legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; font-size: 0.76rem; color: var(--stone); }
-    .own-legend i { display: inline-block; width: 8px; height: 8px; margin-right: 6px; vertical-align: middle; }
-
-    .project-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 56px; align-items: center; }
-    .project-frame { position: relative; border: var(--hair); padding: 12px; background: var(--charcoal); }
-    .project-frame img { display: block; width: 100%; aspect-ratio: 4 / 4.4; object-fit: cover; }
-    .loc-badge { position: absolute; left: 28px; top: 28px; background: rgba(10,13,18,0.85); border: 1px solid rgba(201,161,91,0.45); color: var(--gold-soft); font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; padding: 7px 12px; }
-    .coords { position: absolute; right: 28px; bottom: 28px; background: rgba(10,13,18,0.85); border: var(--hair); font-family: var(--mono); font-size: 0.72rem; color: var(--alabaster); padding: 7px 12px; }
-    .project-copy h2 { font-size: clamp(2.1rem, 3.4vw, 3rem); line-height: 1.05; margin: 12px 0 18px; }
-    .project-copy p { color: rgba(244,241,234,0.78); margin: 0 0 14px; }
-    .proj-list { list-style: none; padding: 0; margin: 20px 0 26px; display: grid; gap: 8px; }
-    .proj-list li { display: flex; gap: 14px; align-items: baseline; font-size: 0.92rem; color: var(--alabaster); }
-    .proj-list .mono { color: var(--gold); font-size: 0.75rem; }
-    .drill-title { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--stone); margin-bottom: 10px; }
-    table.drill { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 0.8rem; }
-    table.drill th { text-align: left; font-weight: 400; color: var(--stone); font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; padding: 10px 10px; border-bottom: 1px solid rgba(201,161,91,0.35); }
-    table.drill td { padding: 13px 10px; border-bottom: var(--hair); }
-    table.drill td.grade { color: var(--gold-soft); }
-    .drill-note { font-size: 0.72rem; color: var(--stone); margin-top: 10px; }
-
-    .news-list { border-top: 1px solid rgba(255,255,255,0.12); }
-    .news-row { display: grid; grid-template-columns: 120px 120px minmax(0, 1fr) 150px; gap: 24px; align-items: start; padding: 28px 0; border-bottom: var(--hair); transition: background .2s; }
-    .news-row:hover { background: rgba(255,255,255,0.015); }
-    .news-date { font-family: var(--mono); font-size: 0.82rem; color: var(--stone); padding-top: 4px; }
-    .news-cat span { display: inline-block; font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); border: 1px solid rgba(201,161,91,0.4); padding: 4px 10px; white-space: nowrap; }
-    .news-body h3 { font-size: 1.45rem; line-height: 1.2; }
-    .news-body p { color: var(--stone); font-size: 0.9rem; margin: 8px 0 0; }
-    .news-link { justify-self: end; font-size: 0.82rem; color: var(--gold-soft); text-decoration: none; padding-top: 6px; white-space: nowrap; }
-
-    .leaders { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
-    .leader { background: var(--charcoal); border: var(--hair); padding: 26px 24px 28px; }
-    .portrait { width: 100%; aspect-ratio: 1 / 0.82; border: 1px solid rgba(201,161,91,0.38); display: flex; align-items: center; justify-content: center; margin-bottom: 22px; background: radial-gradient(circle at 50% 40%, rgba(201,161,91,0.12), rgba(10,13,18,0.2) 70%), var(--obsidian); position: relative; }
-    .portrait::after { content: ""; position: absolute; inset: 8px; border: 1px solid rgba(255,255,255,0.05); }
-    .portrait span { font-family: var(--serif); font-size: 3rem; color: var(--gold); letter-spacing: 0.06em; }
-    .leader h3 { font-size: 1.45rem; }
-    .leader .role { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin: 6px 0 12px; min-height: 2.6em; }
-    .leader p { color: var(--stone); font-size: 0.86rem; margin: 0; }
-
-    .invest-band { background: var(--charcoal); }
-    .invest-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: center; }
-    .deck-card { position: relative; border: 1px solid rgba(201,161,91,0.3); background: var(--obsidian); overflow: hidden; aspect-ratio: 16 / 10.5; }
-    .deck-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.55; }
-    .deck-card .deck-ov { position: absolute; inset: 0; background: linear-gradient(120deg, rgba(10,13,18,0.92), rgba(10,13,18,0.35)); }
-    .deck-card .deck-in { position: relative; height: 100%; padding: 34px; display: flex; flex-direction: column; justify-content: space-between; }
-    .deck-card h3 { font-size: 2.2rem; line-height: 1.05; max-width: 12ch; }
-    .deck-meta { font-family: var(--mono); font-size: 0.72rem; color: var(--stone); letter-spacing: 0.1em; }
-    .crm h2 { font-size: clamp(2rem, 3.2vw, 2.8rem); line-height: 1.05; margin: 12px 0 14px; }
-    .crm > p { color: var(--stone); margin: 0 0 24px; }
-    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-    .field label { display: block; font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--stone); margin-bottom: 6px; }
-    .field input, .field select { width: 100%; background: var(--obsidian); border: 1px solid rgba(255,255,255,0.12); color: var(--alabaster); padding: 12px 14px; font: inherit; font-size: 0.9rem; border-radius: 0; }
-    .field input:focus, .field select:focus { outline: none; border-color: var(--gold); }
-    .field.full { grid-column: 1 / -1; }
-    .crm .btn { margin-top: 18px; width: 100%; }
-    .form-ok { display: none; margin-top: 12px; color: var(--gold-soft); font-size: 0.86rem; }
-
-    .agent-fab { position: fixed; left: 24px; bottom: 24px; z-index: 60; display: inline-flex; align-items: center; gap: 10px; background: var(--obsidian); color: var(--alabaster); border: 1px solid rgba(201,161,91,0.6); padding: 12px 18px; font: 500 0.84rem var(--sans); cursor: pointer; box-shadow: 0 12px 40px rgba(0,0,0,0.5); }
-    .agent-fab:hover { border-color: var(--gold); color: var(--gold-soft); }
-    .agent-fab .fab-label { display: none; white-space: nowrap; opacity: 0; transition: opacity .3s ease; }
-    .agent-fab.collapsed { opacity: 0; pointer-events: none; }
-    .agent-fab.expanded { gap: 10px; padding: 12px 18px; }
-    .agent-fab { gap: 0; padding: 0; width: 46px; height: 46px; border-radius: 999px; justify-content: center; }
-    .agent-fab.expanded { border-radius: 0; width: auto; height: auto; }
-    .agent-fab.expanded .fab-label { display: inline; opacity: 1; }
-    .agent-fab .dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 4px rgba(201,161,91,0.18); }
-    .agent-panel { position: fixed; left: 24px; bottom: 84px; z-index: 61; width: 340px; max-width: calc(100vw - 32px); background: var(--charcoal); border: 1px solid rgba(201,161,91,0.35); display: none; box-shadow: 0 24px 60px rgba(0,0,0,0.6); }
-    .agent-panel.open { display: block; }
-    .agent-head { display: flex; justify-content: space-between; align-items: center; padding: 16px 18px; border-bottom: var(--hair); }
-    .agent-head strong { font-family: var(--serif); font-size: 1.2rem; font-weight: 600; }
-    .agent-head button { background: none; border: 0; color: var(--stone); font-size: 1.2rem; cursor: pointer; }
-    .agent-body { padding: 16px 18px; }
-    .agent-msg { background: var(--obsidian); border: var(--hair); padding: 12px 14px; font-size: 0.86rem; color: rgba(244,241,234,0.85); }
-    .agent-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-    .agent-chips span { border: 1px solid rgba(201,161,91,0.35); color: var(--gold-soft); font-size: 0.74rem; padding: 5px 10px; }
-    .agent-input { display: flex; border-top: var(--hair); }
-    .agent-input input { flex: 1; min-width: 0; background: transparent; border: 0; color: var(--alabaster); padding: 12px 14px; font: inherit; font-size: 0.84rem; }
-    .agent-input input:focus { outline: none; }
-    .agent-input button { background: var(--gold); border: 0; color: var(--obsidian); padding: 0 16px; font-weight: 600; cursor: pointer; }
-
-    footer { border-top: var(--hair); padding: 64px 0 36px; background: var(--obsidian); }
-    .foot-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr); gap: 40px; }
-    .foot-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
-    .foot-brand .wordmark { font-size: 1.35rem; }
-    footer h4 { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin: 0 0 14px; font-weight: 500; }
-    footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; font-size: 0.88rem; }
-    footer ul a { text-decoration: none; color: rgba(244,241,234,0.78); }
-    .foot-contact { font-size: 0.88rem; color: rgba(244,241,234,0.78); display: grid; gap: 8px; }
-    .foot-contact .mono { color: var(--alabaster); }
-    .disclaimer { margin-top: 44px; padding-top: 24px; border-top: var(--hair); color: var(--stone); font-size: 0.74rem; line-height: 1.7; }
-    .foot-bottom { margin-top: 22px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 0.78rem; color: var(--stone); }
-    .irdept-lockup { display: inline-flex; align-items: center; margin-left: auto; }
-    .irdept-lockup img { height: 26px; width: auto; filter: grayscale(1) opacity(0.65); transition: filter 0.25s ease, opacity 0.25s ease; display: block; }
-    .irdept-lockup:hover img { filter: none; opacity: 1; }
-
-    @media (max-width: 1024px) {
-      .nav { gap: 18px; }
-      .market-grid, .project-grid, .invest-grid { grid-template-columns: minmax(0, 1fr); }
-      .leaders { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .project-frame img { aspect-ratio: 4 / 3; }
-    }
-    @media (max-width: 760px) {
-      .wrap { padding: 0 20px; }
-      .topbar-inner { height: auto; flex-wrap: wrap; padding: 14px 0; gap: 12px; }
-      .nav { order: 3; width: 100%; flex-wrap: wrap; gap: 10px 18px; }
-      .wordmark { font-size: 1.2rem; }
-      .hero { min-height: 0; }
-      .hero-content { padding-top: 72px; padding-bottom: 44px; }
-      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .kpi { padding: 18px 16px; }
-      .kpi:nth-child(odd) { border-left: 0; padding-left: 0; }
-      .kpi:nth-child(n+3) { border-top: var(--hair); }
-      .kpi .value { font-size: 1.35rem; }
-      section.block { padding: 68px 0; }
-      .section-head { flex-direction: column; align-items: flex-start; }
-      .news-row { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-      .news-link { justify-self: start; }
-      .leaders, .form-grid, .foot-grid { grid-template-columns: minmax(0, 1fr); }
-      table.drill { font-size: 0.7rem; }
-      table.drill th, table.drill td { padding: 9px 5px; }
-      .agent-fab:not(.expanded) { display: none; }
-      .agent-fab { left: 14px; bottom: 14px; }
-      .agent-panel { left: 14px; }
-      .foot-bottom { flex-direction: column; align-items: flex-start; }
-      .irdept-lockup { margin-left: auto; align-self: flex-end; }
-    }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home | Tundra Resources Corp. (AIM: SUND)</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts-industrial.css" />
+  <link rel="stylesheet" href="../assets/grade-p-base.css" />
+  <link rel="stylesheet" href="../assets/archetypes/arch-02.css" />
 </head>
 <body>
-  <header class="topbar">
-    <div class="wrap topbar-inner">
-      <a class="brand" href="#top" aria-label="Tundra Resources Corp. home">
-        <svg class="emblem" viewBox="0 0 40 40" aria-hidden="true"><polygon points="20,2 37,12 37,28 20,38 3,28 3,12" fill="none" stroke="#C9A15B" stroke-width="1.2"/><polygon points="20,9 30,20 20,31 10,20" fill="none" stroke="#C9A15B" stroke-width="1"/><line x1="20" y1="2" x2="20" y2="38" stroke="#C9A15B" stroke-width="0.6" opacity="0.6"/><line x1="3" y1="20" x2="37" y2="20" stroke="#C9A15B" stroke-width="0.6" opacity="0.6"/></svg>
-        <span class="wordmark">Tundra Resources<small>AIM : SUND</small></span>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="index.html" aria-label="Tundra Resources Corp. Home">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMTAiIGhlaWdodD0iMzYiIHZpZXdCb3g9IjAgMCAyMTAgMzYiPjxyZWN0IHg9IjAiIHk9IjIiIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgcng9IjciIGZpbGw9IiMyNzMxM2IiIHN0cm9rZT0iI2Y1OWUwYiIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48dGV4dCB4PSIxNiIgeT0iMjMiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iNzAwIiBmb250LXNpemU9IjEzIiBmaWxsPSIjZjU5ZTBiIj5UUjwvdGV4dD48dGV4dCB4PSI0MiIgeT0iMTciIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iNzAwIiBmb250LXNpemU9IjEyLjUiIGZpbGw9IiNmZmZmZmYiPlR1bmRyYSBSZXNvdXJjZXMgQ29ycC48L3RleHQ+PHRleHQgeD0iNDIiIHk9IjMwIiBmb250LWZhbWlseT0ibW9ub3NwYWNlIiBmb250LXNpemU9IjkuNSIgZmlsbD0iI2Y1OWUwYiI+QUlNOiBTVU5EPC90ZXh0Pjwvc3ZnPg==" alt="Tundra Resources Corp. Logo" />
       </a>
-      <div class="ticker-pill" data-irdept-quote="true"><span class="sym">AIM: SUND</span><span>$2.95</span><span class="chg up">+3.99%</span></div>
-      <nav class="nav" aria-label="Primary">
-        <a href="#projects">Projects</a>
-        <a href="#investors">Investors</a>
-        <a href="#newsroom">Newsroom</a>
-        <a href="#leadership">Leadership</a>
-        <a href="#contact">Contact</a>
-        <a class="btn btn-gold btn-sm" href="./deck.html" data-irdept-deck="true">Investor Deck</a>
-      </nav>
+      <nav class="desktop-nav" aria-label="Primary Investor Navigation"><a href="index.html" class="active">Home</a><a href="company.html" class="">Company</a><a href="investors.html" class="">Investors</a><a href="deck.html" class="">Presentation</a><a href="news.html" class="">Newsroom</a><a href="leadership.html" class="">Leadership</a><a href="contact.html" class="">Contact</a></nav>
+      <button type="button" class="mobile-menu-btn" aria-label="Open navigation menu" aria-expanded="false">Menu</button>
     </div>
+    <div class="mobile-drawer" aria-label="Mobile Navigation"><nav><a href="index.html" class="active">Home</a><a href="company.html" class="">Company</a><a href="investors.html" class="">Investors</a><a href="deck.html" class="">Presentation</a><a href="news.html" class="">Newsroom</a><a href="leadership.html" class="">Leadership</a><a href="contact.html" class="">Contact</a></nav></div>
   </header>
-
-  <section class="hero" id="top">
-    <img class="hero-bg" src="../assets/mining-hero.jpg" alt="Alpine mineral exploration ridge at golden hour" width="1280" height="720" />
-    <div class="hero-overlay"></div>
-    <div class="wrap hero-content">
-      <div class="eyebrow">AIM: SUND &nbsp;|&nbsp; British Columbia &amp; Yukon</div>
-      <h1>Unlocking district-scale <em>gold and copper</em> discovery</h1>
-      <p class="hero-thesis">Tundra Resources Corp. is advancing a portfolio of road-accessible exploration assets anchored by the North Ridge Gold-Copper Trend, combining disciplined capital allocation with a technical team that has delivered multiple discoveries.</p>
-      <div class="cta-row">
-        <a class="btn btn-gold" href="#projects">Explore Flagship Projects</a>
-        <a class="btn btn-ghost" href="./deck.html">Download Corporate Presentation</a>
-      </div>
-    </div>
-    <div class="kpi-strip">
-      <div class="wrap kpi-grid">
-        <div class="kpi"><div class="label">Market Cap</div><div class="value">C$104.1<span>M</span></div><div class="sub">As of 2026-12-18 16:00 PT</div></div>
-        <div class="kpi"><div class="label">Cash &amp; Treasury</div><div class="value">C$23.4<span>M</span></div><div class="sub">Fully funded for Phase 2 drilling</div></div>
-        <div class="kpi"><div class="label">Flagship Resource</div><div class="value">2.34<span>Moz AuEq</span></div><div class="sub">Inferred resource estimate</div></div>
-        <div class="kpi"><div class="label">Land Package</div><div class="value">36,676<span>ha</span></div><div class="sub">Across 3 project areas</div></div>
-      </div>
-    </div>
-  </section>
-
   <main>
-    <section class="block" id="investors">
-      <div class="wrap">
-        <div class="section-head">
-          <div><div class="eyebrow">Investor Centre</div><h2>Market snapshot &amp; share structure</h2></div>
-          <p>Delayed quote data for demonstration. Figures are illustrative sandbox values for a fictional issuer.</p>
-        </div>
-        <div class="market-grid">
-          <div class="panel chart-panel">
-            <div class="chart-head">
-              <div class="chart-quote">
-                <div class="sym">AIM: SUND &nbsp; Stock Price &amp; Volume</div>
-                <div class="px"><strong>$2.95</strong><span class="chg up">+3.99%</span></div>
-                <div class="asof">Volume 566,789 &nbsp;|&nbsp; 2026-12-18 16:00 PT</div>
+            <section class="hero">
+              <div class="container hero-split">
+                <div>
+                  <span class="eyebrow">AIM: SUND | Mining/Resources</span>
+                  <h1>Disciplined Exploration and <em>Scalable Resource</em> Development</h1>
+                  <p class="hero-lead">Tundra Resources Corp. (AIM: SUND) is a mining/resources issuer focused on disciplined execution across North Ridge Gold-Copper Trend and complementary growth initiatives.</p>
+                  <div class="hero-actions">
+                    <a class="btn btn-primary" href="investors.html">Investor Centre</a>
+                    <a class="btn btn-secondary" href="deck.html">Investor Presentation</a>
+                    <a class="btn btn-secondary" href="news.html">Newsroom</a>
+                  </div>
+                </div>
+                <div class="hero-media-card"><img src="../assets/mining-project.jpg" alt="Tundra Resources Corp. operations" /></div>
               </div>
-              <div class="tf" role="tablist" aria-label="Chart timeframe">
-                <button type="button" data-tf="1M">1M</button>
-                <button type="button" data-tf="3M">3M</button>
-                <button type="button" data-tf="6M">6M</button>
-                <button type="button" data-tf="1Y" class="active">1Y</button>
-              </div>
-            </div>
-            <div class="chart-wrap" id="chartWrap">
-              <svg id="priceChart" viewBox="0 0 720 320" preserveAspectRatio="none" role="img" aria-label="Stock price and volume chart"></svg>
-              <div class="chart-tip" id="chartTip"></div>
-            </div>
-            <div class="chart-foot"><span id="chartStart"></span><span id="chartEnd"></span></div>
-          </div>
-          <aside class="panel share-card">
-            <div class="eyebrow">Capital Structure</div>
-            <h3>Share structure</h3>
-            <div class="share-row"><span>Shares Outstanding</span><span>35.29M</span></div>
-            <div class="share-row"><span>Market Capitalization</span><span>C$104.1M</span></div>
-            <div class="share-row"><span>Last Price</span><span>C$2.95</span></div>
-            <div class="range">
-              <div class="lbl"><span>52-Week Range</span></div>
-              <div class="range-track"><div class="range-fill" style="width:47.9%"></div><div class="range-dot" style="left:47.9%"></div></div>
-              <div class="range-ends"><span>C$1.79</span><span>C$4.21</span></div>
-            </div>
-            <div class="own">
-              <div class="lbl">Ownership Breakdown</div>
-              <div class="own-bar"><div style="width:20%;background:#C9A15B"></div><div style="width:24%;background:#8C919C"></div><div style="width:56%;background:#2A313D"></div></div>
-              <div class="own-legend"><span><i style="background:#C9A15B"></i>Insiders 20%</span><span><i style="background:#8C919C"></i>Institutions 24%</span><span><i style="background:#2A313D"></i>Retail 56%</span></div>
-            </div>
-          </aside>
-        </div>
-      </div>
-    </section>
-
-    <section class="block" id="projects">
-      <div class="wrap project-grid">
-        <figure class="project-frame" style="margin:0">
-          <img src="../assets/mining-project.jpg" alt="Mineralized quartz drill core in a geological core shack" width="1152" height="864" loading="lazy" />
-          <div class="loc-badge">Flagship &middot; British Columbia</div>
-          <div class="coords">57&deg;42'N &nbsp; 130&deg;18'W</div>
-        </figure>
-        <div class="project-copy">
-          <div class="eyebrow">Flagship Project</div>
-          <h2>North Ridge Gold-Copper Trend</h2>
-          <p>District-scale land package with year-round road access and nearby hydroelectric power. Mineralization is hosted in structurally controlled quartz veining with copper sulphides, returning consistent gold and copper grades across multiple drill fences.</p>
-          <p>Fully funded Phase 2 diamond drill program targeting high-grade mineralized zones.</p>
-          <ul class="proj-list"><li><span class="mono">01</span>North Ridge Gold-Copper Trend</li><li><span class="mono">02</span>West Basin Critical Minerals Belt</li><li><span class="mono">03</span>Highland Polymetallic Project</li></ul>
-          <div class="drill-title">Highlight Drill Intercepts</div>
-          <table class="drill">
-            <thead><tr><th>Hole ID</th><th>From to (m)</th><th>Interval</th><th>Grade</th></tr></thead>
-            <tbody>
-<tr><td>SUND-26-014</td><td>84.5 to 109.4</td><td>24.9 m</td><td class="grade">3.21 g/t Au, 1.31% Cu</td></tr>
-<tr><td>SUND-26-019</td><td>121.0 to 130.1</td><td>9.1 m</td><td class="grade">6.77 g/t Au, 0.65% Cu</td></tr>
-<tr><td>SUND-26-023</td><td>46.0 to 78.3</td><td>32.3 m</td><td class="grade">1.26 g/t Au, 0.74% Cu</td></tr>
-            </tbody>
-          </table>
-          <div class="drill-note">Illustrative intercepts for sandbox demonstration. Intervals are downhole lengths.</div>
-        </div>
-      </div>
-    </section>
-
-    <section class="block" id="newsroom">
-      <div class="wrap">
-        <div class="section-head">
-          <div><div class="eyebrow">Newsroom</div><h2>Latest news releases</h2></div>
-          <p>Distributed via TheNewswire and published automatically to this site.</p>
-        </div>
-        <div class="news-list">
-<article class="news-row">
-        <div class="news-date">2026.12.14</div>
-        <div class="news-cat"><span>Drilling</span></div>
-        <div class="news-body"><h3>Tundra Resources Corp. Announces Q4 Operational Milestone and 2027 Strategic Roadmap</h3><p>Management outlines key operational deliverables, capital allocation priorities, and upcoming investor milestones for the 2027 fiscal year.</p></div>
-        <a class="news-link" href="#newsroom">Read Release <span aria-hidden="true">&rarr;</span></a>
-      </article>
-<article class="news-row">
-        <div class="news-date">2026.11.28</div>
-        <div class="news-cat"><span>Drilling</span></div>
-        <div class="news-body"><h3>Tundra Resources Corp. Reports Third Quarter Financial Results and Strong Liquidity Position</h3><p>Quarterly filing highlights disciplined cost controls, expanding pipeline visibility, and continued execution across core operations.</p></div>
-        <a class="news-link" href="#newsroom">Read Release <span aria-hidden="true">&rarr;</span></a>
-      </article>
-<article class="news-row">
-        <div class="news-date">2026.10.19</div>
-        <div class="news-cat"><span>Drilling</span></div>
-        <div class="news-body"><h3>Tundra Resources Corp. Appoints Independent Board Advisor to Support Institutional Growth</h3><p>New board appointment strengthens capital markets governance and international institutional outreach.</p></div>
-        <a class="news-link" href="#newsroom">Read Release <span aria-hidden="true">&rarr;</span></a>
-      </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="block" id="leadership">
-      <div class="wrap">
-        <div class="section-head">
-          <div><div class="eyebrow">Leadership &amp; Board</div><h2>Experienced stewards of capital</h2></div>
-          <p>Experienced technical leadership with multiple past discoveries and mine builds.</p>
-        </div>
-        <div class="leaders">
-<article class="leader">
-        <div class="portrait"><span>SC</span></div>
-        <h3>Simon Callahan</h3>
-        <div class="role">Chief Executive Officer</div>
-        <p>Capital markets executive with a track record of financing and advancing junior explorers through discovery</p>
-      </article>
-<article class="leader">
-        <div class="portrait"><span>SS</span></div>
-        <h3>Simon Sorensen</h3>
-        <div class="role">Chief Financial Officer</div>
-        <p>Chartered accountant with two decades of public company reporting, treasury, and governance experience</p>
-      </article>
-<article class="leader">
-        <div class="portrait"><span>HS</span></div>
-        <h3>Hannah Sterling</h3>
-        <div class="role">VP Investor Relations &amp; Corporate Development</div>
-        <p>Investor relations lead focused on institutional outreach across North American and European markets</p>
-      </article>
-<article class="leader">
-        <div class="portrait"><span>HV</span></div>
-        <h3>Helena Voss</h3>
-        <div class="role">Independent Director &amp; Audit Chair</div>
-        <p>Former mining analyst and portfolio manager bringing institutional discipline to board oversight</p>
-      </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="block invest-band" id="contact">
-      <div class="wrap invest-grid">
+            </section>
+        <section class="kpi-strip"><div class="container"><div class="kpi-grid"><div class="kpi-card"><div class="kpi-label">Share Price</div><div class="kpi-value">C$2.95</div><div class="kpi-sub">AIM: SUND (+4.0%)</div></div><div class="kpi-card"><div class="kpi-label">Market Cap</div><div class="kpi-value">C$104.1M</div><div class="kpi-sub">Approx. 35.3M shares outstanding</div></div><div class="kpi-card"><div class="kpi-label">52-Week Range</div><div class="kpi-value">C$1.79 - C$4.21</div><div class="kpi-sub">Daily volume: 566,789</div></div><div class="kpi-card"><div class="kpi-label">Active Assets</div><div class="kpi-value">3 Core</div><div class="kpi-sub">Mining/Resources portfolio</div></div></div></div></section>
+        <section class="section"><div class="container">
+          <div class="section-header"><div><div class="section-eyebrow">Investment Thesis</div><h2>Strategic Highlights</h2><p class="section-sub">Tundra Resources Corp. (AIM: SUND) is a mining/resources issuer focused on disciplined execution across North Ridge Gold-Copper Trend and complementary growth initiatives.</p></div><a class="btn btn-outline" href="company.html">Explore Operations &rarr;</a></div>
+          <div class="grid-2"><div class="card"><div class="card-meta">Highlight 01</div><h3>North Ridge Gold-Copper Trend</h3><p>District-scale land package with year-round road access and nearby hydroelectric power</p></div><div class="card"><div class="card-meta">Highlight 02</div><h3>West Basin Critical Minerals Belt</h3><p>Fully funded Phase 2 diamond drill program targeting high-grade mineralized zones</p></div><div class="card"><div class="card-meta">Highlight 03</div><h3>Highland Polymetallic Project</h3><p>Experienced technical leadership with multiple past discoveries and mine builds</p></div><div class="card"><div class="card-meta">Highlight 04</div><h3>North Ridge Gold-Copper Trend</h3><p>Tight capital structure with strong institutional and insider alignment</p></div></div>
+        </div></section>
+        <section class="section section-alt"><div class="container">
+          <div class="section-header"><div><div class="section-eyebrow">Newsroom</div><h2>Latest Press Releases</h2><p class="section-sub">Official disclosures distributed via TheNewswire.</p></div><a class="btn btn-outline" href="news.html">All Releases &rarr;</a></div>
+          <div class="grid-3"><article class="card" data-news-year="2026"><div class="card-meta">2026-12-14 | TheNewswire</div><h3><a href="news/tundra-resources-corp-announces-q4-operational-milestone.html" style="color:var(--ink);">Tundra Resources Corp. Announces Q4 Operational Milestone and 2027 Strategic Roadmap</a></h3><p>Tundra Resources Corp. reports corporate and operational milestones across North Ridge Gold-Copper Trend and key strategic priorities.</p><div style="margin-top:auto;padding-top:8px;"><a href="news/tundra-resources-corp-announces-q4-operational-milestone.html" style="font-weight:600;">Read Full Release &rarr;</a></div></article><article class="card" data-news-year="2026"><div class="card-meta">2026-11-28 | TheNewswire</div><h3><a href="news/tundra-resources-corp-reports-third-quarter-financial-re.html" style="color:var(--ink);">Tundra Resources Corp. Reports Third Quarter Financial Results and Strong Liquidity Position</a></h3><p>Tundra Resources Corp. reports corporate and operational milestones across North Ridge Gold-Copper Trend and key strategic priorities.</p><div style="margin-top:auto;padding-top:8px;"><a href="news/tundra-resources-corp-reports-third-quarter-financial-re.html" style="font-weight:600;">Read Full Release &rarr;</a></div></article><article class="card" data-news-year="2026"><div class="card-meta">2026-10-19 | TheNewswire</div><h3><a href="news/tundra-resources-corp-appoints-independent-board-advisor.html" style="color:var(--ink);">Tundra Resources Corp. Appoints Independent Board Advisor to Support Institutional Growth</a></h3><p>Tundra Resources Corp. reports corporate and operational milestones across North Ridge Gold-Copper Trend and key strategic priorities.</p><div style="margin-top:auto;padding-top:8px;"><a href="news/tundra-resources-corp-appoints-independent-board-advisor.html" style="font-weight:600;">Read Full Release &rarr;</a></div></article></div>
+        </div></section>
+        <section class="section"><div class="container">
+          <div class="section-header"><div><div class="section-eyebrow">Stock Information</div><h2>Capital Structure Snapshot</h2></div><a class="btn btn-primary" href="investors.html">Full Investor Centre &rarr;</a></div>
+          <div class="table-wrap"><table><thead><tr><th>Metric</th><th>Current Value</th></tr></thead><tbody><tr><td><strong>Exchange &amp; Ticker</strong></td><td>AIM: SUND</td></tr><tr><td><strong>Shares Outstanding</strong></td><td>35.3 million basic</td></tr><tr><td><strong>Market Capitalization</strong></td><td>C$104.1 million</td></tr><tr><td><strong>52-Week Trading Range</strong></td><td>C$1.79 to C$4.21</td></tr><tr><td><strong>Primary Newswire</strong></td><td>TheNewswire</td></tr><tr><td><strong>Headquarters</strong></td><td>Denver, Colorado</td></tr></tbody></table></div>
+        </div></section>
+        <section class="section section-alt"><div class="container"><div class="subscribe-box">
+          <div><div class="section-eyebrow">Investor Alerts</div><h2 style="margin-bottom:8px;">Subscribe for Updates</h2><p class="section-sub">Receive Tundra Resources Corp. press releases, quarterly financial results, and investor presentation updates.</p></div>
+          <form data-ir-form="subscribe"><div class="form-row"><input class="form-input" type="email" required placeholder="Enter your email" aria-label="Email address" /><button class="btn btn-primary" type="submit">Subscribe</button></div><div class="form-msg" role="status" aria-live="polite"></div></form>
+        </div></div></section></main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
         <div>
-          <div class="deck-card">
-            <img src="../assets/mining-hero.jpg" alt="" aria-hidden="true" loading="lazy" />
-            <div class="deck-ov"></div>
-            <div class="deck-in">
-              <div class="deck-meta">CORPORATE PRESENTATION &nbsp;|&nbsp; DECEMBER 2026</div>
-              <h3>Tundra Resources Investor Presentation</h3>
-              <div><a class="btn btn-gold btn-sm" href="./deck.html">View Presentation</a></div>
-            </div>
-          </div>
+          <h4>Tundra Resources Corp.</h4>
+          <p style="margin:0 0 10px;font-size:0.9rem;color:rgba(255,255,255,0.78);">AIM: SUND | Mining/Resources</p>
+          <p style="margin:0;font-size:0.84rem;color:rgba(255,255,255,0.62);">Denver, Colorado</p>
         </div>
-        <div class="crm">
-          <div class="eyebrow">Investor Alerts</div>
-          <h2>Stay ahead of every milestone</h2>
-          <p>Join the Tundra Resources Corp. investor list to receive news releases, presentation updates, and corporate developments as they are published.</p>
-          <form data-irdept-crm-form="true" data-client-id="SIM-0029" action="#contact" method="post">
-            <div class="form-grid">
-              <div class="field"><label for="ir-first">First Name</label><input id="ir-first" name="first_name" type="text" autocomplete="given-name" required /></div>
-              <div class="field"><label for="ir-last">Last Name</label><input id="ir-last" name="last_name" type="text" autocomplete="family-name" required /></div>
-              <div class="field full"><label for="ir-email">Email</label><input id="ir-email" name="email" type="email" autocomplete="email" required /></div>
-              <div class="field full"><label for="ir-type">Investor Type</label>
-                <select id="ir-type" name="investor_type"><option>Retail Investor</option><option>Institutional Investor</option><option>Analyst</option><option>Broker or Advisor</option><option>Media</option></select>
-              </div>
+        <div>
+          <h4>Investor Portal</h4>
+          <ul class="footer-links">
+            <li><a href="company.html">Company &amp; Operations</a></li>
+            <li><a href="investors.html">Investors &amp; Capital Structure</a></li>
+            <li><a href="deck.html">Investor Presentation</a></li>
+            <li><a href="news.html">Newsroom</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Governance &amp; Legal</h4>
+          <ul class="footer-links">
+            <li><a href="leadership.html">Leadership &amp; Governance</a></li>
+            <li><a href="contact.html">Investor Contact</a></li>
+            <li><a href="disclaimer.html">Disclaimer</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Use</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Subscribe for Updates</h4>
+          <form data-ir-form="subscribe">
+            <div class="form-row">
+              <input class="form-input" type="email" required placeholder="investor@example.com" aria-label="Email address" />
+              <button class="btn btn-primary" type="submit">Subscribe</button>
             </div>
-            <button class="btn btn-gold" type="submit">Subscribe</button>
-            <div class="form-ok" role="status">Thank you. You are subscribed to Tundra Resources Corp. investor alerts.</div>
+            <div class="form-msg" role="status" aria-live="polite"></div>
           </form>
         </div>
       </div>
-    </section>
-  </main>
-
-  <button class="agent-fab" type="button" id="agentFab" aria-expanded="false" aria-controls="agentPanel" aria-label="Ask Tundra Resources IR Agent"><span class="dot"></span><span class="fab-label">Ask Tundra Resources IR Agent</span></button>
-  <div class="agent-panel" id="agentPanel" data-irdept-agent="true" role="dialog" aria-label="Tundra Resources Corp. on-site IR agent">
-    <div class="agent-head"><strong>Tundra Resources IR Agent</strong><button type="button" id="agentClose" aria-label="Close">&times;</button></div>
-    <div class="agent-body">
-      <div class="agent-msg">Hello, I am the Tundra Resources Corp. on-site IR agent, available 24/7. Ask me about our projects, drill results, share structure, filings, or recent news releases.</div>
-      <div class="agent-chips"><span>Latest drill results</span><span>Share structure</span><span>Investor deck</span></div>
-    </div>
-    <div class="agent-input"><input type="text" placeholder="Ask a question" aria-label="Ask the IR agent" /><button type="button">Send</button></div>
-  </div>
-
-  <footer>
-    <div class="wrap">
-      <div class="foot-grid">
-        <div>
-          <div class="foot-brand">
-            <svg class="emblem" viewBox="0 0 40 40" aria-hidden="true"><polygon points="20,2 37,12 37,28 20,38 3,28 3,12" fill="none" stroke="#C9A15B" stroke-width="1.2"/><polygon points="20,9 30,20 20,31 10,20" fill="none" stroke="#C9A15B" stroke-width="1"/></svg>
-            <span class="wordmark">Tundra Resources</span>
-          </div>
-          <p style="color:var(--stone);font-size:0.86rem;max-width:38ch;margin:0">Advancing district-scale gold and copper exploration across British Columbia and Yukon.</p>
-        </div>
-        <div>
-          <h4>Investor Relations</h4>
-          <div class="foot-contact">
-            <span>Dedicated IR line <span class="mono">+1 (604) 555-0797</span></span>
-            <span>Email <span class="mono">ir@tundra-resources-0029.ir-sandbox.test</span></span>
-            <span>Vancouver, British Columbia</span>
-          </div>
-        </div>
-        <div>
-          <h4>Explore</h4>
-          <ul>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#investors">Investors</a></li>
-            <li><a href="#newsroom">Newsroom</a></li>
-            <li><a href="#leadership">Leadership</a></li>
-            <li><a href="./deck.html">Investor Deck</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="disclaimer">Forward-looking information: certain statements on this website are forward-looking and involve known and unknown risks and uncertainties. Actual results may differ materially. Mineral resource figures are illustrative and sandbox demonstration only. This website represents a fictional issuer created for demonstration purposes.</div>
-      <div class="foot-bottom">
-        <div>&copy; 2026 Tundra Resources Corp.. All rights reserved.</div>
-        <a href="https://irdept.app" target="_blank" rel="noopener noreferrer" class="irdept-lockup" aria-label="IR Dept">
-          <img src="https://irdept.app/irdept-lockup-light.svg" alt="IR Dept" />
+      <div class="footer-bottom">
+        <span>&copy; 2026 Tundra Resources Corp.. All rights reserved.</span>
+        <a class="irdept-lockup" href="https://irdept.app" target="_blank" rel="noopener" aria-label="IR Dept">
+          <img src="https://irdept.app/irdept-lockup-light.svg" alt="IR Dept" height="26" />
         </a>
       </div>
     </div>
   </footer>
-
-  <script type="application/json" id="seriesData">{"prices":[2.616,2.621,2.65,2.679,2.638,2.659,2.642,2.692,2.651,2.675,2.623,2.69,2.672,2.637,2.693,2.718,2.681,2.719,2.775,2.749,2.736,2.69,2.75,2.802,2.858,2.906,2.914,2.861,2.843,2.803,2.748,2.796,2.783,2.755,2.7,2.684,2.646,2.702,2.761,2.789,2.83,2.844,2.812,2.771,2.797,2.811,2.85,2.907,2.868,2.84,2.901,2.953,2.968,2.925,2.877,2.847,2.9,2.854,2.83,2.875,2.883,2.911,2.886,2.939,2.89,2.877,2.891,2.857,2.814,2.851,2.858,2.919,2.915,2.965,2.956,2.954,2.94,2.958,2.993,3.018,3.028,3.08,3.129,3.111,3.074,3.105,3.114,3.141,3.16,3.204,3.235,3.186,3.212,3.218,3.202,3.191,3.152,3.121,3.156,3.125,3.116,3.099,3.121,3.169,3.151,3.205,3.256,3.222,3.228,3.243,3.258,3.219,3.181,3.153,3.157,3.182,3.204,3.163,3.142,3.124,3.08,3.061,3.081,3.112,3.074,3.079,3.086,3.087,3.12,3.089,3.13,3.098,3.063,3.089,3.092,3.123,3.153,3.154,3.197,3.183,3.141,3.116,3.126,3.112,3.116,3.163,3.124,3.139,3.158,3.175,3.223,3.258,3.281,3.318,3.309,3.288,3.286,3.287,3.324,3.291,3.332,3.305,3.286,3.274,3.241,3.213,3.209,3.227,3.227,3.263,3.303,3.279,3.24,3.264,3.274,3.253,3.223,3.238,3.281,3.253,3.227,3.193,3.19,3.206,3.181,3.176,3.154,3.163,3.184,3.164,3.133,3.158,3.148,3.118,3.117,3.121,3.131,3.153,3.124,3.163,3.186,3.182,3.176,3.189,3.163,3.143,3.139,3.179,3.21,3.187,3.18,3.195,3.209,3.22,3.258,3.247,3.233,3.209,3.241,3.238,3.227,3.201,3.184,3.17,3.158,3.155,3.193,3.181,3.184,3.171,3.181,3.183,3.201,3.199,3.219,3.236,3.244,3.253,3.255,3.272,3.247,3.281,3.315,3.294,3.305,3.279,3.303,3.275,3.281,3.293,3.323,2.95],"volumes":[226238,494896,798153,669372,642143,611533,776441,334488,322627,575115,417015,890187,740021,724658,724330,894347,679804,372821,684308,797700,516891,601101,215030,469711,410797,330939,659699,554488,420635,641582,917913,884431,457256,474117,642922,200142,541776,536131,440923,398045,451829,788353,365398,298939,427320,881394,722154,280757,472718,402920,753315,518270,764732,923120,509172,385726,234897,355748,873361,278424,933466,270433,465590,440987,280653,222779,456590,608382,792567,677792,897498,483820,282593,332789,859206,402441,767028,510359,898575,719370,799250,682525,492045,901814,708030,316911,433193,594689,325279,560298,522082,223190,672581,428551,922664,819634,865670,599708,791065,581038,702850,836427,709914,499101,817449,750238,654206,311767,870601,553259,773633,836348,382320,934297,585020,667088,412725,569726,554986,505436,672629,284932,860556,221861,579431,549654,703681,472587,400631,724184,445804,719207,827688,322627,540512,859839,693591,892012,285390,483937,392852,634256,731150,924500,505816,429625,274774,876537,631747,866529,858196,567748,910822,482535,434593,652668,849971,441917,450383,688684,211422,461043,643742,461891,295714,482802,203852,715129,662269,692171,892693,593010,455948,328126,407087,550458,855792,229525,883806,434742,892091,328439,216725,655149,492019,707933,830829,764919,630417,419611,890223,759498,566871,233780,638797,399904,511621,778714,399416,579606,817113,784898,557926,910852,913708,414357,698183,887449,473503,827940,637542,500683,804440,759869,393760,399728,612216,786820,911392,860564,491388,453865,317622,796305,326882,462079,382598,721419,362038,639925,436908,779268,817847,701831,799153,721536,399105,860141,294426,318639,278318,516758,442921,476266,571466,795002,395409,580466,228831,908236,439474,566789],"dates":["2026-01-01","2026-01-02","2026-01-05","2026-01-06","2026-01-07","2026-01-08","2026-01-09","2026-01-12","2026-01-13","2026-01-14","2026-01-15","2026-01-16","2026-01-19","2026-01-20","2026-01-21","2026-01-22","2026-01-23","2026-01-26","2026-01-27","2026-01-28","2026-01-29","2026-01-30","2026-02-02","2026-02-03","2026-02-04","2026-02-05","2026-02-06","2026-02-09","2026-02-10","2026-02-11","2026-02-12","2026-02-13","2026-02-16","2026-02-17","2026-02-18","2026-02-19","2026-02-20","2026-02-23","2026-02-24","2026-02-25","2026-02-26","2026-02-27","2026-03-02","2026-03-03","2026-03-04","2026-03-05","2026-03-06","2026-03-09","2026-03-10","2026-03-11","2026-03-12","2026-03-13","2026-03-16","2026-03-17","2026-03-18","2026-03-19","2026-03-20","2026-03-23","2026-03-24","2026-03-25","2026-03-26","2026-03-27","2026-03-30","2026-03-31","2026-04-01","2026-04-02","2026-04-03","2026-04-06","2026-04-07","2026-04-08","2026-04-09","2026-04-10","2026-04-13","2026-04-14","2026-04-15","2026-04-16","2026-04-17","2026-04-20","2026-04-21","2026-04-22","2026-04-23","2026-04-24","2026-04-27","2026-04-28","2026-04-29","2026-04-30","2026-05-01","2026-05-04","2026-05-05","2026-05-06","2026-05-07","2026-05-08","2026-05-11","2026-05-12","2026-05-13","2026-05-14","2026-05-15","2026-05-18","2026-05-19","2026-05-20","2026-05-21","2026-05-22","2026-05-25","2026-05-26","2026-05-27","2026-05-28","2026-05-29","2026-06-01","2026-06-02","2026-06-03","2026-06-04","2026-06-05","2026-06-08","2026-06-09","2026-06-10","2026-06-11","2026-06-12","2026-06-15","2026-06-16","2026-06-17","2026-06-18","2026-06-19","2026-06-22","2026-06-23","2026-06-24","2026-06-25","2026-06-26","2026-06-29","2026-06-30","2026-07-01","2026-07-02","2026-07-03","2026-07-06","2026-07-07","2026-07-08","2026-07-09","2026-07-10","2026-07-13","2026-07-14","2026-07-15","2026-07-16","2026-07-17","2026-07-20","2026-07-21","2026-07-22","2026-07-23","2026-07-24","2026-07-27","2026-07-28","2026-07-29","2026-07-30","2026-07-31","2026-08-03","2026-08-04","2026-08-05","2026-08-06","2026-08-07","2026-08-10","2026-08-11","2026-08-12","2026-08-13","2026-08-14","2026-08-17","2026-08-18","2026-08-19","2026-08-20","2026-08-21","2026-08-24","2026-08-25","2026-08-26","2026-08-27","2026-08-28","2026-08-31","2026-09-01","2026-09-02","2026-09-03","2026-09-04","2026-09-07","2026-09-08","2026-09-09","2026-09-10","2026-09-11","2026-09-14","2026-09-15","2026-09-16","2026-09-17","2026-09-18","2026-09-21","2026-09-22","2026-09-23","2026-09-24","2026-09-25","2026-09-28","2026-09-29","2026-09-30","2026-10-01","2026-10-02","2026-10-05","2026-10-06","2026-10-07","2026-10-08","2026-10-09","2026-10-12","2026-10-13","2026-10-14","2026-10-15","2026-10-16","2026-10-19","2026-10-20","2026-10-21","2026-10-22","2026-10-23","2026-10-26","2026-10-27","2026-10-28","2026-10-29","2026-10-30","2026-11-02","2026-11-03","2026-11-04","2026-11-05","2026-11-06","2026-11-09","2026-11-10","2026-11-11","2026-11-12","2026-11-13","2026-11-16","2026-11-17","2026-11-18","2026-11-19","2026-11-20","2026-11-23","2026-11-24","2026-11-25","2026-11-26","2026-11-27","2026-11-30","2026-12-01","2026-12-02","2026-12-03","2026-12-04","2026-12-07","2026-12-08","2026-12-09","2026-12-10","2026-12-11","2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-18"]}</script>
-  <script>
-  (function () {
-    var data = JSON.parse(document.getElementById("seriesData").textContent);
-    var svg = document.getElementById("priceChart");
-    var tip = document.getElementById("chartTip");
-    var wrap = document.getElementById("chartWrap");
-    var NS = "http://www.w3.org/2000/svg";
-    var spans = { "1M": 21, "3M": 63, "6M": 126, "1Y": 252 };
-    var current = "1Y";
-    var W = 720, H = 320, padL = 8, padR = 56, padT = 16, priceH = 220, volTop = 252, volH = 60;
-    var view = null;
-    function el(n, a) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); return e; }
-    function fmtD(iso) { var m = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]; var p = iso.split("-"); return m[+p[1] - 1] + " " + (+p[2]) + ", " + p[0]; }
-    function draw() {
-      var n = Math.min(spans[current], data.prices.length);
-      var p = data.prices.slice(-n), v = data.volumes.slice(-n), d = data.dates.slice(-n);
-      while (svg.firstChild) svg.removeChild(svg.firstChild);
-      var min = Math.min.apply(null, p), max = Math.max.apply(null, p);
-      var pad = (max - min) * 0.12 || 0.1; min -= pad; max += pad;
-      var vmax = Math.max.apply(null, v);
-      var x = function (i) { return padL + (i / (p.length - 1)) * (W - padL - padR); };
-      var y = function (val) { return padT + (1 - (val - min) / (max - min)) * priceH; };
-      var defs = el("defs", {});
-      var grad = el("linearGradient", { id: "goldFill", x1: 0, y1: 0, x2: 0, y2: 1 });
-      grad.appendChild(el("stop", { offset: "0%", "stop-color": "#C9A15B", "stop-opacity": 0.38 }));
-      grad.appendChild(el("stop", { offset: "100%", "stop-color": "#C9A15B", "stop-opacity": 0 }));
-      defs.appendChild(grad); svg.appendChild(defs);
-      for (var g = 0; g <= 4; g++) {
-        var gy = padT + (g / 4) * priceH;
-        svg.appendChild(el("line", { x1: padL, x2: W - padR, y1: gy, y2: gy, stroke: "rgba(255,255,255,0.07)", "stroke-width": 1 }));
-        var t = el("text", { x: W - padR + 10, y: gy + 4, fill: "#9CA3AF", "font-size": 11, "font-family": "JetBrains Mono, monospace" });
-        t.textContent = (max - (g / 4) * (max - min)).toFixed(2);
-        svg.appendChild(t);
-      }
-      var bw = Math.max(1.2, ((W - padL - padR) / p.length) * 0.6);
-      for (var i = 0; i < v.length; i++) {
-        var bh = (v[i] / vmax) * volH;
-        svg.appendChild(el("rect", { x: x(i) - bw / 2, y: volTop + volH - bh, width: bw, height: bh, fill: "rgba(201,161,91,0.28)" }));
-      }
-      var line = p.map(function (val, i) { return (i ? "L" : "M") + x(i).toFixed(1) + " " + y(val).toFixed(1); }).join(" ");
-      svg.appendChild(el("path", { d: line + " L" + x(p.length - 1).toFixed(1) + " " + (padT + priceH) + " L" + x(0).toFixed(1) + " " + (padT + priceH) + " Z", fill: "url(#goldFill)" }));
-      svg.appendChild(el("path", { d: line, fill: "none", stroke: "#C9A15B", "stroke-width": 2, "vector-effect": "non-scaling-stroke", "stroke-linejoin": "round" }));
-      svg.appendChild(el("circle", { cx: x(p.length - 1), cy: y(p[p.length - 1]), r: 4, fill: "#E2C58C", stroke: "#0A0D12", "stroke-width": 1.5 }));
-      var hover = el("line", { id: "hoverLine", x1: 0, x2: 0, y1: padT, y2: volTop + volH, stroke: "rgba(226,197,140,0.5)", "stroke-width": 1, visibility: "hidden" });
-      svg.appendChild(hover);
-      view = { p: p, v: v, d: d, x: x, y: y };
-      document.getElementById("chartStart").textContent = fmtD(d[0]);
-      document.getElementById("chartEnd").textContent = fmtD(d[d.length - 1]);
-    }
-    var btns = document.querySelectorAll(".tf button");
-    btns.forEach(function (b) {
-      b.addEventListener("click", function () {
-        current = b.getAttribute("data-tf");
-        btns.forEach(function (o) { o.classList.toggle("active", o === b); });
-        draw();
-      });
-    });
-    wrap.addEventListener("mousemove", function (e) {
-      if (!view) return;
-      var r = wrap.getBoundingClientRect();
-      var sx = ((e.clientX - r.left) / r.width) * W;
-      var i = Math.round(((sx - padL) / (W - padL - padR)) * (view.p.length - 1));
-      i = Math.max(0, Math.min(view.p.length - 1, i));
-      var hl = document.getElementById("hoverLine");
-      hl.setAttribute("x1", view.x(i)); hl.setAttribute("x2", view.x(i)); hl.setAttribute("visibility", "visible");
-      tip.style.display = "block";
-      tip.style.left = ((view.x(i) / W) * r.width) + "px";
-      tip.style.top = ((view.y(view.p[i]) / H) * r.height) + "px";
-      tip.textContent = fmtD(view.d[i]) + "  $" + view.p[i].toFixed(2) + "  Vol " + view.v[i].toLocaleString("en-US");
-    });
-    wrap.addEventListener("mouseleave", function () { tip.style.display = "none"; var hl = document.getElementById("hoverLine"); if (hl) hl.setAttribute("visibility", "hidden"); });
-    draw();
-
-    var fab = document.getElementById("agentFab"), panel = document.getElementById("agentPanel");
-    var onScroll = function () { fab.classList.toggle("expanded", window.scrollY > 80);
-      var ft = document.querySelector("footer").getBoundingClientRect();
-      var fr = fab.getBoundingClientRect();
-      fab.classList.toggle("collapsed", ft.top < fr.bottom + 12 && !panel.classList.contains("open")); }; window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
-    fab.addEventListener("click", function () { var o = panel.classList.toggle("open"); fab.setAttribute("aria-expanded", o ? "true" : "false"); });
-    document.getElementById("agentClose").addEventListener("click", function () { panel.classList.remove("open"); fab.setAttribute("aria-expanded", "false"); });
-    document.getElementById("agentClose").addEventListener("click", onScroll);
-    fab.addEventListener("click", onScroll);
-    var form = document.querySelector('form[data-irdept-crm-form="true"]');
-    form.addEventListener("submit", function (e) { e.preventDefault(); form.querySelector(".form-ok").style.display = "block"; });
-  })();
-  </script>
+  <script>window.__IR_DATA__ = {"name": "Tundra Resources Corp.", "short": "Tundra", "sectorLabel": "Mining/Resources", "hq": "Denver, Colorado", "kpis": [{"label": "Share Price", "value": "C$2.95"}, {"label": "Market Cap", "value": "C$104.1M"}, {"label": "52-Week Range", "value": "C$1.79 - C$4.21"}, {"label": "Active Assets", "value": "3 Core"}], "facts": [["Exchange & Ticker", "AIM: SUND"], ["Shares Outstanding", "35.3 million basic"], ["Market Capitalization", "C$104.1 million"], ["52-Week Trading Range", "C$1.79 to C$4.21"], ["Primary Newswire", "TheNewswire"], ["Headquarters", "Denver, Colorado"]], "leaders": [{"name": "Simon Callahan", "role": "Chief Executive Officer"}, {"name": "Simon Sorensen", "role": "Chief Financial Officer"}, {"name": "Hannah Sterling", "role": "VP Investor Relations & Corporate Development"}], "news": [{"date": "2026-12-14", "headline": "Tundra Resources Corp. Announces Q4 Operational Milestone and 2027 Strategic Roadmap"}, {"date": "2026-11-28", "headline": "Tundra Resources Corp. Reports Third Quarter Financial Results and Strong Liquidity Position"}, {"date": "2026-10-19", "headline": "Tundra Resources Corp. Appoints Independent Board Advisor to Support Institutional Growth"}]};</script>
+  <script src="../assets/grade-p-agent.js"></script>
 </body>
 </html>

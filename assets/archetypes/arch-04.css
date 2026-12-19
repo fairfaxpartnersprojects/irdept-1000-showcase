@@ -1,0 +1,27 @@
+:root {
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'Space Mono', monospace;
+  --header-bg: #0b0d1f;
+  --header-ink: #ffffff;
+  --header-muted: rgba(226,232,255,0.82);
+  --header-border: rgba(99,102,241,0.28);
+  --header-hover: rgba(99,102,241,0.18);
+  --hero-bg: #0b0d1f;
+  --hero-ink: #ffffff;
+  --hero-muted: rgba(226,232,255,0.86);
+  --hero-gradient: linear-gradient(125deg, #0b0d1f 0%, #171a3b 100%);
+  --bg: #f8fafc;
+  --surface-alt: #eef2ff;
+  --card-bg: #ffffff;
+  --ink: #0f172a;
+  --heading: #0f172a;
+  --muted: #475569;
+  --border: #dbe4f3;
+  --accent: #4f46e5;
+  --accent-soft: #818cf8;
+  --btn-primary-ink: #ffffff;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --logo-h: 34px;
+}
