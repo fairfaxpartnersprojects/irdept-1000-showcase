@@ -214,8 +214,8 @@ a{color:inherit}
     <span class="div"></span>
     <div class="crumb">Control Center <i>/</i> Onboarding Switchboard</div>
     <nav class="vtabs" role="tablist" aria-label="Control Center views">
-      <a class="vtab" id="tabSwitch" role="tab" href="#switchboard" aria-selected="true" aria-controls="viewSwitch">Switchboard</a>
-      <a class="vtab" id="tabHealth" role="tab" href="#health" aria-selected="false" aria-controls="viewHealth"><span class="dot" aria-hidden="true"></span>Client Health</a>
+      <button type="button" class="vtab" id="tabSwitch" role="tab" aria-selected="true" aria-controls="viewSwitch">Switchboard</button>
+      <button type="button" class="vtab" id="tabHealth" role="tab" aria-selected="false" aria-controls="viewHealth"><span class="dot" aria-hidden="true"></span>Client Health</button>
     </nav>
   </div>
   <div class="kpis">
@@ -465,7 +465,6 @@ function openDrawer(n){
   $('dPrev').onclick=()=>openDrawer(Math.max(1,n-1));
   $('dNext').onclick=()=>openDrawer(Math.min(ALL.length,n+1));
   render(true);
-  if(history.replaceState) history.replaceState(null,'','#issuer-'+pad(n));
 }
 function closeDrawer(){ drawer.classList.remove('on'); drawer.setAttribute('aria-hidden','true'); scrim.classList.remove('on'); sel=null; render(true); if(history.replaceState) history.replaceState(null,'',location.pathname); }
 scrim.addEventListener('click',closeDrawer);
@@ -635,11 +634,9 @@ function openHealth(n){
   $('hdPrev').onclick=()=>{ if(i>0) openHealth(VIEW[i-1].n); else if(i<0) openHealth(n); };
   $('hdNext').onclick=()=>{ if(i>=0&&i<VIEW.length-1) openHealth(VIEW[i+1].n); };
   render(true);
-  if(history.replaceState) history.replaceState(null,'','#health-'+pad(n));
 }
 function closeHealth(){
   drawer.classList.remove('on'); drawer.setAttribute('aria-hidden','true'); scrim.classList.remove('on'); hsel=null; render(true);
-  if(history.replaceState) history.replaceState(null,'','#health');
 }
 function hideDrawer(){ drawer.classList.remove('on'); drawer.setAttribute('aria-hidden','true'); scrim.classList.remove('on'); hsel=null; }
 
@@ -655,23 +652,23 @@ function setView(v){
   const crumb=document.querySelector('.crumb'); if(crumb) crumb.innerHTML='Control Center <i>/</i> '+(health?'Client Health':'Onboarding Switchboard');
   document.title=health?'IR Dept Control Center | Client Health':'IR Dept Control Center | Onboarding Switchboard';
   hideDrawer();
+  if(health) load().then(()=>render(true));
 }
 
-function route(){
-  const h=location.hash||'';
-  let m;
-  if(h==='#health'){ setView('health'); hideDrawer(); load().then(()=>render(true)); }
-  else if((m=/^#health-(\d{4})$/.exec(h))){ setView('health'); const n=+m[1]; load().then(()=>openHealth(n)); }
-  else if(h==='#switchboard'||h===''){ setView('switchboard'); }
-  else if((m=/^#issuer-(\d{4})$/.exec(h))){ setView('switchboard'); }
+$('tabSwitch').addEventListener('click',()=>setView('switchboard'));
+$('tabHealth').addEventListener('click',()=>setView('health'));
+
+// Handle any legacy #health link gracefully by switching to the tab and cleaning the URL
+if(location.hash && location.hash.startsWith('#health')){
+  setView('health');
+  if(history.replaceState) history.replaceState(null,'',location.pathname);
+} else if(location.hash === '#switchboard' && history.replaceState){
+  history.replaceState(null,'',location.pathname);
 }
-window.addEventListener('hashchange',route);
 
 // Keep the shared drawer and scrim in Client Health mode when that tab is active.
 scrim.addEventListener('click',e=>{ if(view==='health'){ e.stopImmediatePropagation(); closeHealth(); } },true);
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&view==='health'&&drawer.classList.contains('on')){ e.stopImmediatePropagation(); closeHealth(); } },true);
-
-route();
 })();
 </script>
 </body>
