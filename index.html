@@ -20,8 +20,6 @@ a{color:inherit}
 .top{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px 28px;background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
 .top .l{display:flex;align-items:center;gap:16px;min-width:0}
 .top img.lock{height:26px}
-.seal{width:34px;height:34px;border-radius:50%;background:var(--forest);display:grid;place-items:center;flex:none}
-.seal img{width:24px;height:24px}
 .div{width:1px;height:26px;background:var(--line)}
 .crumb{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--forest);white-space:nowrap}
 .crumb i{font-style:normal;color:var(--muted);margin:0 8px;font-weight:500}
@@ -204,12 +202,60 @@ a{color:inherit}
 .scorebox .why2{font-size:13px;margin-top:4px}
 @media (max-width:1100px){.hkpis{grid-template-columns:repeat(3,1fr)}.hcols,.hrow{grid-template-columns:56px minmax(180px,2fr) 130px 120px 100px 110px}.hm-md{display:none!important}.top .l{flex-wrap:wrap}}
 @media (max-width:760px){.hkpis{grid-template-columns:repeat(2,1fr)}.hcols,.hrow{grid-template-columns:48px 1fr 110px}.hm-sm{display:none!important}.vtabs{margin-left:0}}
+
+.msub{display:none}
+@media (max-width:760px){
+ html,body{overflow-x:hidden}
+ .top{padding:12px 16px;gap:10px}
+ .top .l{gap:10px;width:100%}
+ .crumb{font-size:11px;letter-spacing:.13em}
+ .vtabs{width:100%;margin-left:0}
+ .vtab{flex:1;justify-content:center;padding:9px 12px}
+ .kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:8px}
+ .kpi{min-width:0}
+ .wrap{padding:14px 12px 32px}
+ .bh{flex-direction:column;align-items:flex-start;gap:12px;padding:16px 14px 12px}
+ .bh h1{font-size:27px}
+ .stats{gap:16px;flex-wrap:wrap}
+ .stats div{text-align:left}
+ .tools{padding:0 14px 14px;gap:10px}
+ .search{flex-basis:100%}
+ .count{margin-left:0}
+ .cols,.row{grid-template-columns:42px minmax(0,1fr) 34px 82px;gap:8px;padding:0 12px}
+ .hcols,.hrow{grid-template-columns:42px minmax(0,1fr) 96px 82px;gap:8px;padding:0 12px}
+ .row,.hrow{height:60px}
+ .iss{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-width:0;overflow:hidden}
+ .iss .nm{display:block;max-width:100%;min-width:0}
+ .iss .tk,.iss .tag{display:none}
+ .iss .msub{display:block;max-width:100%;font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .grade{width:28px;height:28px;margin-left:auto}
+ .site-col .open{display:inline-block;padding:7px 8px;font-size:11.5px;background:var(--forest);border-color:var(--forest);color:#f4efe3}
+ .hb{padding:4px 8px;font-size:10.5px;white-space:nowrap}
+ .hkpis{gap:8px}
+ .hk{padding:12px}
+ .hk .v{font-size:24px}
+ .drawer{width:100vw}
+ .foot{padding:12px 14px}
+}
+@media (min-width:761px) and (max-width:1100px){
+ .cols,.row{grid-template-columns:52px minmax(0,2.4fr) 116px minmax(120px,1fr) 44px 104px;gap:8px;padding:0 16px}
+ .hcols,.hrow{grid-template-columns:52px minmax(0,2fr) 124px 112px 96px 104px;gap:8px;padding:0 16px}
+ .iss .nm{flex:0 1 auto;min-width:3.5em}
+ .iss .tk{flex:0 3 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+ .iss .tag{flex:0 2 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+}
+@media (min-width:761px) and (max-width:960px){
+ .hcols,.hrow{grid-template-columns:52px minmax(0,2fr) 124px 104px}
+ .hrow .hm-sm,.hcols .hm-sm{display:none!important}
+ .hrow .site-col,.hcols .site-col{display:block!important}
+ .cols,.row{grid-template-columns:52px minmax(0,2.4fr) 110px 44px 104px}
+ .dots-col,.row .dots{display:none!important}
+}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="l">
-    <span class="seal"><img src="previews/assets/hero-seal.png" alt="" /></span>
     <a href="https://irdept.app" target="_blank" rel="noopener"><img class="lock" src="previews/assets/irdept-lockup-dark.svg" alt="IR Dept" /></a>
     <span class="div"></span>
     <div class="crumb">Control Center <i>/</i> Onboarding Switchboard</div>
@@ -260,7 +306,7 @@ a{color:inherit}
       <div class="count" id="count">Showing 1,010 of 1,010 issuers</div>
     </div>
     <div class="cols">
-      <div>#</div><div>Issuer</div><div class="hide-md">Source</div><div class="hide-sm">Stage</div><div class="hide-sm">Site &#183; 24/7 Phone &#183; IR Inbox &#183; On-site Agent &#183; Newswire</div><div class="r hide-md">Build Cost</div><div class="r">Grade</div><div class="r hide-sm">Site</div>
+      <div>#</div><div>Issuer</div><div class="hide-md">Source</div><div class="hide-sm">Stage</div><div class="hide-sm dots-col">Site &#183; 24/7 Phone &#183; IR Inbox &#183; On-site Agent &#183; Newswire</div><div class="r hide-md">Build Cost</div><div class="r">Grade</div><div class="r site-col">Site</div>
     </div>
     <div class="scroller" id="scroller" tabindex="0" aria-label="Issuer rows">
       <div class="spacer" id="spacer"><div class="rows" id="rows"></div></div>
@@ -320,7 +366,7 @@ a{color:inherit}
       <div class="count" id="hcount">Showing 1,010 of 1,010 issuers</div>
     </div>
     <div class="hcols">
-      <div>#</div><div>Issuer</div><div>Health</div><div class="hm-md">21D Back &amp; Forth</div><div class="hm-sm">Last Touch</div><div class="hm-sm">Billing</div><div class="hm-md">Reason / Signal</div><div style="text-align:right" class="hm-sm">Site</div>
+      <div>#</div><div>Issuer</div><div>Health</div><div class="hm-md">21D Back &amp; Forth</div><div class="hm-sm">Last Touch</div><div class="hm-sm">Billing</div><div class="hm-md">Reason / Signal</div><div style="text-align:right" class="site-col">Site</div>
     </div>
     <div class="scroller" id="hscroller" tabindex="0" aria-label="Client health rows">
       <div class="spacer" id="hspacer"><div class="rows" id="hrows"></div></div>
@@ -339,7 +385,8 @@ a{color:inherit}
 
 <script>
 (function(){
-const ROW=52, BUF=8;
+const BUF=8;
+const rowH=()=>window.matchMedia('(max-width:760px)').matches?60:52;
 const $=id=>document.getElementById(id);
 const pad=n=>String(n).padStart(4,'0');
 const cad=v=>'C$'+Number(v).toFixed(2);
@@ -362,7 +409,7 @@ function apply(){
     if(/^\d{1,4}$/.test(q)) return r.n===parseInt(q,10);
     return q.split(/\s+/).every(t=>hay(r).includes(t));
   });
-  spacer.style.height=(VIEW.length*ROW)+'px';
+  spacer.style.height=(VIEW.length*rowH())+'px';
   $('empty').hidden=VIEW.length>0;
   $('count').textContent='Showing '+VIEW.length.toLocaleString('en-US')+' of 1,010 issuers';
   scroller.scrollTop=0;
@@ -374,24 +421,24 @@ function rowHtml(r,i){
   return '<div class="row'+(sel===r.n?' sel':'')+'" data-n="'+r.n+'" data-i="'+i+'" role="button" tabindex="-1">'
    +'<div class="idx">#'+pad(r.n)+'</div>'
    +'<div class="iss"><span class="nm">'+esc(r.name)+'</span>'+(r.ticker?'<span class="tk">'+esc(r.exchange)+': '+esc(r.ticker)+'</span>':'')
-     +'<span class="tag'+(r.kind==='sim'?' sim':'')+'">'+esc(r.tag)+'</span></div>'
+     +'<span class="tag'+(r.kind==='sim'?' sim':'')+'">'+esc(r.tag)+'</span><span class="msub">'+esc(r.tag)+(r.ticker?' &#183; '+esc(r.exchange)+': '+esc(r.ticker):'')+'</span></div>'
    +'<div class="src hide-md">'+esc(r.source)+'</div>'
    +'<div class="hide-sm"><span class="stage '+stageCls(r.stage)+'">'+esc(r.stage)+'</span></div>'
    +'<div class="dots hide-sm">'+dots+'</div>'
    +'<div class="r cost hide-md">'+cad(r.cost)+'</div>'
    +'<div class="r"><span class="grade '+r.grade+'">'+r.grade+'</span></div>'
-   +'<div class="r hide-sm"><a class="open" href="'+esc(r.url)+'" target="_blank" rel="noopener">Open Site &rarr;</a></div>'
+   +'<div class="r site-col"><a class="open" href="'+esc(r.url)+'" target="_blank" rel="noopener">Live Site &rarr;</a></div>'
    +'</div>';
 }
 let lastStart=-1,lastLen=-1;
 function render(force){
   const top=scroller.scrollTop, h=scroller.clientHeight;
-  const start=Math.max(0,Math.floor(top/ROW)-BUF), end=Math.min(VIEW.length,Math.ceil((top+h)/ROW)+BUF);
+  const start=Math.max(0,Math.floor(top/rowH())-BUF), end=Math.min(VIEW.length,Math.ceil((top+h)/rowH())+BUF);
   if(!force&&start===lastStart&&VIEW.length===lastLen)return;
   lastStart=start; lastLen=VIEW.length;
   let html='';
   for(let i=start;i<end;i++) html+=rowHtml(VIEW[i],i);
-  rowsEl.style.transform='translateY('+(start*ROW)+'px)';
+  rowsEl.style.transform='translateY('+(start*rowH())+'px)';
   rowsEl.innerHTML=html;
 }
 let ticking=false;
@@ -483,7 +530,8 @@ fetch('switchboard/issuers.json').then(r=>r.json()).then(data=>{
 
 <script>
 (function(){
-const ROW=52, BUF=8;
+const BUF=8;
+const rowH=()=>window.matchMedia('(max-width:760px)').matches?60:52;
 const $=id=>document.getElementById(id);
 const pad=n=>String(n).padStart(4,'0');
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -554,7 +602,7 @@ function apply(){
   else if(sort==='recent') VIEW.sort((a,b)=>a.last_touch_days-b.last_touch_days||b.health_score-a.health_score||a.n-b.n);
   else if(sort==='pastdue') VIEW.sort((a,b)=>pdd(a)-pdd(b)||a.health_score-b.health_score||a.n-b.n);
   else VIEW.sort((a,b)=>a.n-b.n);
-  spacer.style.height=(VIEW.length*ROW)+'px';
+  spacer.style.height=(VIEW.length*rowH())+'px';
   $('hempty').hidden=VIEW.length>0;
   $('hcount').textContent='Showing '+fmt(VIEW.length)+' of '+fmt(ROWS.length)+' issuers';
   scroller.scrollTop=0;
@@ -565,25 +613,25 @@ function rowHtml(r){
   return '<div class="hrow'+(hsel===r.n?' sel':'')+'" data-n="'+r.n+'" role="button" tabindex="-1">'
    +'<div class="idx">#'+pad(r.n)+'</div>'
    +'<div class="iss"><span class="nm">'+esc(r.name)+'</span>'+(r.ticker?'<span class="tk">'+esc(r.exchange)+': '+esc(r.ticker)+'</span>':'')
-     +'<span class="tag'+(r.kind==='sim'?' sim':'')+'">'+esc(r.tag)+'</span></div>'
+     +'<span class="tag'+(r.kind==='sim'?' sim':'')+'">'+esc(r.tag)+'</span><span class="msub">'+esc(r.tag)+(r.ticker?' &#183; '+esc(r.exchange)+': '+esc(r.ticker):'')+'</span></div>'
    +'<div><span class="hb '+r.health_band+'"><i></i>'+BAND[r.health_band]+' <b>'+r.health_score+'</b></span></div>'
    +'<div class="bf hm-md"><span>'+r.emails_21d+' <small>emails</small></span><span>'+r.portal_logins_21d+' <small>logins</small></span><span>'+r.requests_21d+' <small>requests</small></span></div>'
    +'<div class="lt hm-sm">'+touch(r.last_touch_days)+'</div>'
    +'<div class="hm-sm"><span class="bill '+(r.billing_status==='Past Due'?'pd':'cur')+'">'+esc(r.billing_status)+'</span></div>'
    +'<div class="why hm-md" title="'+esc(r.health_reason)+'">'+esc(r.health_reason)+'</div>'
-   +'<div class="hm-sm" style="text-align:right"><a class="open" href="'+esc(r.url)+'" target="_blank" rel="noopener">Open Site &rarr;</a></div>'
+   +'<div class="site-col" style="text-align:right"><a class="open" href="'+esc(r.url)+'" target="_blank" rel="noopener">Live Site &rarr;</a></div>'
    +'</div>';
 }
 let lastStart=-1,lastLen=-1;
 function render(force){
   if(view!=='health')return;
   const top=scroller.scrollTop, h=scroller.clientHeight||600;
-  const start=Math.max(0,Math.floor(top/ROW)-BUF), end=Math.min(VIEW.length,Math.ceil((top+h)/ROW)+BUF);
+  const start=Math.max(0,Math.floor(top/rowH())-BUF), end=Math.min(VIEW.length,Math.ceil((top+h)/rowH())+BUF);
   if(!force&&start===lastStart&&VIEW.length===lastLen)return;
   lastStart=start; lastLen=VIEW.length;
   let html='';
   for(let i=start;i<end;i++) html+=rowHtml(VIEW[i]);
-  rowsEl.style.transform='translateY('+(start*ROW)+'px)';
+  rowsEl.style.transform='translateY('+(start*rowH())+'px)';
   rowsEl.innerHTML=html;
 }
 let ticking=false;
