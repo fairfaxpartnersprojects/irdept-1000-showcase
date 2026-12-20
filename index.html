@@ -3187,5 +3187,121 @@ window.__prospectShow=()=>{ start(); requestAnimationFrame(()=>render(true)); };
 })();
 </script>
 
+<!-- r5 typography: keep short hyphenated compounds together where they fit (presentation only; text content unchanged) -->
+<style id="r5-hyphen-keep">
+.r5nw{white-space:nowrap}
+/* r5 fix2: keep wrappers inline even where a container rule sets span{display:block} (e.g. .ins-leg-card span) */
+span.r5nw,span.r5nwh{display:inline}
+/* r5 fix2: wrappers inherit text color (e.g. .ins-leg-card span sets muted grey, which hit Full-Site / Re-Check inside card headings) */
+span.r5nw,span.r5nwh{color:inherit}
+.bh h1,.ag-dash-hd h1,.cird-hd h1,.verify-hd h2,.bsr h2,.bsr h3{text-wrap:balance}
+/* r5: board headers wrap as a whole so the metric row drops below the title instead of squeezing into skinny columns */
+.bh{flex-wrap:wrap}
+.bh>.stats{flex:0 0 auto;max-width:100%}
+@media (max-width:760px){
+  /* 2 x 2 metric grid; the long Browser-Gated qualifier spans both columns on phones so it stays on one line */
+  #viewSwitch .bh>.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:12px 16px}
+  #viewSwitch .bh>.stats>div{text-align:left;min-width:0}
+}
+@media (max-width:560px){
+  #viewSwitch .bh>.stats>div:nth-child(2){grid-column:1 / -1;grid-row:2}
+  #viewSwitch .bh>.stats>div:nth-child(3){grid-row:3}
+  #viewSwitch .bh>.stats>div:nth-child(4){grid-row:3}
+}
+#prospectGenBtn{white-space:nowrap}
+</style>
+<script id="r5-hyphen-keep-js">
+(function(){
+  var RE = /[A-Za-z0-9]+(?::[A-Za-z0-9]+)*(?:,[0-9]{3})*(?:-[A-Za-z0-9,]*[A-Za-z0-9](?::[A-Za-z0-9]+)*)+/g;
+  var SKIP = {SCRIPT:1,STYLE:1,NOSCRIPT:1,TEMPLATE:1,TEXTAREA:1,OPTION:1,INPUT:1,SELECT:1,TITLE:1};
+  var pending = false, obs;
+  function candidate(t){ return t && t.indexOf("-") > 0 && /[A-Za-z0-9]-[A-Za-z0-9]/.test(t); }
+  function fill(frag, t){
+    var last = 0, m, any = false; RE.lastIndex = 0;
+    while((m = RE.exec(t))){
+      any = true;
+      if(m.index > last) frag.appendChild(document.createTextNode(t.slice(last, m.index)));
+      var s = document.createElement("span"); s.className = "r5nw"; s.textContent = m[0]; frag.appendChild(s);
+      last = m.index + m[0].length;
+    }
+    if(last < t.length) frag.appendChild(document.createTextNode(t.slice(last)));
+    return any;
+  }
+  function isFlexGrid(el){ var d = getComputedStyle(el).display; return /(^|\s)(flex|grid)$/.test(d) || d === "inline-flex" || d === "inline-grid"; }
+  function process(root){
+    var nodes = [], w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n;
+    while((n = w.nextNode())){
+      if(!candidate(n.nodeValue)) continue;
+      var p = n.parentElement; if(!p || SKIP[p.tagName] || p.closest("script,style,textarea,select,.r5nw,.r5nwh")) continue;
+      nodes.push(n);
+    }
+    nodes.forEach(function(node){
+      var p = node.parentElement, frag = document.createDocumentFragment();
+      if(isFlexGrid(p)){
+        // keep one flex/grid item: wrap the whole text node, split inside the wrapper
+        var h = document.createElement("span"); h.className = "r5nwh"; fill(h, node.nodeValue); frag.appendChild(h);
+      } else if(!fill(frag, node.nodeValue)) return;
+      node.parentNode.replaceChild(frag, node);
+    });
+  }
+  function limitWidth(el){
+    var lim = document.documentElement.clientWidth, c = el.parentElement;
+    while(c && c !== document.documentElement){
+      var cs = getComputedStyle(c), d = cs.display;
+      if(d !== "inline" && d !== "contents"){
+        var cw = c.clientWidth - parseFloat(cs.paddingLeft || 0) - parseFloat(cs.paddingRight || 0);
+        if(cw > 0 && cw < lim) lim = cw;
+      }
+      c = c.parentElement;
+    }
+    return lim;
+  }
+  function fitCheck(){
+    var spans = Array.prototype.slice.call(document.querySelectorAll("span.r5nw"));
+    spans.forEach(function(s){ s.style.whiteSpace = ""; });
+    var meas = document.createElement("span"); meas.className = "r5meas";
+    meas.style.cssText = "position:absolute;left:-99999px;top:0;white-space:nowrap;visibility:hidden";
+    document.body.appendChild(meas);
+    var off = [];
+    spans.forEach(function(s){
+      if(!s.getClientRects().length) return;
+      var cs = getComputedStyle(s);
+      meas.style.font = cs.font; meas.style.letterSpacing = cs.letterSpacing; meas.style.textTransform = cs.textTransform;
+      meas.textContent = s.textContent;
+      if(meas.getBoundingClientRect().width > limitWidth(s) + 0.5) off.push(s);
+    });
+    meas.remove();
+    off.forEach(function(s){ s.style.whiteSpace = "normal"; });
+  }
+  function run(){ pending = false; obs.disconnect(); process(document.body); fitCheck(); obs.observe(document.body, {childList:true, subtree:true, characterData:true}); }
+  function schedule(){ if(pending) return; pending = true; requestAnimationFrame(run); }
+  obs = new MutationObserver(function(muts){
+    for(var i=0;i<muts.length;i++){
+      var m = muts[i];
+      if(m.type === "characterData"){ if(candidate(m.target.nodeValue)){ schedule(); return; } continue; }
+      for(var j=0;j<m.addedNodes.length;j++){
+        var a = m.addedNodes[j];
+        if(a.nodeType === 3){ if(candidate(a.nodeValue)){ schedule(); return; } }
+        else if(a.nodeType === 1 && !a.classList.contains("r5nw") && candidate(a.textContent)){ schedule(); return; }
+      }
+    }
+  });
+  function start(){ run(); if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ fitCheck(); }); }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+  var rt; window.addEventListener("resize", function(){ clearTimeout(rt); rt = setTimeout(fitCheck, 80); });
+  // r5 fix2: views revealed only by attribute toggles (e.g. Build Agent hidden attribute) re-run fitCheck once visible; own .r5nw style writes are ignored
+  var fitPending = false;
+  function scheduleFit(){ if(fitPending) return; fitPending = true; requestAnimationFrame(function(){ requestAnimationFrame(function(){ fitPending = false; fitCheck(); }); }); }
+  var attrObs = new MutationObserver(function(muts){
+    for(var i=0;i<muts.length;i++){
+      var t = muts[i].target; if(t.nodeType !== 1) t = t.parentElement;
+      if(t && t.closest && t.closest(".r5nw,.r5nwh,.r5meas")) continue;
+      scheduleFit(); return;
+    }
+  });
+  attrObs.observe(document.body, {attributes:true, subtree:true, attributeFilter:["class","style","hidden","aria-hidden"]});
+  window.addEventListener("hashchange", scheduleFit);
+})();
+</script>
 </body>
 </html>
