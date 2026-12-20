@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="robots" content="noindex, nofollow" />
-<title>IR Dept Control Center (Staged Simulation & Preview) | Onboarding Switchboard</title>
+<title>IR Dept Control Center</title>
 <link rel="icon" href="previews/assets/irdept-lockup-dark.svg" />
 <style>
 @font-face{font-family:'Switzer';font-weight:400;src:url(previews/assets/Switzer-400.woff2) format('woff2');font-display:swap}
@@ -56,7 +56,7 @@ a{color:inherit}
 .pill:hover{background:var(--paper2)}
 .pill[aria-pressed=true]{background:var(--forest);border-color:var(--forest);color:#f4efe3}
 .count{font-size:12.5px;color:var(--muted);white-space:nowrap;margin-left:auto}
-.cols,.row{display:grid;grid-template-columns:60px minmax(200px,2fr) minmax(120px,1fr) 128px 440px 88px 52px 112px;align-items:center;gap:10px;padding:0 22px}
+.cols,.row{display:grid;grid-template-columns:60px minmax(200px,2fr) minmax(120px,1fr) 128px 440px 52px 112px;align-items:center;gap:10px;padding:0 22px}
 @media (min-width:1101px) and (max-width:1320px){#viewSwitch .cols,#viewSwitch .row{grid-template-columns:56px minmax(200px,2fr) 124px 440px 52px 112px}#viewSwitch .src,#viewSwitch .cost,#viewSwitch .cols .src-col,#viewSwitch .cols .cost-col{display:none!important}}
 .cols{height:38px;background:var(--paper2);border-bottom:1px solid var(--line);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .cols .r,.row .r{text-align:right}
@@ -425,59 +425,161 @@ a{color:inherit}
  #viewSwitch .row{grid-template-columns:40px minmax(0,1fr) 58px 100px!important}
  #viewSwitch .row .site-col .open{max-width:100%;box-sizing:border-box}
 }
+
+/* IR Dept Sim Portal Drawer Button & Delivery Agent Dashboards */
+.sim-portal-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:8px;background:var(--forest);color:#f4efe3;font-weight:600;font-size:12px;text-decoration:none;border:1px solid var(--forest);line-height:1.2;cursor:pointer}
+.sim-portal-btn:hover{background:#124a3b;text-decoration:none}
+.sim-portal-btn.sec{background:var(--card);color:var(--forest);border-color:var(--line)}
+.sim-portal-btn.sec:hover{background:var(--mint)}
+.vtabs{flex-wrap:wrap;gap:4px}
+.vtabs-sep{display:inline-block;width:1px;height:20px;background:var(--line);margin:0 4px;align-self:center}
+.ag-dash{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:18px}
+.ag-dash-hd{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px;background:var(--paper2)}
+.ag-dash-hd h1{font-family:'Zodiak',Georgia,serif;font-weight:400;font-size:28px;margin:4px 0 4px;color:var(--ink)}
+.ag-dash-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:14px 22px;border-bottom:1px solid var(--line);background:var(--paper)}
+.ag-kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.ag-kpi .k{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+.ag-kpi .v{display:block;font-family:'Zodiak',Georgia,serif;font-size:26px;color:var(--forest);margin:4px 0 2px}
+.ag-kpi .s{display:block;font-size:11.5px;color:var(--muted)}
+.ag-tbl-wrap{overflow-x:auto}
+.ag-tbl{width:100%;border-collapse:collapse;font-size:13px}
+.ag-tbl th,.ag-tbl td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+.ag-tbl th{font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);background:var(--paper2)}
+.ag-tbl tr.ag-row{cursor:pointer}
+.ag-tbl tr.ag-row:hover{background:var(--mint)}
+.ag-badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:99px;font-size:11px;font-weight:700;border:1px solid var(--line);background:var(--paper2);color:var(--ink);white-space:nowrap}
+.ag-badge.d{background:#fef6e7;border-color:#edd3a1;color:#8a5200}
+.ag-badge.p{background:var(--forest);border-color:var(--forest);color:#dcf7e1}
+.ag-badge.sim{background:var(--mint2);border-color:#b6e6c0;color:var(--forest)}
+.draft-callout{background:var(--mint);border:1px solid #cfe3d8;border-radius:14px;padding:14px 18px;margin-bottom:16px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+.upd-form{padding:16px 22px;border-bottom:1px solid var(--line);background:var(--paper);display:grid;grid-template-columns:1.1fr 1fr 1.8fr auto;gap:10px;align-items:end}
+.upd-form label{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:4px}
+.upd-form input,.upd-form select{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);font-size:13px}
+@media (max-width:860px){
+  .upd-form{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .ag-dash-kpis{grid-template-columns:repeat(2,minmax(0,1fr));padding:12px 14px}
+  .ag-dash-hd{padding:14px}
+  .ag-dash-hd h1{font-size:22px}
+}
+
+/* Five-agent nav: retire Client Health tab */
+#tabHealth,.vtabs-sep,#viewHealth{display:none!important}
+</style>
+<style id="coverage-fixes-v1-css">
+/* coverage-fixes-v1 */
+.bsr{margin:0 0 16px;border:1px solid #e7e4e0;border-radius:14px;background:#fcfaf6;padding:18px 22px 20px;color:#1c1c1f}
+.bsr h2{font-family:'Zodiak',Georgia,serif;font-weight:400;font-size:24px;line-height:1.2;margin:2px 0 12px;color:#0a3429}
+.bsr .eyebrow{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#00794c}
+.bsr-grid{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:12px}
+.bsr-card{background:#ffffff;border:1px solid #e7e4e0;border-radius:12px;padding:14px 16px;font-family:'Switzer',sans-serif;font-size:13px;line-height:1.5}
+.bsr-card h3{font-family:'Zodiak',Georgia,serif;font-weight:400;font-size:18px;margin:0 0 8px;color:#0a3429}
+.bsr-card p{margin:0 0 8px}
+.bsr-card p:last-child{margin-bottom:0}
+.bsr-card ul{margin:0;padding-left:18px}
+.bsr-card li{margin:0 0 5px}
+.bsr-card b.lbl{color:#0a3429}
+.bsr-src{margin-top:10px;font-size:11.5px;color:#62626b}
+@media (max-width:1100px){.bsr-grid{grid-template-columns:1fr}.bsr{padding:14px}}
+</style>
+<style id="hq227-table-align">
+/* HQ-227: fixed rails track so the Onboarding header and rows share identical column edges on desktop (the max-content track sized differently per grid) */
+@media (min-width:1101px){#viewSwitch .cols,#viewSwitch .row{grid-template-columns:52px minmax(170px,1.5fr) 112px 140px 520px 70px 64px 118px!important}}
+@media (min-width:1101px) and (max-width:1339px){#viewSwitch .cols,#viewSwitch .row{grid-template-columns:48px minmax(150px,1.4fr) 136px 520px 64px 116px!important}}
 </style>
 </head>
 <body>
-<div class="sim-top-ribbon" role="note" aria-label="Staged simulation notice"><div><span class="badge">Staged Simulation</span>Standalone showcase for review only. Not live client delivery and not connected to live issuer telephony, email, or newswire systems.</div><div><strong>Unpublished Local Preview</strong></div></div>
+<div class="sim-top-ribbon" role="note" aria-label="Synthetic showcase scope notice"><div><span class="badge">Synthetic Showcase</span>Fictional showcase for review only. Not live client delivery and not connected to live issuer telephony, email, or newswire systems.</div><div><strong>Synthetic Showcase &#183; Dec 19, 2026</strong></div></div>
 <header class="top">
   <div class="l">
     <a href="https://irdept.app" target="_blank" rel="noopener"><img class="lock" src="previews/assets/irdept-lockup-dark.svg" alt="IR Dept" /></a>
     <span class="div"></span>
-    <div class="crumb">Control Center <i>/</i> Onboarding Switchboard</div>
-    <nav class="vtabs" role="tablist" aria-label="Control Center views">
-      <button type="button" class="vtab" id="tabProspect" role="tab" aria-selected="false" aria-controls="viewProspect">Prospect Agent</button>
-      <button type="button" class="vtab" id="tabSwitch" role="tab" aria-selected="true" aria-controls="viewSwitch">Switchboard</button>
-      <button type="button" class="vtab" id="tabHealth" role="tab" aria-selected="false" aria-controls="viewHealth"><span class="dot" aria-hidden="true"></span>Client Health</button>
+    <div class="crumb">Control Center</div>
+    <nav class="vtabs" role="tablist" aria-label="Delivery and ongoing update agent dashboards">
+      <button type="button" class="vtab" id="tabProspect" role="tab" aria-selected="false" aria-controls="viewProspect">1. Prospecting Agent</button>
+      <button type="button" class="vtab" id="tabSwitch" role="tab" aria-selected="true" aria-controls="viewSwitch">2. Onboarding Agent</button>
+      <button type="button" class="vtab" id="tabBuild" role="tab" aria-selected="false" aria-controls="viewBuild">3. Build Agent</button>
+      <button type="button" class="vtab" id="tabInspector" role="tab" aria-selected="false" aria-controls="viewInspector">4. Inspector Agent</button>
+      <button type="button" class="vtab" id="tabUpdate" role="tab" aria-selected="false" aria-controls="viewUpdate">5. Update Agent</button>
+      <button type="button" class="vtab" id="tabHealth" role="tab" aria-selected="false" aria-controls="viewHealth" hidden aria-hidden="true" tabindex="-1" style="display:none!important"><span class="dot" aria-hidden="true"></span>Client Health (Post-Launch)</button>
     </nav>
   </div>
   <div class="kpis">
-    <div class="kpi"><span class="k">Measured: Browser-Gated</span><span class="v">35 / 35</span><span class="s">10 Previews + 25 Stratified Sim Sample</span></div>
-    <div class="kpi"><span class="k">Measured: Structural QA</span><span class="v">1,000 / 1,000</span><span class="s">13,000 HTML files, 0 defects (10.35s)</span></div>
-    <div class="kpi"><span class="k">Measured: Sim Run</span><span class="v">26m 03s</span><span class="s">Full 1,010-site build + sample gate</span></div>
-    <div class="kpi"><span class="k">Modeled: Full 1,000 Gate</span><span class="v">~140m (5x)</span><span class="s">Modeled estimate (~35m at 20x)</span></div>
+    <div class="kpi"><span class="k">Deck/PDF Gate</span><span class="v">1,000 / 1,000</span><span class="s">1,000 / 1,000 Fictional Deck/PDF Gate (485.8s, Dec 19; automated Chrome/PDF only)</span></div>
+    <div class="kpi"><span class="k">Contact &amp; Updates</span><span class="v">1,000 / 1,000</span><span class="s">1,000 / 1,000 Contact &amp; View Updates Checks (Dec 19; 0 outbound sends)</span></div>
+    <div class="kpi"><span class="k">Unofficial Previews</span><span class="v">10 / 10</span><span class="s">10 / 10 Unofficial Previews Gate (142.3s, Dec 19)</span></div>
+    <div class="kpi"><span class="k">Local Browser Mapping</span><span class="v">1,010 / 1,010</span><span class="s">1,010 / 1,010 Synthetic Workspaces Mapped (Local Browser Only)</span></div>
   </div>
 </header>
 
 <main class="wrap">
 <div id="viewSwitch" role="tabpanel" aria-labelledby="tabSwitch">
-  <section class="agents" aria-label="Five agent pipeline">
-    <div class="ag"><div class="h"><span class="num">1</span><h3>Prospect Agent</h3><span class="st">SIMULATED</span></div><p>Sourcing and outreach</p><div class="chips"><span>SEC EDGAR</span><span>Global Exchanges</span><span>Partner Feeds</span><span>irdept.app</span></div></div>
-    <div class="ag"><div class="h"><span class="num">2</span><h3>Draft Agent</h3><span class="st">SIMULATED</span></div><p>Builds the preview, badged D</p><div class="chips"><span>Site Builder</span><span>Brand Kit</span><span>Edge Preview</span></div></div>
-    <div class="ag"><div class="h"><span class="num">3</span><h3>Onboarding Agent</h3><span class="st">SIMULATED</span></div><p>Client liaison after subscription</p><div class="chips"><span>update@ inbox</span><span>Client Requests</span><span>Approvals</span></div></div>
-    <div class="ag"><div class="h"><span class="num">4</span><h3>Build Agent</h3><span class="st">SIMULATED</span></div><p>Preview &amp; simulation builds</p><div class="chips"><span>Template Builder</span><span>Content Sync</span><span>Deploy</span></div></div>
-    <div class="ag"><div class="h"><span class="num">5</span><h3>Inspector Agent</h3><span class="st">SIMULATED</span></div><p>Independent QA, flips to P</p><div class="chips"><span>QA Rubric</span><span>Category Scores</span><span>Link Check</span></div></div>
+  <section class="agents" aria-label="Five stage delivery and update flow">
+    <div class="ag"><div class="h"><span class="num">1</span><h3>Prospecting Agent</h3><span class="st">SIMULATED</span></div><p>Discovery, outreach and pre-conversion D draft preview</p><div class="chips"><span>SEC EDGAR</span><span>Global Exchanges</span><span>Partner Feeds</span><span>D Draft Preview</span></div></div>
+    <div class="ag"><div class="h"><span class="num">2</span><h3>Onboarding Agent</h3><span class="st">SIMULATED</span></div><p>Post-conversion client liaison</p><div class="chips"><span>Client Requests</span><span>Approvals</span><span>Intake</span></div></div>
+    <div class="ag"><div class="h"><span class="num">3</span><h3>Build Agent</h3><span class="st">SIMULATED</span></div><p>Full P multi-page builds and routed updates</p><div class="chips"><span>Template Builder</span><span>Content Sync</span><span>Update Jobs</span></div></div>
+    <div class="ag"><div class="h"><span class="num">4</span><h3>Inspector Agent</h3><span class="st">PROPOSED QA</span></div><p>Proposed independent QA for launch and updates</p><div class="chips"><span>QA Rubric</span><span>Category Scores</span><span>Link Check</span></div></div>
+    <div class="ag"><div class="h"><span class="num">5</span><h3>Update Agent</h3><span class="st">SIMULATED</span></div><p>Post-delivery client requests routed back to Build and Inspector QA</p><div class="chips"><span>Request Intake</span><span>Route to Build</span><span>Inspector Re-Check</span></div></div>
   </section>
 
   <section class="board">
     <div class="bh">
-      <div><div class="eyebrow">IR Dept Control Center (Staged Simulation)</div><h1>Onboarding Switchboard</h1></div>
+      <div><div class="eyebrow">IR Dept Control Center</div><h1>Onboarding Agent Dashboard (Post-Conversion)</h1></div>
       <div class="stats">
-        <div><b>1,010</b><span>Total Staged</span></div>
-        <div><b id="sGated">35</b><span>Browser-Gated</span></div>
+        <div><b>1,010</b><span>Total in Showcase</span></div>
+        <div><b id="sGated">35</b><span>35 Browser-Gated (Prior Sample, Dec 19)</span></div>
         <div><b>1,000</b><span>Structural Pass</span></div>
         <div><b>10</b><span>Unofficial Previews</span></div>
       </div>
     </div>
-    <div class="mm-strip" aria-label="Measured results versus modeled estimates">
+    <div class="mm-strip" aria-label="Measured results and offline delivery notes">
       <div class="mm-box measured">
-        <span class="mm-k">Measured (This Run)</span><br />
-        <strong>10/10</strong> DealMaker previews browser-gated via Playwright Inspector Gate (8+ all 6 categories). <strong>25/25</strong> stratified simulated sites browser-gated (2.5% sample across all 5 sectors and 12 archetypes). <strong>1,000/1,000</strong> simulated sites passed deterministic structural checks across 13,000 HTML files (0 defects, 10.35s).
+        <span class="mm-k">Prior sample run (Dec 19): 10/10 &amp; 25/25</span><br />
+        <strong>10/10</strong> DealMaker previews browser-gated via Playwright Inspector Gate (8+ all 6 categories). <strong>25/25</strong> stratified simulated sites browser-gated (2.5% prior sample across all 5 sectors and 12 archetypes). <strong>1,000/1,000</strong> simulated sites passed deterministic structural checks across 13,000 HTML files (0 defects, 10.35s).
       </div>
       <div class="mm-box modeled">
-        <span class="mm-k">Modeled Estimates (Not Live Delivery)</span><br />
-        Extrapolated full 1,000-site Playwright browser gating is modeled at ~140 min (5x concurrency) or ~35 min (20x). Telephony, email, newswire, and portal rails shown below are <strong>offline mock indicators</strong>. Real client delivery adds asset sourcing, editorial sign-off, DNS cutover, and live rail provisioning.
+        <span class="mm-k">Offline Rails and Delivery Notes</span><br />
+        Final measured gate (Dec 19): 1,000 / 1,000 fictional decks passed the automated headless Chrome deck/PDF check in 485.8s, and 1,000 / 1,000 contact pages passed the contact and View Updates checks with 0 outbound sends. Scope: automated deck/PDF and contact-page checks only, not 1,000 full-site browser gates and not human design sign-off. Telephony, email, newswire, and portal rails shown below are <strong>offline mock indicators</strong>. Real client delivery adds asset sourcing, editorial sign-off, DNS cutover, and live rail provisioning.
       </div>
     </div>
+<!-- coverage-fixes-v1: build scope, method and production readiness; per-issuer cost fields removed -->
+<section class="bsr" id="buildScopeMethod" aria-labelledby="buildScopeMethodTitle">
+  <div class="eyebrow">IR Dept Control Center</div>
+  <h2 id="buildScopeMethodTitle">Build Scope, Method &amp; Production Readiness</h2>
+  <div class="bsr-grid">
+    <div class="bsr-card">
+      <h3>How this showcase was built</h3>
+      <p>The 1,000 fictional issuer sites and their 8-slide decks were produced by deterministic Python generators running on a local machine. The generators read one structured data file of 1,000 fictional issuers (200 in each of 5 sectors) and apply 5 sector templates and 12 layout archetypes, with a bespoke emblem generated for each issuer.</p>
+      <p>This is automated generation from structured data. It is not 1,000 separate manual builds and not 1,000 separate live agent builds. The 10 unofficial previews were generated separately from public DealMaker and issuer disclosures.</p>
+      <p class="bsr-src">Sources: showcase generator scripts and the Dec 19, 2026 build and verification records.</p>
+    </div>
+    <div class="bsr-card">
+      <h3>Build scope and cost</h3>
+      <p><b class="lbl">Period.</b> Built and verified on December 18 and 19, 2026 (Pacific Time).</p>
+      <p><b class="lbl">Scope.</b> This is an offline, fictional showcase: 1,000 fictional issuer sites (13,075 HTML pages) with 8-slide investor decks, 10 unofficial previews of real DealMaker issuers built from public disclosures, the IR Dept Control Center, and issuer workspaces that run locally in the viewer's browser. It is not live client delivery.</p>
+      <p><b class="lbl">Cost.</b> The generator metadata for the December 18 generator runs records C$0 as a fixed value. That fixed value is not a measured ledger and not proof that no fees were incurred. No incremental third-party fees were recorded for those runs. The total build cost, including AI and compute usage and human time, remains unknown and pending reconciliation.</p>
+      <p><b class="lbl">Data basis.</b> The 1,000-issuer distributions shown in this Control Center are pre-calibration synthetic distributions. Real-client calibration is pending reconciliation, so these figures should not be read as observed client data.</p>
+      <p><b class="lbl">Not a production cost.</b> The cost of this offline showcase is not the cost of delivering IR Dept to real clients. Production cost per client has not been measured here.</p>
+    </div>
+    <div class="bsr-card">
+      <h3>Production prerequisites</h3>
+      <p>Before this showcase approach could support real client delivery, production would need:</p>
+      <ul>
+        <li>Multi-tenant client records and bulk provisioning</li>
+        <li>Real client data isolation with server-side authentication and access control</li>
+        <li>Live newswire adapters</li>
+        <li>Dedicated phone and email with DMARC</li>
+        <li>A live AI knowledge pipeline with guardrails</li>
+        <li>Audit logging</li>
+        <li>Human design QA</li>
+        <li>Stripe billing automation</li>
+        <li>Security controls and review</li>
+      </ul>
+      <p class="bsr-src">None of these production rails are connected in this showcase.</p>
+    </div>
+  </div>
+</section>
     <div class="tools">
       <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <input id="q" type="search" placeholder="Search all 1,010 issuers by name, ticker, or sector..." autocomplete="off" aria-label="Search issuers" /></label>
@@ -485,13 +587,13 @@ a{color:inherit}
         <button class="pill" data-f="all" aria-pressed="true">All (1,010)</button>
         <button class="pill" data-f="preview" aria-pressed="false">10 DealMaker Previews</button>
         <button class="pill" data-f="sim" aria-pressed="false">1,000 Simulated Issuers</button>
-        <button class="pill" data-f="gated" aria-pressed="false">Browser-Gated (35)</button>
+        <button class="pill" data-f="gated" aria-pressed="false">Prior Sample Browser-Gated, Dec 19 (35)</button>
         <button class="pill" data-f="struct" aria-pressed="false">Structural Pass Only (975)</button>
       </div>
       <div class="count" id="count">Showing 1,010 of 1,010 issuers</div>
     </div>
     <div class="cols">
-      <div>#</div><div>Issuer</div><div class="hide-md src-col">Lead Source</div><div class="hide-sm">Stage</div><div class="hide-sm dots-col">Simulated Rails (Offline / Mock): Site &#183; Phone &#183; Email &#183; Wire &#183; Demo Agent &#183; Portal</div><div class="r hide-md cost-col">Modeled Cost</div><div class="r">Grade</div><div class="r site-col">Site</div>
+      <div>#</div><div>Issuer</div><div class="hide-md src-col">Lead Source</div><div class="hide-sm">Stage</div><div class="hide-sm dots-col">Simulated Rails (Offline / Mock): Site &#183; Phone &#183; Email &#183; Wire &#183; IR Agent &#183; Portal</div><div class="r">Grade</div><div class="r site-col">Site</div>
     </div>
     <div class="scroller" id="scroller" tabindex="0" aria-label="Issuer rows">
       <div class="spacer" id="spacer"><div class="rows" id="rows"></div></div>
@@ -499,15 +601,96 @@ a{color:inherit}
     </div>
     <div class="foot">
       <div class="legend"><span><i class="d g"></i>Simulated Rail Ready (Offline Mock)</span><span><i class="d a"></i>In progress / Flagged</span><span><i class="d h"></i>Not started</span></div>
-      <div>Click any row to inspect its agent timeline, costs and QA. Scroll to move from #0001 to #1010. <a href="directory.html">Site directory</a> &#183; <a href="previews/index.html">Private preview hub</a></div>
+      <div>Click any row to inspect its agent timeline and QA. Scroll to move from #0001 to #1010. <a href="directory.html">Site directory</a> &#183; <a href="previews/index.html">Unofficial preview hub</a></div>
     </div>
   </section>
 </div>
 
+<!-- STAGED_DELIVERY_AGENT_PANELS -->
+<div id="viewBuild" role="tabpanel" aria-labelledby="tabBuild" hidden>
+  <section class="ag-dash">
+    <div class="ag-dash-hd">
+      <div>
+        <div class="eyebrow">IR Dept Control Center / 3. Build Agent (Simulated / Offline)</div>
+        <h1>Build Agent Dashboard</h1>
+        <div class="simnote"><i></i>Executes post-onboarding full P multi-page IR builds and post-delivery client updates routed from Update Agent (offline simulation).</div>
+      </div>
+      <span class="ag-badge p">Target: P Multi-Page Build + Updates</span>
+    </div>
+    <div class="ag-dash-kpis" id="buildKpis"></div>
+    <div class="ag-tbl-wrap"><table class="ag-tbl"><thead><tr><th>#</th><th>Issuer</th><th>Work Type</th><th>Scope</th><th>Status (Sim)</th><th>Next Step</th><th>Workspace</th></tr></thead><tbody id="buildRows"></tbody></table></div>
+  </section>
+</div>
+
+<div id="viewInspector" role="tabpanel" aria-labelledby="tabInspector" hidden>
+  <section class="ag-dash">
+    <div class="ag-dash-hd">
+      <div>
+        <div class="eyebrow">IR Dept Control Center / 4. Inspector Agent (Proposed QA Step · Simulated / Offline)</div>
+        <h1>Inspector Agent Dashboard</h1>
+        <div class="simnote"><i></i>Proposed independent automated QA gate (8+ per category verification for initial launch and post-delivery updates; not Paola-level human design sign-off).</div>
+      </div>
+      <span class="ag-badge sim">Proposed Independent QA Gate (Sim)</span>
+    </div>
+    <div class="ag-dash-kpis" id="inspectorKpis"></div>
+    <div class="ag-tbl-wrap"><table class="ag-tbl"><thead><tr><th>#</th><th>Issuer</th><th>Review Source</th><th>Automated Checks</th><th>Gate Status</th><th>Badge</th><th>Workspace</th></tr></thead><tbody id="inspectorRows"></tbody></table></div>
+  </section>
+</div>
+
+<div id="viewUpdate" role="tabpanel" aria-labelledby="tabUpdate" hidden>
+  <section class="ag-dash">
+    <div class="ag-dash-hd">
+      <div>
+        <div class="eyebrow">IR Dept Control Center / 5. Update Agent (Post-Delivery Feedback Loop · Simulated / Offline)</div>
+        <h1>Update Agent Dashboard</h1>
+        <div class="simnote"><i></i>Intakes and tracks synthetic client update requests after launch, then routes changes back to Build Agent and back through Inspector Agent QA. Zero live client messages or production writes.</div>
+      </div>
+      <span class="ag-badge sim">Ongoing Feedback Loop (Sim)</span>
+    </div>
+    <div class="ag-dash-kpis" id="updateKpis"></div>
+    <div class="upd-form" aria-label="Simulate client update request">
+      <div>
+        <label for="updIssuer">Synthetic Client</label>
+        <select id="updIssuer">
+          <option value="boreal-metals-0001">Boreal Metals Corp. (#0001)</option>
+          <option value="aether-systems-0201">Aether Systems Corp. (#0201)</option>
+          <option value="westport-equipment-1000">Westport Equipment Group Inc. (#1000)</option>
+          <option value="bion-therapeutics-0402">Bion Therapeutics Inc. (#0402)</option>
+          <option value="energyx">EnergyX (Unofficial Preview)</option>
+        </select>
+      </div>
+      <div>
+        <label for="updType">Request Category</label>
+        <select id="updType">
+          <option value="News Release">News Release Addition</option>
+          <option value="Deck Slide Edit">Deck Slide Edit</option>
+          <option value="Leadership / Fact Update">Leadership / Fact Update</option>
+          <option value="Site Copy Update">Site Copy Update</option>
+        </select>
+      </div>
+      <div>
+        <label for="updSummary">Synthetic Request Summary</label>
+        <input id="updSummary" type="text" placeholder="e.g. Add synthetic Q4 drill release and update slide 4 timeline">
+      </div>
+      <button id="logUpdBtn" class="sim-portal-btn" type="button">Log Simulated Request</button>
+    </div>
+    <div class="ag-tbl-wrap"><table class="ag-tbl"><thead><tr><th>Request ID</th><th>Issuer</th><th>Category</th><th>Synthetic Request</th><th>Loop Stage</th><th>Action</th><th>Workspace</th></tr></thead><tbody id="updateRows"></tbody></table></div>
+  </section>
+</div>
+
 <div id="viewProspect" role="tabpanel" aria-labelledby="tabProspect" hidden>
+<!-- PRE_CONVERSION_DRAFT_CALLOUT -->
+  <div class="draft-callout" role="region" aria-label="Pre-conversion D draft preview capability">
+    <div>
+      <strong style="color:var(--forest)">Pre-Conversion D Draft Capability (Inside Prospecting Agent)</strong>
+      <div style="font-size:12.5px;color:var(--muted);margin-top:2px">Prospecting discovers issuers and builds the <strong>D</strong> draft preview site and deck before conversion. Only prospects that convert to clients advance to <strong>2. Onboarding Agent</strong>, then <strong>3. Build Agent</strong> and <strong>4. Inspector Agent</strong>. (Simulated / Offline)</div>
+    </div>
+    <span class="ag-badge d">Pre-Conversion Stage: D Draft Preview</span>
+  </div>
+
   <section class="board" style="margin-bottom:16px;border:0;background:transparent;overflow:visible">
     <div class="bh" style="padding:0 2px 14px">
-      <div><div class="eyebrow">IR Dept Control Center / Prospect Agent</div><h1>Prospect Agent Scoreboard</h1>
+      <div><div class="eyebrow">IR Dept Control Center / 1. Prospecting Agent</div><h1>Prospecting Agent Dashboard (Discovery &amp; D Draft)</h1>
         <div class="simnote"><i></i>Simulated prospecting telemetry feeding all 1,010 issuers</div></div>
       <div class="stats">
         <div><b>6</b><span>Lead sources</span></div>
@@ -518,7 +701,7 @@ a{color:inherit}
   <div class="pkpis" id="pkpis"></div>
   <div class="pgrid">
     <div class="card"><h4>Prospecting Funnel into Onboarding</h4><div class="funnel" id="pfunnel"></div>
-      <div class="fnote">Prospect Agent sources the issuer, Draft Agent builds the preview badged D, Prospect Agent sends the preview, the issuer subscribes, and Onboarding Agent takes over with Build Agent and Inspector Agent through to P.</div></div>
+      <div class="fnote">Prospecting Agent sources the issuer, builds the pre-conversion D draft preview, sends the preview, the issuer subscribes, and Onboarding Agent takes over with Build Agent and Inspector Agent through to P.</div></div>
     <div class="card"><h4>Lead Source Breakdown</h4><div class="srcbars" id="psrc"></div></div>
   </div>
   <section class="board">
@@ -537,12 +720,12 @@ a{color:inherit}
     </div>
     <div class="foot">
       <div class="legend"><span><i class="d g"></i>Replied and subscribed</span><span><span class="grade D" style="width:18px;height:18px;font-size:11px;margin:0">D</span>Draft preview</span><span><span class="grade gated" style="margin:0">GATED</span>Browser-gated</span><span><span class="grade sim" style="margin:0">SIM</span>Structural pass only</span></div>
-      <div>Click any row to open its issuer drawer on the Switchboard. Simulated prospecting telemetry, standalone demo.</div>
+      <div>Click any row to open its issuer drawer. Simulated prospecting telemetry, standalone local showcase.</div>
     </div>
   </section>
 </div>
 
-<div id="viewHealth" role="tabpanel" aria-labelledby="tabHealth" hidden>
+<div id="viewHealth" role="tabpanel" hidden data-retired="five-agent-nav" aria-labelledby="tabHealth" hidden>
   <section class="board" style="margin-bottom:16px;border:0;background:transparent;overflow:visible">
     <div class="bh" style="padding:0 2px 14px">
       <div><div class="eyebrow">IR Dept Control Center</div><h1>Client Health</h1>
@@ -554,7 +737,7 @@ a{color:inherit}
     </div>
   </section>
   <div class="hkpis" id="hkpis">
-    <div class="hk"><span class="k">Total Issuers</span><span class="v" id="hTotal">1,010</span><span class="s">10 Private Previews + 1,000 Scale Simulation</span></div>
+    <div class="hk"><span class="k">Total Issuers</span><span class="v" id="hTotal">1,010</span><span class="s">10 Unofficial Previews + 1,000 Scale Simulation</span></div>
     <div class="hk green"><span class="k"><i></i>Green</span><span class="v" id="hGreen">0</span><span class="s" id="hGreenS">Healthy, engaged, billing current</span></div>
     <div class="hk yellow"><span class="k"><i></i>Yellow</span><span class="v" id="hYellow">0</span><span class="s" id="hYellowS">Quiet or watch, billing current</span></div>
     <div class="hk red"><span class="k"><i></i>Red</span><span class="v" id="hRed">0</span><span class="s" id="hRedS">At risk</span></div>
@@ -597,7 +780,7 @@ a{color:inherit}
     </div>
     <div class="foot">
       <div class="legend"><span><i class="d g"></i>Green: healthy</span><span><i class="d" style="background:var(--yellowDot)"></i>Yellow: quiet / watch</span><span><i class="d" style="background:var(--red)"></i>Red: at risk or past due</span></div>
-      <div>Click any row to see its 21-day signals and recent back-and-forth. Simulated telemetry, standalone demo. <a href="directory.html">Site directory</a></div>
+      <div>Click any row to see its 21-day signals and recent back-and-forth. Simulated telemetry, standalone local showcase. <a href="directory.html">Site directory</a></div>
     </div>
   </section>
 </div>
@@ -666,7 +849,7 @@ function apply(){
   render();
 }
 
-const CONN=[['site','Site','Local Staged Site'],['phone','Phone (Sim)','Simulated Phone Rail (Offline Mock)'],['email','Email (Sim)','Simulated Email Rail (Offline Mock)'],['wire','Wire (Sim)','Simulated Newswire Rail (Offline Mock)'],['agent','Demo Agent','On-Site Demo IR Agent (Page Scope)'],['irdept','Portal (Sim)','Simulated Portal Rail (Offline Mock)']];
+const CONN=[['site','Site','Simulation Site in Synthetic Showcase'],['phone','Phone (Sim)','Simulated Phone Rail (Offline Mock)'],['email','Email (Sim)','Simulated Email Rail (Offline Mock)'],['wire','Wire (Sim)','Simulated Newswire Rail (Offline Mock)'],['agent','IR Agent','On-Site IR Agent (Page Scope)'],['irdept','Portal (Sim)','Simulated Portal Rail (Offline Mock)']];
 function conn(r){
   if(r.kind==='preview'||!r.checks){ const o={}; CONN.forEach(c=>o[c[0]]='g'); return o; }
   const c=r.checks, q=r.qa||{};
@@ -694,7 +877,6 @@ function rowHtml(r,i){
    +'<div class="src hide-md">'+lsTag(r)+'</div>'
    +'<div class="stg hide-sm"><span class="stage '+honestStage(r).cls+'">'+esc(honestStage(r).label)+'</span></div>'
    +pillsHtml(r)
-   +'<div class="r cost hide-md">'+cad(r.cost)+'</div>'
    +'<div class="r grd"><span class="grade '+(honestStage(r).gated?'gated':'sim')+'" title="'+(honestStage(r).gated?'Browser-Gated Pass (Playwright Inspector Gate)':'Programmatic Structural Pass Only, not browser-gated')+'">'+honestStage(r).badge+'</span></div>'
    +'<div class="r site-col"><a class="open" href="'+esc(r.url)+'" target="_blank" rel="noopener">'+(r.kind==='preview'?'Open Preview &rarr;':'Open Sim Site &rarr;')+'</a></div>'
    +'</div>';
@@ -728,10 +910,10 @@ $('pills').addEventListener('click',e=>{
 });
 
 const AGENTS=[
- ['Prospect Agent','Sourced and verified issuer profile: filings, exchange, sector and brand assets.'],
- ['Draft Agent','Built and published the preview site, badged D.'],
+ ['Prospecting Agent','Sourced and verified issuer profile: filings, exchange, sector and brand assets.'],
+ ['Prospecting Agent: D Draft','Built the pre-conversion preview site, badged D.'],
  ['Onboarding Agent','Subscription confirmed, client requests and approvals coordinated.'],
- ['Build Agent','Live edits applied to bring the site to launch quality.'],
+ ['Build Agent','Offline build edits applied to bring the site to launch quality.'],
  ['Inspector Agent','Independent QA across five categories, grade flips to P.']
 ];
 function cleanDomain(r){
@@ -756,13 +938,13 @@ function switchesHtml(r){
   const wire=prev?'DealMaker Feed':(r.newswire||'Not set');
   const hs = honestStage(r);
   return ''
-   +swRow('Staged Site', esc(dom), 'Local staged path: '+path+' (unpublished preview)', true, hs.gated?'Gate Pass':'Structural Pass', 'Pending')
+   +swRow('Showcase Site', esc(dom), 'Showcase path: '+path+' (simulation showcase)', true, hs.gated?'Gate Pass':'Structural Pass', 'Pending')
    +swRow('Phone Rail', irPhone(r), 'Synthetic placeholder number only (not connected to live telephony)', false, 'Mock (Offline)', 'Mock (Offline)')
    +swRow('IR Email Rail', 'ir@'+esc(dom), 'Placeholder address only (not connected to live issuer inbox)', false, 'Mock (Offline)', 'Mock (Offline)')
    +swRow('Newswire Rail', esc(wire), 'Simulated feed mapping only (no live newswire ingestion)', false, 'Mock (Offline)', 'Mock (Offline)')
-   +swRow('Demo IR Agent', 'Page-grounded Q&amp;A', 'Answers from local page disclosures with explicit scope notice', true, 'Preview Demo', 'Preview Demo')
-   +swRow('IR Dept Portal', 'Standalone showcase', 'Offline simulation indicator (not connected to live irdept.app)', false, 'Mock (Offline)', 'Mock (Offline)')
-   +swRow('Investor Deck', '9-slide interactive deck', 'Verified locally inside staged multi-page build', true, 'Staged Demo', 'Staged Demo');
+   +swRow('On-Site IR Agent', 'Page-grounded Q&amp;A', 'Answers from local page disclosures with explicit scope notice', true, 'Preview', 'Preview')
+   +swRow('IR Dept Portal', '<a class="sim-portal-btn" href="./demo-app/index.html?client='+encodeURIComponent(r.slug)+'" target="_blank" rel="noopener" data-sim-portal="'+esc(r.slug)+'">Open Simulated IR Dept Workspace &rarr;</a>', 'Separate browser-local synthetic workspace for '+esc(r.name)+' (offline simulation, not live irdept.app; UI separation only, not a security boundary)', false, 'Simulated / Offline', 'Simulated / Offline')
+   +swRow('Investor Deck', 'Interactive investor deck', 'Verified inside the simulation showcase multi-page build', true, 'Showcase Build', 'Showcase Build');
 }
 const SWITCH=[['site_live_qa','Site'],['phone_agent','24/7 Phone'],['login_verified','IR Inbox'],['newswire_stock','Newswire'],['deck_hosted','Investor Deck'],['welcome_sla','Welcome']];
 
@@ -774,7 +956,7 @@ function drawerHtml(r){
     if(k===4){ if(live) badge='<span class="gb grade '+(honestStage(r).gated?'gated':'sim')+'">'+honestStage(r).badge+'</span>'; else {pending=true; txt=r.stage==='Draft'?'Inspector QA flagged this issuer. Held at D for Build Agent fixes.':'Inspector QA in progress. Still badged D.';} }
     if(k===2&&r.stage==='Draft'){txt='Onboarding complete, handed to Build Agent.';}
     if(k===3&&r.stage==='Draft'){txt='Fixes queued from Inspector QA findings.';}
-    return '<div class="step'+(pending?' pending':'')+'"><span class="n">'+(k+1)+'</span><div><b>'+a[0]+'</b>'+badge+'<small>'+esc(txt)+'</small></div><div class="c">'+cad(r.steps[k])+'</div></div>';
+    return '<div class="step'+(pending?' pending':'')+'"><span class="n">'+(k+1)+'</span><div><b>'+a[0]+'</b>'+badge+'<small>'+esc(txt)+'</small></div></div>';
   }).join('');
   const checks=switchesHtml(r);
   let checksHtml;
@@ -788,13 +970,13 @@ function drawerHtml(r){
     +'<div class="meta">'+(r.ticker?esc(r.exchange)+': '+esc(r.ticker)+' &#183; ':'')+esc(r.sector)+' &#183; Lead Source: '+esc(leadSource(r))+'</div></div>'
     +'<button class="x" id="dClose" aria-label="Close">&times;</button></div>'
     +'<div class="db">'
-    +'<div style="display:flex;gap:8px;align-items:center"><span class="stage '+honestStage(r).cls+'">'+esc(honestStage(r).label)+'</span><span class="grade '+(honestStage(r).gated?'gated':'sim')+'" style="margin-left:0">'+honestStage(r).badge+'</span><span style="margin-left:auto;font-weight:600;color:var(--forest)">Modeled Compute '+cad(r.cost)+'</span></div>'
+    +'<div style="display:flex;gap:8px;align-items:center"><span class="stage '+honestStage(r).cls+'">'+esc(honestStage(r).label)+'</span><span class="grade '+(honestStage(r).gated?'gated':'sim')+'" style="margin-left:0">'+honestStage(r).badge+'</span></div>'
     +(r.exception?'<div class="note">Exception: '+esc(r.exception)+'</div>':'')
     +'<a class="big" href="'+esc(r.url)+'" target="_blank" rel="noopener">'+(r.kind==='preview'?'Open Unofficial Preview Site &rarr;':'Open Simulated Issuer Site &rarr;')+'</a>'
-    +'<div class="card"><h4>Simulated Five-Agent Timeline (Modeled Compute)</h4><div class="tl">'+steps+'</div><div class="total"><span>Modeled compute estimate</span><span>'+cad(r.cost)+'</span></div></div>'
+    +'<div class="card"><h4>Simulated Five-Agent Timeline</h4><div class="tl">'+steps+'</div></div>'
     +'<div class="card"><h4>Inspector QA Checks</h4>'+checksHtml+'<div style="font-size:12px;color:var(--muted);margin-top:8px">'+esc(qaLine)+'</div></div>'
-    +'<div class="card"><h4>Simulated Rails &amp; Demo Components (Offline)</h4>'+checks+'</div>'
-    +'<div class="card"><h4>Site / Origin</h4><div class="kv"><span>Lead Source</span><span>'+lsTag(r)+'</span></div><div class="kv"><span>Discovered via</span><span>'+esc(r.source)+'</span></div><div class="kv" style="display:block"><span>Handoff Trail</span><div class="trail"><span class="k">Prospect Agent</span><i>&rarr;</i><span>Draft Agent <b class="gb grade D">D</b></span><i>&rarr;</i><span>Prospect Agent sends preview</span><i>&rarr;</i><span>Subscribed</span><i>&rarr;</i><span class="k">Onboarding Agent</span><i>&rarr;</i><span>Build Agent + Inspector Agent'+(r.grade==='P'?' <b class="gb grade '+(honestStage(r).gated?'gated':'sim')+'">'+honestStage(r).badge+'</b>':' <b class="gb grade D">D</b>')+'</span></div></div><div class="kv"><span>Folder</span><span>'+esc(r.url.replace('/index.html',''))+'/</span></div>'+(r.kind==='sim'?'<div class="kv"><span>Plan</span><span>IR Dept '+esc(r.tier)+'</span></div><div class="kv"><span>Newswire</span><span>'+esc(r.newswire)+'</span></div>':'<div class="kv"><span>Type</span><span>Real private preview</span></div>')+'</div>'
+    +'<div class="card"><h4>Simulated Rails &amp; Components (Offline)</h4>'+checks+'</div>'
+    +'<div class="card"><h4>Site / Origin</h4><div class="kv"><span>Lead Source</span><span>'+lsTag(r)+'</span></div><div class="kv"><span>Discovered via</span><span>'+esc(r.source)+'</span></div><div class="kv" style="display:block"><span>Handoff Trail</span><div class="trail"><span class="k">Prospecting Agent</span><i>&rarr;</i><span>Prospecting Agent builds D draft <b class="gb grade D">D</b></span><i>&rarr;</i><span>Prospecting Agent sends preview</span><i>&rarr;</i><span>Subscribed</span><i>&rarr;</i><span class="k">Onboarding Agent</span><i>&rarr;</i><span>Build Agent + Inspector Agent'+(r.grade==='P'?' <b class="gb grade '+(honestStage(r).gated?'gated':'sim')+'">'+honestStage(r).badge+'</b>':' <b class="gb grade D">D</b>')+'</span></div></div><div class="kv"><span>Folder</span><span>'+esc(r.url.replace('/index.html',''))+'/</span></div>'+(r.kind==='sim'?'<div class="kv"><span>Plan</span><span>IR Dept '+esc(r.tier)+'</span></div><div class="kv"><span>Newswire</span><span>'+esc(r.newswire)+'</span></div>':'<div class="kv"><span>Type</span><span>Real-company unofficial preview</span></div>')+'</div>'
     +'<div class="nav"><button id="dPrev">&larr; Previous issuer</button><button id="dNext">Next issuer &rarr;</button></div>'
     +'</div>';
 }
@@ -964,7 +1146,7 @@ function healthDrawerHtml(r){
     +'</div><div class="kv" style="margin-top:8px"><span>Agent response time</span><span>'+resp(r.response_seconds)+'</span></div>'
     +'<div class="kv"><span>Billing status</span><span class="st">'+esc(r.billing_status)+'</span></div></div>'
     +'<div class="card"><h4>Recent Back-and-Forth Activity Log</h4><div class="alog">'+log+'</div></div>'
-    +'<div class="card"><h4>Telemetry</h4><div style="font-size:12.5px;color:var(--muted)">Simulated 21-day health telemetry for this '+(r.kind==='preview'?'real private preview':'scale simulation issuer')+'. Scored the way IR Dept Client Health scores clients: email activity, portal logins, client requests and payment status over a rolling 21-day window.</div></div>'
+    +'<div class="card"><h4>Telemetry</h4><div style="font-size:12.5px;color:var(--muted)">Simulated 21-day health telemetry for this '+(r.kind==='preview'?'real-company unofficial preview':'scale simulation issuer')+'. Scored the way IR Dept Client Health scores clients: email activity, portal logins, client requests and payment status over a rolling 21-day window.</div></div>'
     +'<div class="nav"><button id="hdPrev">&larr; Previous issuer</button><button id="hdNext">Next issuer &rarr;</button></div>'
     +'</div>';
 }
@@ -992,9 +1174,9 @@ function setView(v){
   $('tabSwitch').setAttribute('aria-selected',(!health&&!prospect)?'true':'false');
   $('tabHealth').setAttribute('aria-selected',health?'true':'false');
   $('tabProspect').setAttribute('aria-selected',prospect?'true':'false');
-  const label=health?'Client Health':(prospect?'Prospect Agent':'Onboarding Switchboard');
-  const crumb=document.querySelector('.crumb'); if(crumb) crumb.innerHTML='Control Center <i>/</i> '+label;
-  document.title='IR Dept Control Center | '+(prospect?'Prospect Agent Scoreboard':label);
+  const label='Control Center';
+  const crumb=document.querySelector('.crumb'); if(crumb) crumb.textContent='Control Center';
+  document.title='IR Dept Control Center';
   hideDrawer();
   if(health) load().then(()=>render(true));
   if(prospect && window.__prospectShow) window.__prospectShow();
@@ -1006,7 +1188,7 @@ $('tabSwitch').addEventListener('click',()=>setView('switchboard'));
 $('tabHealth').addEventListener('click',()=>setView('health'));
 
 // Handle any legacy #health link gracefully by switching to the tab and cleaning the URL
-if(location.hash && location.hash.startsWith('#health')){
+if(false && location.hash && location.hash.startsWith('#health')){
   setView('health');
   if(history.replaceState) history.replaceState(null,'',location.pathname);
 } else if(location.hash === '#switchboard' && history.replaceState){
@@ -1053,13 +1235,13 @@ function build(){
   const liveP=ALL.filter(r=>r.grade==='P').length;
   const kpis=[
    ['Total Prospects Sourced',fmt(N),'Across 6 lead sources'],
-   ['Draft Previews Built',fmt(N),'Draft Agent, badged D'],
-   ['Outreach Sent',fmt(N),'Preview sent by Prospect Agent'],
+   ['Draft Previews Built',fmt(N),'Prospecting Agent, pre-conversion D draft'],
+   ['Outreach Sent',fmt(N),'Preview sent by Prospecting Agent'],
    ['Replied and Subscribed',fmt(N),'Handed to Onboarding Agent'],
    ['Live at P',fmt(liveP),fmt(N-liveP)+' still in Build / Inspector QA at D']
   ];
   $('pkpis').innerHTML=kpis.map(k=>'<div class="pk"><span class="k">'+k[0]+'</span><span class="v">'+k[1]+'</span><span class="s">'+k[2]+'</span></div>').join('');
-  const steps=[['Sourced',N,'Prospect Agent'],['Draft Preview (D)',N,'Draft Agent'],['Outreach Sent',N,'Prospect Agent sends preview'],['Replied and Subscribed',N,'Issuer subscribes'],['Handed to Onboarding',N,'Onboarding Agent']];
+  const steps=[['Sourced',N,'Prospecting Agent'],['Draft Preview (D)',N,'Prospecting Agent, pre-conversion D draft'],['Outreach Sent',N,'Prospecting Agent sends preview'],['Replied and Subscribed',N,'Issuer subscribes'],['Handed to Onboarding',N,'Onboarding Agent']];
   $('pfunnel').innerHTML=steps.map((s,i)=>'<div class="fstep"><span class="fl"><span class="n">'+(i+1)+'</span><span>'+s[1-1]+'<small style="display:block;font-weight:500;color:var(--muted);font-size:11px">'+s[2]+'</small></span></span><span class="bar"><i style="width:'+(100*s[1]/N)+'%"></i></span><span class="fv">'+fmt(s[1])+'</span></div>').join('');
   const max=Math.max(...LEADS.map(l=>cnt[l]),1);
   $('psrc').innerHTML=LEADS.map(l=>'<div class="sb"><span class="ls '+LSCLS[l]+'" style="justify-self:start">'+esc(l)+'</span><span class="bar"><i style="width:'+(100*cnt[l]/max)+'%"></i></span><span class="sv"><b>'+fmt(cnt[l])+'</b> &#183; '+(100*cnt[l]/N).toFixed(1)+'%</span></div>').join('');
@@ -1131,5 +1313,210 @@ function start(){
 window.__prospectShow=()=>{ start(); requestAnimationFrame(()=>render(true)); };
 })();
 </script>
+<!-- STAGED_DELIVERY_AGENT_SCRIPT -->
+<script id="agentDashboardsScript">
+(function(){
+  const DEMO_BASE = "./demo-app/index.html";
+  const TABS = [
+    ["tabProspect", "viewProspect"],
+    ["tabSwitch", "viewSwitch"],
+    ["tabBuild", "viewBuild"],
+    ["tabInspector", "viewInspector"],
+    ["tabUpdate", "viewUpdate"],
+    ["tabHealth", "viewHealth"]
+  ];
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const pad = n => String(n).padStart(4, "0");
+
+  function setActiveTab(activeTabId){
+    TABS.forEach(([tid, vid]) => {
+      const btn = document.getElementById(tid);
+      const panel = document.getElementById(vid);
+      const on = tid === activeTabId;
+      if(btn) btn.setAttribute("aria-selected", on ? "true" : "false");
+      if(panel) panel.hidden = !on;
+    });
+  }
+
+  TABS.forEach(([tid]) => {
+    const btn = document.getElementById(tid);
+    if(btn) btn.addEventListener("click", () => setActiveTab(tid));
+  });
+
+  function openIssuerInDrawer(slug){
+    const q = document.getElementById("q");
+    if(!q) return;
+    setActiveTab("tabSwitch");
+    q.value = slug;
+    q.dispatchEvent(new Event("input", { bubbles: true }));
+    setTimeout(() => {
+      const portalChip = document.querySelector('#rows .row .cp[title*="Portal"]') || document.querySelector('#rows .row');
+      if(portalChip) portalChip.click();
+    }, 80);
+  }
+
+  let FEATURED = [];
+  let BY_SLUG = new Map();
+  let UPDATES = [
+    { id: "UPD-101", slug: "boreal-metals-0001", name: "Boreal Metals Corp.", category: "Deck Slide Edit", summary: "Update synthetic Q4 drill budget figure on Slide 4 and Knowledge Base", stage: "Intake (Sim)" },
+    { id: "UPD-102", slug: "aether-systems-0201", name: "Aether Systems Corp.", category: "News Release", summary: "Publish synthetic Q3 enterprise ARR milestone to Newsroom", stage: "Routed to Build Agent" },
+    { id: "UPD-103", slug: "westport-equipment-1000", name: "Westport Equipment Group Inc.", category: "Leadership / Fact Update", summary: "Refresh synthetic board bio and distributor facility count", stage: "Verified by Inspector QA (Sim)" }
+  ];
+
+  function renderBuildAndInspector(){
+    const routedToBuild = UPDATES.filter(u => u.stage === "Routed to Build Agent");
+    const routedToInspector = UPDATES.filter(u => u.stage === "In Inspector QA (Sim)" || u.stage === "Verified by Inspector QA (Sim)");
+
+    const buildKpis = document.getElementById("buildKpis");
+    if(buildKpis) buildKpis.innerHTML =
+      '<div class="ag-kpi"><span class="k">Full P Builds Staged</span><span class="v">1,010</span><span class="s">10 Unofficial Previews + 1,000 Fictional</span></div>' +
+      '<div class="ag-kpi"><span class="k">Active Update Jobs</span><span class="v">' + routedToBuild.length + '</span><span class="s">Routed from 5. Update Agent (Sim)</span></div>' +
+      '<div class="ag-kpi"><span class="k">Shared Generators</span><span class="v">2</span><span class="s">10-preview &amp; 1,000-site pipelines</span></div>' +
+      '<div class="ag-kpi"><span class="k">Publication</span><span class="v">Held</span><span class="s">Local staged review only</span></div>';
+
+    const buildRows = document.getElementById("buildRows");
+    if(buildRows){
+      const updHtml = routedToBuild.map(u =>
+        '<tr class="ag-row" data-open-slug="' + esc(u.slug) + '">' +
+        '<td>' + esc(u.id) + '</td>' +
+        '<td><strong>' + esc(u.name) + '</strong><div style="font-size:11.5px;color:var(--muted)">From Update Agent</div></td>' +
+        '<td><span class="ag-badge d">Post-Delivery Update</span></td>' +
+        '<td>' + esc(u.summary) + '</td>' +
+        '<td><span class="ag-badge sim">In Build (Sim)</span></td>' +
+        '<td>Routes to 4. Inspector Agent QA</td>' +
+        '<td><a class="sim-portal-btn" href="' + DEMO_BASE + '?client=' + encodeURIComponent(u.slug) + '" target="_blank" rel="noopener" onclick="event.stopPropagation()">Open Sim Workspace &rarr;</a></td>' +
+        '</tr>'
+      ).join("");
+      const baseHtml = FEATURED.map(r =>
+        '<tr class="ag-row" data-open-slug="' + esc(r.slug) + '">' +
+        '<td>#' + pad(r.n) + '</td>' +
+        '<td><strong>' + esc(r.name) + '</strong><div style="font-size:11.5px;color:var(--muted)">' + esc(r.ticker ? (r.exchange + ":" + r.ticker) : "Unofficial Preview") + '</div></td>' +
+        '<td><span class="ag-badge p">Initial P Build</span></td>' +
+        '<td>Multi-page IR site, print/PDF deck, newsroom, on-site IR agent</td>' +
+        '<td><span class="ag-badge sim">Built (Sim)</span></td>' +
+        '<td>Handoff to 4. Inspector Agent</td>' +
+        '<td><a class="sim-portal-btn" href="' + DEMO_BASE + '?client=' + encodeURIComponent(r.slug) + '" target="_blank" rel="noopener" onclick="event.stopPropagation()">Open Sim Workspace &rarr;</a></td>' +
+        '</tr>'
+      ).join("");
+      buildRows.innerHTML = updHtml + baseHtml;
+    }
+
+    const inspectorKpis = document.getElementById("inspectorKpis");
+    if(inspectorKpis) inspectorKpis.innerHTML =
+      '<div class="ag-kpi"><span class="k">10 Unofficial Previews</span><span class="v">10 / 10</span><span class="s">Automated Chrome + PDF gate pass</span></div>' +
+      '<div class="ag-kpi"><span class="k">1,000 Fictional Sites</span><span class="v">1,000 / 1,000</span><span class="s">1,000 / 1,000 Fictional Deck/PDF Gate (485.8s, Dec 19; automated Chrome/PDF only, not full-site browser gates or human design sign-off)</span></div>' +
+      '<div class="ag-kpi"><span class="k">Update Re-Checks</span><span class="v">' + routedToInspector.length + '</span><span class="s">Post-delivery update loop (Sim)</span></div>' +
+      '<div class="ag-kpi"><span class="k">Human Design Sign-Off</span><span class="v">Separate</span><span class="s">Automated gate is not Paola sign-off</span></div>';
+
+    const inspectorRows = document.getElementById("inspectorRows");
+    if(inspectorRows){
+      const updQaHtml = routedToInspector.map(u =>
+        '<tr class="ag-row" data-open-slug="' + esc(u.slug) + '">' +
+        '<td>' + esc(u.id) + '</td>' +
+        '<td><strong>' + esc(u.name) + '</strong></td>' +
+        '<td>Post-Delivery Update (from Build)</td>' +
+        '<td>' + esc(u.summary) + '</td>' +
+        '<td><span class="ag-badge sim">' + esc(u.stage) + '</span></td>' +
+        '<td><span class="ag-badge p">P</span></td>' +
+        '<td><a class="sim-portal-btn" href="' + DEMO_BASE + '?client=' + encodeURIComponent(u.slug) + '" target="_blank" rel="noopener" onclick="event.stopPropagation()">Open Sim Workspace &rarr;</a></td>' +
+        '</tr>'
+      ).join("");
+      const baseQaHtml = FEATURED.map(r =>
+        '<tr class="ag-row" data-open-slug="' + esc(r.slug) + '">' +
+        '<td>#' + pad(r.n) + '</td>' +
+        '<td><strong>' + esc(r.name) + '</strong></td>' +
+        '<td>' + (r.kind === "preview" ? "Unofficial Preview" : "Fictional Issuer") + '</td>' +
+        '<td>HTTP 200, 0 console/page errors, desktop/mobile overflow, PDF export</td>' +
+        '<td><span class="ag-badge sim">Automated Pass</span></td>' +
+        '<td><span class="ag-badge p">P</span></td>' +
+        '<td><a class="sim-portal-btn" href="' + DEMO_BASE + '?client=' + encodeURIComponent(r.slug) + '" target="_blank" rel="noopener" onclick="event.stopPropagation()">Open Sim Workspace &rarr;</a></td>' +
+        '</tr>'
+      ).join("");
+      inspectorRows.innerHTML = updQaHtml + baseQaHtml;
+    }
+
+    document.querySelectorAll("tr.ag-row[data-open-slug]").forEach(tr => {
+      tr.onclick = () => openIssuerInDrawer(tr.getAttribute("data-open-slug"));
+    });
+  }
+
+  function renderUpdates(){
+    const intakeCnt = UPDATES.filter(u => u.stage === "Intake (Sim)").length;
+    const buildCnt = UPDATES.filter(u => u.stage === "Routed to Build Agent").length;
+    const qaCnt = UPDATES.filter(u => u.stage === "In Inspector QA (Sim)" || u.stage === "Verified by Inspector QA (Sim)").length;
+
+    const kpis = document.getElementById("updateKpis");
+    if(kpis) kpis.innerHTML =
+      '<div class="ag-kpi"><span class="k">Total Synthetic Requests</span><span class="v" data-upd-kpi="total">' + UPDATES.length + '</span><span class="s">Post-delivery update loop (Sim)</span></div>' +
+      '<div class="ag-kpi"><span class="k">Awaiting Routing</span><span class="v">' + intakeCnt + '</span><span class="s">Client intake queue</span></div>' +
+      '<div class="ag-kpi"><span class="k">In Build Agent</span><span class="v" data-upd-kpi="build">' + buildCnt + '</span><span class="s">Active Build Agent updates</span></div>' +
+      '<div class="ag-kpi"><span class="k">Inspector QA Loop</span><span class="v" data-upd-kpi="qa">' + qaCnt + '</span><span class="s">Re-checked before launch</span></div>';
+
+    const rows = document.getElementById("updateRows");
+    if(rows) rows.innerHTML = UPDATES.map(u => {
+      let nextBtn = '<span class="ag-badge sim">Complete (Sim)</span>';
+      if(u.stage === "Intake (Sim)") nextBtn = '<button type="button" class="sim-portal-btn" data-route-upd="' + esc(u.id) + '">Route to Build Agent &rarr;</button>';
+      else if(u.stage === "Routed to Build Agent") nextBtn = '<button type="button" class="sim-portal-btn sec" data-route-upd="' + esc(u.id) + '">Send to Inspector QA &rarr;</button>';
+      else if(u.stage === "In Inspector QA (Sim)") nextBtn = '<button type="button" class="sim-portal-btn" data-route-upd="' + esc(u.id) + '">Mark Verified (Sim)</button>';
+      return '<tr class="ag-row" data-open-slug="' + esc(u.slug) + '">' +
+        '<td><strong>' + esc(u.id) + '</strong></td>' +
+        '<td>' + esc(u.name) + '</td>' +
+        '<td><span class="ag-badge">' + esc(u.category) + '</span></td>' +
+        '<td>' + esc(u.summary) + '</td>' +
+        '<td><span class="ag-badge ' + (u.stage.includes("Verified") ? "sim" : "d") + '">' + esc(u.stage) + '</span></td>' +
+        '<td onclick="event.stopPropagation()">' + nextBtn + '</td>' +
+        '<td><a class="sim-portal-btn sec" href="' + DEMO_BASE + '?client=' + encodeURIComponent(u.slug) + '" target="_blank" rel="noopener" onclick="event.stopPropagation()">Open Sim Workspace &rarr;</a></td>' +
+        '</tr>';
+    }).join("");
+
+    document.querySelectorAll("[data-route-upd]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const item = UPDATES.find(u => u.id === btn.getAttribute("data-route-upd"));
+        if(!item) return;
+        if(item.stage === "Intake (Sim)") item.stage = "Routed to Build Agent";
+        else if(item.stage === "Routed to Build Agent") item.stage = "In Inspector QA (Sim)";
+        else if(item.stage === "In Inspector QA (Sim)") item.stage = "Verified by Inspector QA (Sim)";
+        renderUpdates();
+        renderBuildAndInspector();
+      });
+    });
+  }
+
+  const logBtn = document.getElementById("logUpdBtn");
+  if(logBtn){
+    logBtn.addEventListener("click", () => {
+      const slug = document.getElementById("updIssuer").value;
+      const cat = document.getElementById("updType").value;
+      const sum = (document.getElementById("updSummary").value || "").trim();
+      if(!sum) return;
+      const iss = BY_SLUG.get(slug);
+      UPDATES.unshift({
+        id: "UPD-" + (100 + UPDATES.length + 1),
+        slug,
+        name: iss ? iss.name : slug,
+        category: cat,
+        summary: sum,
+        stage: "Intake (Sim)"
+      });
+      document.getElementById("updSummary").value = "";
+      renderUpdates();
+      renderBuildAndInspector();
+    });
+  }
+
+  fetch("switchboard/issuers.json").then(r => r.json()).then(issuers => {
+    BY_SLUG = new Map(issuers.map(i => [i.slug, i]));
+    const previews = issuers.filter(i => i.kind === "preview");
+    const sims = issuers.filter(i => i.kind !== "preview");
+    FEATURED = [
+      ...previews.slice(0, 4),
+      ...sims.filter(i => ["boreal-metals-0001","aether-systems-0201","alba-therapeutics-0401","aero-energy-0601","anchor-industrials-0801","westport-equipment-1000","bion-therapeutics-0402"].includes(i.slug))
+    ];
+    renderUpdates();
+    renderBuildAndInspector();
+  }).catch(err => console.error("Agent dashboards load error:", err));
+})();
+</script>
+
 </body>
 </html>

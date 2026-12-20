@@ -1013,3 +1013,27 @@ tr:last-child td { border-bottom: none; }
   .kpi-grid { grid-template-columns: 1fr; gap: 12px; }
   .hero-media-card img { height: 220px; }
 }
+
+/* HQ brand fix: keep full issuer names legible in the header on desktop and mobile */
+.brand-link { max-width: none; min-width: 0; }
+.brand-name { overflow: visible; text-overflow: clip; }
+@media (min-width: 961px) {
+  .brand-link { flex-shrink: 0; }
+  .desktop-nav { flex-shrink: 1; min-width: 0; }
+}
+@media (max-width: 600px) {
+  .brand-link { max-width: calc(100% - 96px); }
+  .brand-name { white-space: normal; overflow-wrap: anywhere; line-height: 1.1; }
+}
+
+/* HQ deck mobile fix: on presentation pages at mobile widths, place the IR agent launcher inline below the deck so it never covers Print / Save PDF or slide controls */
+@media screen and (max-width: 768px) {
+  body.deck-page .ir-agent-launcher {
+    position: static;
+    display: flex;
+    width: fit-content;
+    margin: 18px auto 22px;
+    right: auto;
+    bottom: auto;
+  }
+}

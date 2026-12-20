@@ -1,4 +1,4 @@
-/* IR Dept Interactive On-Site Demo IR Agent, Mobile Navigation, Deck & Forms */
+/* IR Dept Interactive On-Site IR Agent, Mobile Navigation, Deck & Forms */
 (function () {
   // 1. Mobile Navigation Drawer
   const menuBtn = document.querySelector('.mobile-menu-btn');
@@ -10,7 +10,7 @@
     });
   }
 
-  // 2. Subscribe & Contact Forms (Demo Only)
+  // 2. Subscribe & Contact Forms (Preview Only)
   document.querySelectorAll('form[data-ir-form]').forEach(function (form) {
     form.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -23,8 +23,8 @@
       }
       if (msg) {
         msg.textContent = kind === 'contact'
-          ? 'Demo form only: inquiry captured locally for preview testing (not connected to live issuer email systems).'
-          : 'Demo form only: subscription preview recorded locally (not connected to live issuer distribution lists).';
+          ? 'Preview form only: inquiry captured locally for preview testing (not connected to live issuer email systems).'
+          : 'Preview form only: subscription preview recorded locally (not connected to live issuer distribution lists).';
       }
       form.reset();
     });
@@ -70,28 +70,28 @@
     });
   }
 
-  // 5. Working On-Site Demo IR Agent (Grounded in Page Disclosures)
+  // 5. Working On-Site IR Agent (Grounded in Page Disclosures)
   const data = window.__IR_DATA__;
   if (!data) return;
 
   const isSim = data.mode === 'simulation';
   const scopeText = isSim
-    ? 'Demo IR Agent: Answers are grounded strictly in this simulated issuer profile (fictional company and synthetic data). Not connected to live systems.'
-    : 'Demo IR Agent: Answers are grounded strictly in this preview page\'s public disclosures. Not connected to live issuer systems.';
+    ? 'IR Agent: Answers are grounded strictly in this simulated issuer profile (fictional company and synthetic data). Not connected to live systems.'
+    : 'IR Agent: Answers are grounded strictly in this preview page\'s public disclosures. Not connected to live issuer systems.';
 
   const launcher = document.createElement('button');
   launcher.type = 'button';
   launcher.className = 'ir-agent-launcher';
-  launcher.setAttribute('aria-label', 'Ask ' + data.name + ' Demo IR Agent');
+  launcher.setAttribute('aria-label', 'Ask ' + data.name + ' IR Agent');
   launcher.textContent = 'Ask ' + data.short + ' IR Agent';
 
   const panel = document.createElement('section');
   panel.className = 'ir-agent-panel';
   panel.setAttribute('role', 'dialog');
-  panel.setAttribute('aria-label', data.name + ' On-Site Demo IR Agent');
+  panel.setAttribute('aria-label', data.name + ' On-Site IR Agent');
   panel.innerHTML =
     '<div class="ir-agent-head">' +
-      '<strong>' + data.name + ' Demo IR Agent</strong>' +
+      '<strong>' + data.name + ' IR Agent</strong>' +
       '<button type="button" class="ir-agent-close" aria-label="Close IR Agent">Close</button>' +
     '</div>' +
     '<div class="ir-agent-scope"><strong>Preview Scope:</strong> ' +
@@ -255,7 +255,7 @@
 
     // 7. Contact / HQ / phone / email / subscribe
     if (/contact|email|phone|transfer|portal|hq|headquarter|location|where|subscribe/.test(q)) {
-      return data.name + ' is listed as headquartered in ' + data.hq + '. This staged preview includes demonstration contact and subscribe forms only; it is not connected to live issuer telephony, email inboxes, or transfer agents.';
+      return data.name + ' is listed as headquartered in ' + data.hq + '. This unofficial preview does not collect inquiries or email addresses and is not connected to live issuer telephony, email inboxes, or transfer agents.';
     }
 
     // 8. Keyword-scored search over all page disclosures
@@ -273,7 +273,7 @@
       if (scored.length) {
         return 'Based on this preview page\'s disclosures for ' + data.name + ': ' +
           scored.slice(0, 2).map(function (x) { return x.text; }).join(' ') +
-          ' (Demo IR Agent scope: page disclosures only.)';
+          ' (IR Agent scope: page disclosures only.)';
       }
     }
 

@@ -8,17 +8,17 @@
   <link rel="stylesheet" href="../assets/grade-p-base.css" />
   <link rel="stylesheet" href="../assets/archetypes/arch-12.css" />
 </head>
-<body>
-  <div class="sim-banner" role="note" aria-label="Simulation notice">
+<body class="deck-page">
+  <div class="sim-banner" role="note" aria-label="Fictional issuer notice">
     <div class="container sim-banner-inner">
-      <span><span class="sim-pill">Simulation Preview</span>Fictional issuer profile with synthetic market data for IR Dept architecture demonstration only. Not a live company.</span>
+      <span><span class="sim-pill">Fictional Issuer</span>Fictional issuer profile with synthetic market data for IR Dept architecture illustration only. Not a live company.</span>
       <span class="sim-banner-meta">Synthetic Ticker: OTCQB: PUMG</span>
     </div>
   </div>
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand-link" href="index.html" aria-label="Summit Partners Group Inc. Home">
-        <img class="brand-emblem" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDQwIDQwIj48cGF0aCBkPSJNMjAgNCBMMzQgOSBMMzQgMjEgQzM0IDI5IDI3IDM0IDIwIDM3IEMxMyAzNCA2IDI5IDYgMjEgTDYgOSBaIiBmaWxsPSIjMmIzODMxIiBzdHJva2U9IiNkNGE4NTMiIHN0cm9rZS13aWR0aD0iMS41Ii8+PHBhdGggZD0iTTEzIDI0IEwyMCAxMSBMMjcgMjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIxLjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48bGluZSB4MT0iMTUuNSIgeTE9IjIwIiB4Mj0iMjQuNSIgeTI9IjIwIiBzdHJva2U9IiNkNGE4NTMiIHN0cm9rZS13aWR0aD0iMS42Ii8+PC9zdmc+" alt="Summit Partners Group Inc. Logo" />
+        <img class="brand-emblem" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDQwIDQwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlMgbW9ub2dyYW0iPjxwYXRoIGQ9Ik0yMCAzLjUgTDM0LjUgOC41IEwzNC41IDIxIEMzNC41IDI5IDI4IDM0LjUgMjAgMzcuNSBDMTIgMzQuNSA1LjUgMjkgNS41IDIxIEw1LjUgOC41IFoiIGZpbGw9IiMyYjM4MzEiIHN0cm9rZT0iI2Q0YTg1MyIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48cGF0aCBkPSJNMTIuNSA5LjUgTDIwIDcgTDI3LjUgOS41IiBmaWxsPSJub25lIiBzdHJva2U9IiNkNGE4NTMiIHN0cm9rZS13aWR0aD0iMSIgb3BhY2l0eT0iMC43Ii8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjAgMTkuNCkgc2NhbGUoMC45MikgdHJhbnNsYXRlKC0xMiAtMTIpIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMi4xIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xNy41IDcgQzE2LjUgNSAxNC41IDQgMTIgNCBDOC44IDQgNyA1LjggNyA4IEM3IDEyLjUgMTcgMTEgMTcgMTYgQzE3IDE4LjUgMTUgMjAgMTIgMjAgQzkuMyAyMCA3LjMgMTkgNi41IDE3Ii8+PC9nPjwvc3ZnPg==" alt="Summit Partners Group Inc. Logo" />
         <span class="brand-wordmark">
           <span class="brand-name">Summit Partners Group Inc.</span>
           <span class="brand-sub">OTCQB: PUMG &middot; Industrial/Financial</span>
@@ -30,9 +30,733 @@
     <div class="mobile-drawer" aria-label="Mobile Navigation"><nav><a href="index.html" class="">Home</a><a href="company.html" class="">Company</a><a href="investors.html" class="">Investors</a><a href="deck.html" class="active">Presentation</a><a href="news.html" class="">Newsroom</a><a href="leadership.html" class="">Leadership</a><a href="contact.html" class="">Contact</a></nav></div>
   </header>
   <main>
+<style>
+/* Shared Institutional Fictional-Deck Presentation Styles (Screen + Print) */
+.deck-stage {
+  background: radial-gradient(circle at 86% 22%, rgba(251,146,60,0.14), transparent 50%), linear-gradient(160deg, var(--hero-bg, #131b24) 0%, #0b1118 100%);
+  position: relative;
+  overflow: hidden;
+}
+.deck-slide {
+  position: relative;
+  overflow: hidden;
+}
+.ds-motif {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 340px;
+  height: 210px;
+  pointer-events: none;
+  z-index: 0;
+}
+.deck-slide > *:not(.ds-motif) {
+  position: relative;
+  z-index: 1;
+}
+.ds-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.14);
+  flex-wrap: wrap;
+}
+.ds-head-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.ds-emblem-sm {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+.ds-emblem-lg {
+  width: 54px;
+  height: 54px;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+.ds-head-name {
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--hero-ink, #ffffff);
+}
+.ds-head-right {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.68);
+}
+.ds-pill-ticker, .ds-pill-sector, .ds-pill-sim, .ds-tag-sim, .ds-chip {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.ds-pill-ticker {
+  background: var(--accent, #9a6f24);
+  color: #ffffff;
+  font-weight: 700;
+}
+.ds-pill-sector {
+  background: rgba(255,255,255,0.10);
+  color: var(--accent-soft, #e5bd67);
+  border: 1px solid rgba(251,146,60,0.26);
+}
+.ds-pill-sim, .ds-tag-sim {
+  background: rgba(255,255,255,0.06);
+  color: rgba(255,255,255,0.82);
+  border: 1px solid rgba(255,255,255,0.18);
+}
+.ds-chip {
+  background: rgba(255,255,255,0.08);
+  color: var(--accent-soft, #e5bd67);
+}
+.ds-cover-top {
+  margin-bottom: 18px;
+}
+.ds-cover-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.ds-cover-badges {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-bottom: 5px;
+}
+.ds-cover-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-soft, #e5bd67);
+}
+.ds-cover-grid {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 20px;
+  align-items: start;
+  margin-bottom: 20px;
+}
+.ds-cover-main h2 {
+  font-size: clamp(1.7rem, 3vw, 2.35rem);
+  line-height: 1.12;
+  margin: 0 0 14px;
+}
+.ds-cover-main h2 span {
+  color: var(--accent-soft, #e5bd67);
+  font-weight: 400;
+  font-size: 0.74em;
+}
+.ds-callout {
+  background: rgba(255,255,255,0.06);
+  border-left: 3px solid var(--accent-soft, #e5bd67);
+  border-radius: 0 10px 10px 0;
+  padding: 14px 16px;
+}
+.ds-callout-k, .ds-panel-k, .ds-kv-title {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-soft, #e5bd67);
+  margin-bottom: 8px;
+}
+.ds-callout p {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.48;
+}
+.ds-kv-card, .ds-panel {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(251,146,60,0.26);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+.ds-kv-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  font-size: 0.86rem;
+}
+.ds-kv-row:last-child { border-bottom: 0; padding-bottom: 0; }
+.ds-kv-row span { color: rgba(255,255,255,0.72); }
+.ds-kv-row strong { color: #ffffff; text-align: right; }
+.ds-cover-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255,255,255,0.14);
+}
+.ds-strip-item {
+  background: rgba(255,255,255,0.045);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 9px;
+  padding: 11px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.ds-strip-k {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: rgba(255,255,255,0.72);
+}
+.ds-strip-v {
+  font-size: 1.22rem;
+  color: #ffffff;
+  font-weight: 700;
+}
+.ds-strip-v em {
+  font-style: normal;
+  font-size: 0.82rem;
+  color: var(--accent-soft, #e5bd67);
+  margin-left: 4px;
+}
+.ds-strip-s {
+  font-size: 0.74rem;
+  color: rgba(255,255,255,0.65);
+}
+.ds-title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.ds-title-row h2 {
+  margin: 4px 0 0;
+}
+.ds-lead {
+  margin: 0 0 14px;
+  font-size: 0.94rem;
+  line-height: 1.45;
+  color: rgba(255,255,255,0.86);
+}
+.ds-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.ds-grid-2x2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+}
+.ds-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 13px;
+}
+.ds-grid-news {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+.ds-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.ds-kpi-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.ds-kpi {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(251,146,60,0.26);
+  border-radius: 9px;
+  padding: 11px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.ds-kpi span {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: rgba(255,255,255,0.7);
+}
+.ds-kpi strong {
+  font-size: 1.24rem;
+  color: #ffffff;
+}
+.ds-kpi small {
+  font-size: 0.74rem;
+  color: var(--accent-soft, #e5bd67);
+}
+.ds-range-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  margin-bottom: 6px;
+  color: rgba(255,255,255,0.82);
+}
+.ds-range-track {
+  height: 8px;
+  background: rgba(255,255,255,0.14);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.ds-range-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent, #9a6f24), var(--accent-soft, #e5bd67));
+  border-radius: 999px;
+}
+.ds-stack-bar {
+  display: flex;
+  height: 12px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(255,255,255,0.1);
+  margin: 6px 0 10px;
+}
+.ds-seg-1 { background: var(--accent-soft, #e5bd67); }
+.ds-seg-2 { background: var(--accent, #9a6f24); }
+.ds-seg-3 { background: rgba(255,255,255,0.38); }
+.ds-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.85);
+}
+.ds-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  margin-right: 5px;
+  vertical-align: middle;
+}
+.ds-num {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--accent-soft, #e5bd67);
+  margin-bottom: 4px;
+}
+.ds-hl-card h3, .ds-asset-card h3, .ds-leader-card h3 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+  color: #ffffff;
+  line-height: 1.25;
+}
+.ds-hl-card p, .ds-asset-card p, .ds-leader-card p {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.42;
+  color: rgba(255,255,255,0.82);
+}
+.ds-asset-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.ds-foot-note {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255,255,255,0.12);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: rgba(255,255,255,0.7);
+}
+.ds-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.ds-tl-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(251,146,60,0.26);
+  border-radius: 9px;
+  padding: 10px 13px;
+}
+.ds-tl-date {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--accent-soft, #e5bd67);
+  background: rgba(255,255,255,0.08);
+  padding: 4px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.ds-tl-body strong {
+  display: block;
+  font-size: 0.9rem;
+  color: #ffffff;
+  line-height: 1.3;
+  margin-bottom: 3px;
+}
+.ds-tl-body small {
+  font-size: 0.74rem;
+  color: rgba(255,255,255,0.68);
+}
+.ds-alloc-row {
+  margin-bottom: 12px;
+}
+.ds-alloc-lbl {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.84rem;
+  margin-bottom: 5px;
+}
+.ds-clean-list {
+  margin: 0 !important;
+  padding-left: 18px !important;
+  display: grid;
+  gap: 8px !important;
+}
+.ds-clean-list li {
+  font-size: 0.88rem !important;
+  line-height: 1.42 !important;
+  color: rgba(255,255,255,0.88) !important;
+}
+.ds-small-note {
+  margin: 10px 0 0;
+  font-size: 0.76rem !important;
+  line-height: 1.4 !important;
+  color: rgba(255,255,255,0.68) !important;
+}
+.ds-leader-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ds-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.10);
+  border: 1px solid rgba(251,146,60,0.26);
+  color: var(--accent-soft, #e5bd67);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.84rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+@media screen and (max-width: 768px) {
+  .ds-cover-grid, .ds-cover-strip, .ds-grid-2, .ds-grid-2x2, .ds-grid-3, .ds-grid-news, .ds-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+  .ds-motif { width: 220px; height: 140px; opacity: 0.65; }
+  .ds-tl-item { flex-direction: column; gap: 6px; }
+}
+/* Print / Save PDF: export all 8 slides cleanly, one slide per 11in x 8.5in landscape page */
+@media print {
+  @page { size: 11in 8.5in; margin: 0; }
+  html, body {
+    margin: 0 !important; padding: 0 !important;
+    background: var(--hero-bg, #0f172a) !important;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .sim-banner, .site-header, .mobile-drawer, .page-banner, .deck-controls, .deck-pills, .site-footer, .ir-agent-launcher, .ir-agent-panel {
+    display: none !important;
+  }
+  main, main > .section, main > .section > .container, .deck-stage, .deck-stage > div:first-child {
+    display: block !important; width: 11in !important; max-width: none !important; min-height: 0 !important;
+    margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important;
+    background: transparent !important; box-shadow: none !important; overflow: visible !important;
+  }
+  .deck-slide, .deck-slide.active {
+    display: flex !important; flex-direction: column; justify-content: flex-start;
+    position: relative; box-sizing: border-box;
+    width: 11in; height: 8.5in; margin: 0; padding: 0.62in 0.72in 0.74in; overflow: hidden;
+    background: radial-gradient(circle at 86% 22%, rgba(251,146,60,0.14), transparent 50%), linear-gradient(160deg, var(--hero-bg, #131b24) 0%, #0b1118 100%); color: var(--hero-ink, #ffffff);
+    break-inside: avoid; page-break-inside: avoid; break-after: page; page-break-after: always;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .deck-slide:last-child { break-after: auto; page-break-after: auto; }
+  .deck-slide::before {
+    content: "Summit Partners Group Inc.  |  Investor Presentation  |  Fictional Issuer";
+    position: absolute; top: 0.28in; left: 0.72in; right: 0.72in;
+    font-family: var(--font-mono); font-size: 8.5pt; letter-spacing: 0.06em; text-transform: uppercase;
+    color: rgba(226,232,240,0.72);
+  }
+  .deck-slide::after {
+    content: "Fictional Issuer Profile \00B7  Illustrative Figures \00B7  Synthetic Data Only \00B7  Not Live Client Delivery";
+    position: absolute; left: 0.72in; right: 0.72in; bottom: 0.28in; padding-top: 0.10in;
+    border-top: 1px solid var(--accent-soft, #e5bd67);
+    font-family: var(--font-mono); font-size: 8.5pt; letter-spacing: 0.04em;
+    color: var(--accent-soft, #e5bd67);
+  }
+  .ds-cover { justify-content: center; }
+  .ds-cover-main h2 { font-size: 28pt !important; line-height: 1.12; margin-bottom: 14px; color: #ffffff !important; }
+  .ds-title-row h2 { font-size: 22pt !important; line-height: 1.15; color: #ffffff !important; }
+  .deck-slide .eyebrow { font-size: 9pt !important; margin-bottom: 2px; }
+  .ds-lead { font-size: 11pt !important; margin-bottom: 12px; }
+  .ds-callout p { font-size: 11pt !important; line-height: 1.45; }
+  .ds-kv-row { font-size: 9.8pt !important; padding: 5px 0; }
+  .ds-strip-v { font-size: 15pt !important; }
+  .ds-kpi strong { font-size: 15pt !important; }
+  .ds-hl-card h3, .ds-asset-card h3, .ds-leader-card h3 { font-size: 11.5pt !important; }
+  .ds-hl-card p, .ds-asset-card p, .ds-leader-card p { font-size: 9.8pt !important; }
+  .ds-clean-list li { font-size: 10.5pt !important; line-height: 1.42 !important; }
+  .ds-tl-body strong { font-size: 10.5pt !important; }
+  .ds-motif { width: 3.6in; height: 2.2in; }
+}
+</style>
+
         <section class="page-banner"><div class="container"><div class="breadcrumb"><a href="index.html">Home</a> / Presentation</div><div class="eyebrow">Corporate Deck</div><h1>Summit Partners Group Inc. Investor Presentation</h1><p>Interactive 8-slide corporate presentation. Use controls or Left/Right arrow keys.</p></div></section>
         <section class="section"><div class="container">
-          <div class="deck-stage"><div><div class="deck-slide active"><div class="eyebrow">Slide 01 | Cover</div><h2>Summit Partners Group Inc. Investor Presentation</h2><p>Summit Partners Group Inc. (OTCQB: PUMG) advances Automated Precision Fabrication Hub and a focused portfolio of industrial/financial assets through disciplined capital allocation and transparent shareholder reporting.</p><ul><li>Listing: OTCQB: PUMG</li><li>Sector: Industrial/Financial</li><li>Headquarters: Montreal, Quebec</li></ul></div><div class="deck-slide "><div class="eyebrow">Slide 02 | Market Snapshot</div><h2>Stock &amp; Capital Structure</h2><p>Current market valuation and share structure profile.</p><ul><li>Share Price: C$1.43 (-1.9%)</li><li>Market Cap: C$203.4M</li><li>Shares Outstanding: 142.2M basic</li><li>52-Week Range: C$1.01 to C$2.11</li></ul></div><div class="deck-slide "><div class="eyebrow">Slide 03 | Investment Highlights</div><h2>Why Invest in Summit Partners Group Inc.</h2><p>Core strategic advantages driving long-term shareholder value.</p><ul><li>Consistent free cash flow generation supporting disciplined capital allocation</li><li>Diversified North American customer base with multi-year service contracts</li><li>Operational margin expansion driven by facility automation initiatives</li><li>Conservative leverage profile with ample undrawn credit capacity</li></ul></div><div class="deck-slide "><div class="eyebrow">Slide 04 | Core Portfolio</div><h2>Flagship Projects &amp; Assets</h2><p>Focused execution across 3 core operating programs.</p><ul><li>Automated Precision Fabrication Hub</li><li>Cross-Border Cold Chain Network</li><li>Specialty Equipment Leasing Portfolio</li></ul></div><div class="deck-slide "><div class="eyebrow">Slide 05 | Recent News</div><h2>2026 Corporate Milestones</h2><p>Recent announcements distributed via Fallback/Other.</p><ul><li>2026-12-14: Summit Partners Group Inc. Announces Q4 Operational Milestone and 2027 Strategic Roadmap</li><li>2026-11-28: Summit Partners Group Inc. Reports Third Quarter Financial Results and Strong Liquidity Position</li><li>2026-10-19: Summit Partners Group Inc. Appoints Independent Board Advisor to Support Institutional Growth</li></ul></div><div class="deck-slide "><div class="eyebrow">Slide 06 | Financial Discipline</div><h2>Capital Allocation &amp; Reporting</h2><p>Commitment to balance sheet stewardship and transparent disclosures.</p><ul><li>Quarterly financial results and MD&amp;A reporting</li><li>Disciplined capital deployment across highest-return milestones</li><li>Active institutional and retail investor engagement</li></ul></div><div class="deck-slide "><div class="eyebrow">Slide 07 | Leadership</div><h2>Management &amp; Governance</h2><p>Experienced team guiding Summit Partners Group Inc. execution.</p><ul><li>Owen Haddad, Chief Executive Officer</li><li>Hannah Delgado, Chief Financial Officer</li><li>Nadia Kerr, VP Investor Relations &amp; Corporate Development</li></ul></div><div class="deck-slide "><div class="eyebrow">Slide 08 | Contact</div><h2>Investor Relations Contact</h2><p>Connect with Summit Partners Group Inc. for filings, meetings, and investor updates.</p><ul><li>Email: ir@summit-partners-0916.ir-sandbox.test</li><li>Headquarters: Montreal, Quebec</li><li>24/7 On-Site IR Agent available on every page</li></ul></div></div><div class="deck-controls"><div style="display:flex;gap:10px;"><button type="button" id="deck-prev" class="btn btn-secondary">&larr; Previous</button><button type="button" id="deck-next" class="btn btn-primary">Next Slide &rarr;</button></div><span id="deck-counter" style="font-family:var(--font-mono);font-size:0.86rem;">Slide 1 of 8</span><button type="button" class="btn btn-secondary" onclick="window.print()">Print / Save PDF</button></div></div>
+          <div class="deck-stage"><div>
+    <div class="deck-slide active ds-cover ds-sec-industrial">
+      <svg class="ds-motif" viewBox="0 0 420 260" fill="none" aria-hidden="true"><g stroke="#d4a853" stroke-width="1.4" opacity="0.24"><polygon points="240,18 408,18 378,64 210,64"/><polygon points="270,76 408,76 382,116 244,116" fill="#d4a853" fill-opacity="0.06"/><line x1="210" y1="142" x2="408" y2="142"/><line x1="240" y1="134" x2="240" y2="150"/><line x1="280" y1="134" x2="280" y2="150"/><line x1="320" y1="134" x2="320" y2="150"/><line x1="360" y1="134" x2="360" y2="150"/><line x1="400" y1="134" x2="400" y2="150"/></g><rect x="386" y="18" width="22" height="175" fill="#1e5631" opacity="0.16"/></svg>
+      <div class="ds-cover-top">
+        <div class="ds-cover-brand">
+          <img class="ds-emblem-lg" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDQwIDQwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlMgbW9ub2dyYW0iPjxwYXRoIGQ9Ik0yMCAzLjUgTDM0LjUgOC41IEwzNC41IDIxIEMzNC41IDI5IDI4IDM0LjUgMjAgMzcuNSBDMTIgMzQuNSA1LjUgMjkgNS41IDIxIEw1LjUgOC41IFoiIGZpbGw9IiMyYjM4MzEiIHN0cm9rZT0iI2Q0YTg1MyIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48cGF0aCBkPSJNMTIuNSA5LjUgTDIwIDcgTDI3LjUgOS41IiBmaWxsPSJub25lIiBzdHJva2U9IiNkNGE4NTMiIHN0cm9rZS13aWR0aD0iMSIgb3BhY2l0eT0iMC43Ii8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjAgMTkuNCkgc2NhbGUoMC45MikgdHJhbnNsYXRlKC0xMiAtMTIpIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMi4xIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xNy41IDcgQzE2LjUgNSAxNC41IDQgMTIgNCBDOC44IDQgNyA1LjggNyA4IEM3IDEyLjUgMTcgMTEgMTcgMTYgQzE3IDE4LjUgMTUgMjAgMTIgMjAgQzkuMyAyMCA3LjMgMTkgNi41IDE3Ii8+PC9nPjwvc3ZnPg==" alt="Summit Partners Group Inc. emblem" />
+          <div>
+            <div class="ds-cover-badges">
+              <span class="ds-pill-ticker">OTCQB: PUMG</span>
+              <span class="ds-pill-sector">Industrials &amp; Commercial Operations</span>
+              <span class="ds-pill-sim">Fictional Issuer</span>
+            </div>
+            <div class="ds-cover-eyebrow">Slide 01 | Investor Presentation</div>
+          </div>
+        </div>
+      </div>
+      <div class="ds-cover-grid">
+        <div class="ds-cover-main">
+          <h2>Summit Partners Group Inc.<br/><span>Investor Presentation</span></h2>
+          <div class="ds-callout">
+            <div class="ds-callout-k">Executive Summary</div>
+            <p>Summit Partners Group Inc. (OTCQB: PUMG) operates industrial and business services platforms, including Automated Precision Fabrication Hub, Cross-Border Cold Chain Network and Specialty Equipment Leasing Portfolio, serving customers across North America.</p>
+          </div>
+        </div>
+        <div class="ds-cover-aside">
+          <div class="ds-kv-card">
+            <div class="ds-kv-title">Fictional Issuer Profile</div>
+            <div class="ds-kv-row"><span>Listing</span><strong>OTCQB: PUMG</strong></div>
+            <div class="ds-kv-row"><span>Sector</span><strong>Industrial/Financial</strong></div>
+            <div class="ds-kv-row"><span>Headquarters</span><strong>Montreal, Quebec</strong></div>
+            <div class="ds-kv-row"><span>Flagship Program</span><strong>Automated Precision Fabrication Hub</strong></div>
+            <div class="ds-kv-row"><span>Primary Wire</span><strong>Fallback/Other</strong></div>
+          </div>
+        </div>
+      </div>
+      <div class="ds-cover-strip">
+        <div class="ds-strip-item">
+          <span class="ds-strip-k">Illustrative Share Price</span>
+          <strong class="ds-strip-v">C$1.43 <em>-1.9%</em></strong>
+          <span class="ds-strip-s">Illustrative Figures | Illustrative quote</span>
+        </div>
+        <div class="ds-strip-item">
+          <span class="ds-strip-k">Illustrative Market Cap</span>
+          <strong class="ds-strip-v">C$203.4M</strong>
+          <span class="ds-strip-s">Illustrative Figures | ~142.2M basic shares</span>
+        </div>
+        <div class="ds-strip-item">
+          <span class="ds-strip-k">Core Operating Programs</span>
+          <strong class="ds-strip-v">3 Active</strong>
+          <span class="ds-strip-s">Illustrative Figures | Industrials &amp; Commercial Operations</span>
+        </div>
+      </div>
+    </div>
+    <div class="deck-slide ds-sec-industrial">
+      <svg class="ds-motif" viewBox="0 0 420 260" fill="none" aria-hidden="true"><g stroke="#d4a853" stroke-width="1.4" opacity="0.24"><polygon points="240,18 408,18 378,64 210,64"/><polygon points="270,76 408,76 382,116 244,116" fill="#d4a853" fill-opacity="0.06"/><line x1="210" y1="142" x2="408" y2="142"/><line x1="240" y1="134" x2="240" y2="150"/><line x1="280" y1="134" x2="280" y2="150"/><line x1="320" y1="134" x2="320" y2="150"/><line x1="360" y1="134" x2="360" y2="150"/><line x1="400" y1="134" x2="400" y2="150"/></g><rect x="386" y="18" width="22" height="175" fill="#1e5631" opacity="0.16"/></svg>
+      <div class="ds-head">  <div class="ds-head-left">    <img class="ds-emblem-sm" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDQwIDQwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlMgbW9ub2dyYW0iPjxwYXRoIGQ9Ik0yMCAzLjUgTDM0LjUgOC41IEwzNC41IDIxIEMzNC41IDI5IDI4IDM0LjUgMjAgMzcuNSBDMTIgMzQuNSA1LjUgMjkgNS41IDIxIEw1LjUgOC41IFoiIGZpbGw9IiMyYjM4MzEiIHN0cm9rZT0iI2Q0YTg1MyIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48cGF0aCBkPSJNMTIuNSA5LjUgTDIwIDcgTDI3LjUgOS41IiBmaWxsPSJub25lIiBzdHJva2U9IiNkNGE4NTMiIHN0cm9rZS13aWR0aD0iMSIgb3BhY2l0eT0iMC43Ii8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjAgMTkuNCkgc2NhbGUoMC45MikgdHJhbnNsYXRlKC0xMiAtMTIpIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMi4xIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xNy41IDcgQzE2LjUgNSAxNC41IDQgMTIgNCBDOC44IDQgNyA1LjggNyA4IEM3IDEyLjUgMTcgMTEgMTcgMTYgQzE3IDE4LjUgMTUgMjAgMTIgMjAgQzkuMyAyMCA3LjMgMTkgNi41IDE3Ii8+PC9nPjwvc3ZnPg==" alt="Summit Partners Group Inc. emblem" />    <span class="ds-head-name">Summit Partners Group Inc.</span>    <span class="ds-pill-ticker">OTCQB: PUMG</span>  </div>  <div class="ds-head-right">SLIDE 02 / 08 | Market Snapshot</div></div>
+      <div class="ds-title-row">
+        <div>
+          <div class="eyebrow">Slide 02 | Market Snapshot &amp; Capital Structure</div>
+          <h2>Stock &amp; Capital Structure</h2>
+        </div>
+        <span class="ds-tag-sim">Synthetic Data Only</span>
+      </div>
+      <div class="ds-grid-2">
+        <div class="ds-col">
+          <div class="ds-kpi-grid">
+            <div class="ds-kpi"><span>Illustrative Price</span><strong>C$1.43</strong><small>-1.9% daily move</small></div>
+            <div class="ds-kpi"><span>Illustrative Market Cap</span><strong>C$203.4M</strong><small>OTCQB: PUMG</small></div>
+            <div class="ds-kpi"><span>Basic Shares</span><strong>142.2M</strong><small>Synthetic share count</small></div>
+            <div class="ds-kpi"><span>Illustrative Volume</span><strong>536,997</strong><small>Illustrative daily</small></div>
+          </div>
+          <div class="ds-panel ds-range-box">
+            <div class="ds-panel-k">Illustrative 52-Week Trading Range</div>
+            <div class="ds-range-labels"><span>Low C$1.01</span><strong>Current C$1.43</strong><span>High C$2.11</span></div>
+            <div class="ds-range-track"><div class="ds-range-fill" style="width:38%;"></div></div>
+          </div>
+        </div>
+        <div class="ds-col">
+          <div class="ds-panel">
+            <div class="ds-panel-k">Illustrative Ownership Breakdown</div>
+            <div class="ds-stack-bar">
+              <div class="ds-seg ds-seg-1" style="width:17%;"></div>
+              <div class="ds-seg ds-seg-2" style="width:37%;"></div>
+              <div class="ds-seg ds-seg-3" style="width:46%;"></div>
+            </div>
+            <div class="ds-legend">
+              <span><i class="ds-dot ds-seg-1"></i>Management &amp; Insiders 17%</span>
+              <span><i class="ds-dot ds-seg-2"></i>Institutional 37%</span>
+              <span><i class="ds-dot ds-seg-3"></i>Public Float 46%</span>
+            </div>
+          </div>
+          <div class="ds-panel">
+            <div class="ds-panel-k">Synthetic Balance Sheet Snapshot</div>
+            <div class="ds-kv-row"><span>Illustrative Cash Position</span><strong>C$28.5M</strong></div>
+            <div class="ds-kv-row"><span>Illustrative Runway</span><strong>7 Quarters</strong></div>
+            <div class="ds-kv-row"><span>Primary Listing</span><strong>OTCQB: PUMG</strong></div>
+            <div class="ds-kv-row"><span>Disclosure Rail</span><strong>Fallback/Other (Offline Archive)</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="deck-slide ds-sec-industrial">
+      <svg class="ds-motif" viewBox="0 0 420 260" fill="none" aria-hidden="true"><g stroke="#d4a853" stroke-width="1.4" opacity="0.24"><polygon points="240,18 408,18 378,64 210,64"/><polygon points="270,76 408,76 382,116 244,116" fill="#d4a853" fill-opacity="0.06"/><line x1="210" y1="142" x2="408" y2="142"/><line x1="240" y1="134" x2="240" y2="150"/><line x1="280" y1="134" x2="280" y2="150"/><line x1="320" y1="134" x2="320" y2="150"/><line x1="360" y1="134" x2="360" y2="150"/><line x1="400" y1="134" x2="400" y2="150"/></g><rect x="386" y="18" width="22" height="175" fill="#1e5631" opacity="0.16"/></svg>
+      <div class="ds-head">  <div class="ds-head-left">    <img class="ds-emblem-sm" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDQwIDQwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlMgbW9ub2dyYW0iPjxwYXRoIGQ9Ik0yMCAzLjUgTDM0LjUgOC41IEwzNC41IDIxIEMzNC41IDI5IDI4IDM0LjUgMjAgMzcuNSBDMTIgMzQuNSA1LjUgMjkgNS41IDIxIEw1LjUgOC41IFoiIGZpbGw9IiMyYjM4MzEiIHN0cm9rZT0iI2Q0YTg1MyIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48cGF0aCBkPSJNMTIuNSA5LjUgTDIwIDcgTDI3LjUgOS41IiBmaWxsPSJub25lIiBzdHJva2U9IiNkNGE4NTMiIHN0cm9rZS13aWR0aD0iMSIgb3BhY2l0eT0iMC43Ii8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjAgMTkuNCkgc2NhbGUoMC45MikgdHJhbnNsYXRlKC0xMiAtMTIpIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMi4xIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xNy41IDcgQzE2LjUgNSAxNC41IDQgMTIgNCBDOC44IDQgNyA1LjggNyA4IEM3IDEyLjUgMTcgMTEgMTcgMTYgQzE3IDE4LjUgMTUgMjAgMTIgMjAgQzkuMyAyMCA3LjMgMTkgNi41IDE3Ii8+PC9nPjwvc3ZnPg==" alt="Summit Partners Group Inc. emblem" />    <span class="ds-head-name">Summit Partners Group Inc.</span>    <span class="ds-pill-ticker">OTCQB: PUMG</span>  </div>  <div class="ds-head-right">SLIDE 03 / 08 | Investment Highlights</div></div>
+      <div class="ds-title-row">
+        <div>
+          <div class="eyebrow">Slide 03 | Operating Thesis</div>
+          <h2>Why Invest in Summit Partners Group Inc.</h2>
+        </div>
+        <span class="ds-tag-sim">Illustrative Thesis</span>
+      </div>
+      <p class="ds-lead">Contracted service revenue, automation-led margin expansion and a conservative balance sheet underpin the illustrative operating profile.</p>
+      <div class="ds-grid-2x2"><div class="ds-panel ds-hl-card">  <div class="ds-num">01</div>  <h3>Cash Flow Generation</h3>  <p>Consistent free cash flow generation supporting disciplined capital allocation</p></div><div class="ds-panel ds-hl-card">  <div class="ds-num">02</div>  <h3>Multi-Year Service Contracts</h3>  <p>Diversified North American customer base with multi-year service contracts</p></div><div class="ds-panel ds-hl-card">  <div class="ds-num">03</div>  <h3>Automation-Led Margins</h3>  <p>Operational margin expansion driven by facility automation initiatives</p></div><div class="ds-panel ds-hl-card">  <div class="ds-num">04</div>  <h3>Conservative Leverage</h3>  <p>Conservative leverage profile with ample undrawn credit capacity</p></div></div>
+    </div>
+    <div class="deck-slide ds-sec-industrial">
+      <svg class="ds-motif" viewBox="0 0 420 260" fill="none" aria-hidden="true"><g stroke="#d4a853" stroke-width="1.4" opacity="0.24"><polygon points="240,18 408,18 378,64 210,64"/><polygon points="270,76 408,76 382,116 244,116" fill="#d4a853" fill-opacity="0.06"/><line x1="210" y1="142" x2="408" y2="142"/><line x1="240" y1="134" x2="240" y2="150"/><line x1="280" y1="134" x2="280" y2="150"/><line x1="320" y1="134" x2="320" y2="150"/><line x1="360" y1="134" x2="360" y2="150"/><line x1="400" y1="134" x2="400" y2="150"/></g><rect x="386" y="18" width="22" height="175" fill="#1e5631" opacity="0.16"/></svg>
+      <div class="ds-head">  <div class="ds-head-left">    <img class="ds-emblem-sm" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDQwIDQwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlMgbW9ub2dyYW0iPjxwYXRoIGQ9Ik0yMCAzLjUgTDM0LjUgOC41IEwzNC41IDIxIEMzNC41IDI5IDI4IDM0LjUgMjAgMzcuNSBDMTIgMzQuNSA1LjUgMjkgNS41IDIxIEw1LjUgOC41IFoiIGZpbGw9IiMyYjM4MzEiIHN0cm9rZT0iI2Q0YTg1MyIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48cGF0aCBkPSJNMTIuNSA5LjUgTDIwIDcgTDI3LjUgOS41IiBmaWxsPSJub25lIiBzdHJva2U9IiNkNGE4NTMiIHN0cm9rZS13aWR0aD0iMSIgb3BhY2l0eT0iMC43Ii8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjAgMTkuNCkgc2NhbGUoMC45MikgdHJhbnNsYXRlKC0xMiAtMTIpIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMi4xIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xNy41IDcgQzE2LjUgNSAxNC41IDQgMTIgNCBDOC44IDQgNyA1LjggNyA4IEM3IDEyLjUgMTcgMTEgMTcgMTYgQzE3IDE4LjUgMTUgMjAgMTIgMjAgQzkuMyAyMCA3LjMgMTkgNi41IDE3Ii8+PC9nPjwvc3ZnPg==" alt="Summit Partners Group Inc. emblem" />    <span class="ds-head-name">Summit Partners Group Inc.</span>    <span class="ds-pill-ticker">OTCQB: PUMG</span>  </div>  <div class="ds-head-right">SLIDE 04 / 08 | Core Portfolio</div></div>
+      <div class="ds-title-row">
+        <div>
+          <div class="eyebrow">Slide 04 | Core Portfolio &amp; Operating Programs</div>
+          <h2>Flagship Projects &amp; Assets</h2>
+        </div>
+        <span class="ds-tag-sim">3 Illustrative Programs</span>
+      </div>
+      <p class="ds-lead">How Summit runs its fabrication, logistics and equipment leasing businesses and manages contracts, credit and capital allocation.</p>
+      <div class="ds-grid-3"><div class="ds-panel ds-asset-card">  <div class="ds-asset-top"><span class="ds-num">01</span><span class="ds-chip">Precision Fabrication</span></div>  <h3>Automated Precision Fabrication Hub</h3>  <p>Core industrials &amp; commercial operations program operated from Montreal, Quebec with milestone-gated synthetic budget oversight.</p></div><div class="ds-panel ds-asset-card">  <div class="ds-asset-top"><span class="ds-num">02</span><span class="ds-chip">Logistics &amp; Network</span></div>  <h3>Cross-Border Cold Chain Network</h3>  <p>Core industrials &amp; commercial operations program operated from Montreal, Quebec with milestone-gated synthetic budget oversight.</p></div><div class="ds-panel ds-asset-card">  <div class="ds-asset-top"><span class="ds-num">03</span><span class="ds-chip">Equipment &amp; Leasing</span></div>  <h3>Specialty Equipment Leasing Portfolio</h3>  <p>Core industrials &amp; commercial operations program operated from Montreal, Quebec with milestone-gated synthetic budget oversight.</p></div></div>
+      <div class="ds-foot-note">Portfolio focus: Operations, Contracted Revenue &amp; Capital Discipline | All project descriptions are fictional illustrative placeholders.</div>
+    </div>
+    <div class="deck-slide ds-sec-industrial">
+      <svg class="ds-motif" viewBox="0 0 420 260" fill="none" aria-hidden="true"><g stroke="#d4a853" stroke-width="1.4" opacity="0.24"><polygon points="240,18 408,18 378,64 210,64"/><polygon points="270,76 408,76 382,116 244,116" fill="#d4a853" fill-opacity="0.06"/><line x1="210" y1="142" x2="408" y2="142"/><line x1="240" y1="134" x2="240" y2="150"/><line x1="280" y1="134" x2="280" y2="150"/><line x1="320" y1="134" x2="320" y2="150"/><line x1="360" y1="134" x2="360" y2="150"/><line x1="400" y1="134" x2="400" y2="150"/></g><rect x="386" y="18" width="22" height="175" fill="#1e5631" opacity="0.16"/></svg>
+      <div class="ds-head">  <div class="ds-head-left">    <img class="ds-emblem-sm" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDQwIDQwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlMgbW9ub2dyYW0iPjxwYXRoIGQ9Ik0yMCAzLjUgTDM0LjUgOC41IEwzNC41IDIxIEMzNC41IDI5IDI4IDM0LjUgMjAgMzcuNSBDMTIgMzQuNSA1LjUgMjkgNS41IDIxIEw1LjUgOC41IFoiIGZpbGw9IiMyYjM4MzEiIHN0cm9rZT0iI2Q0YTg1MyIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48cGF0aCBkPSJNMTIuNSA5LjUgTDIwIDcgTDI3LjUgOS41IiBmaWxsPSJub25lIiBzdHJva2U9IiNkNGE4NTMiIHN0cm9rZS13aWR0aD0iMSIgb3BhY2l0eT0iMC43Ii8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjAgMTkuNCkgc2NhbGUoMC45MikgdHJhbnNsYXRlKC0xMiAtMTIpIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMi4xIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xNy41IDcgQzE2LjUgNSAxNC41IDQgMTIgNCBDOC44IDQgNyA1LjggNyA4IEM3IDEyLjUgMTcgMTEgMTcgMTYgQzE3IDE4LjUgMTUgMjAgMTIgMjAgQzkuMyAyMCA3LjMgMTkgNi41IDE3Ii8+PC9nPjwvc3ZnPg==" alt="Summit Partners Group Inc. emblem" />    <span class="ds-head-name">Summit Partners Group Inc.</span>    <span class="ds-pill-ticker">OTCQB: PUMG</span>  </div>  <div class="ds-head-right">SLIDE 05 / 08 | Recent News</div></div>
+      <div class="ds-title-row">
+        <div>
+          <div class="eyebrow">Slide 05 | Recent News &amp; Catalysts</div>
+          <h2>2026 Corporate Milestones</h2>
+        </div>
+        <span class="ds-tag-sim">Fallback/Other (Offline Archive)</span>
+      </div>
+      <div class="ds-grid-news">
+        <div class="ds-timeline"><div class="ds-tl-item">  <span class="ds-tl-date">2026-12-14</span>  <div class="ds-tl-body">    <strong>Summit Partners Group Inc. Announces Q4 Operational Milestone and 2027 Strategic Roadmap</strong>    <small>Illustrative wire release via Fallback/Other | Offline archive</small>  </div></div><div class="ds-tl-item">  <span class="ds-tl-date">2026-11-28</span>  <div class="ds-tl-body">    <strong>Summit Partners Group Inc. Reports Third Quarter Financial Results and Strong Liquidity Position</strong>    <small>Illustrative wire release via Fallback/Other | Offline archive</small>  </div></div><div class="ds-tl-item">  <span class="ds-tl-date">2026-10-19</span>  <div class="ds-tl-body">    <strong>Summit Partners Group Inc. Appoints Independent Board Advisor to Support Institutional Growth</strong>    <small>Illustrative wire release via Fallback/Other | Offline archive</small>  </div></div></div>
+        <div class="ds-panel ds-news-aside">
+          <div class="ds-panel-k">Illustrative Disclosure Cadence</div>
+          <div class="ds-kv-row"><span>Releases Archived</span><strong>3 Items</strong></div>
+          <div class="ds-kv-row"><span>Wire Adapter</span><strong>Fallback/Other</strong></div>
+          <div class="ds-kv-row"><span>Feed Status</span><strong>Offline Mock</strong></div>
+          <p class="ds-small-note">In live client delivery, wire releases publish automatically to the issuer newsroom and investor alerts. In this showcase, all items are synthetic.</p>
+        </div>
+      </div>
+    </div>
+    <div class="deck-slide ds-sec-industrial">
+      <svg class="ds-motif" viewBox="0 0 420 260" fill="none" aria-hidden="true"><g stroke="#d4a853" stroke-width="1.4" opacity="0.24"><polygon points="240,18 408,18 378,64 210,64"/><polygon points="270,76 408,76 382,116 244,116" fill="#d4a853" fill-opacity="0.06"/><line x1="210" y1="142" x2="408" y2="142"/><line x1="240" y1="134" x2="240" y2="150"/><line x1="280" y1="134" x2="280" y2="150"/><line x1="320" y1="134" x2="320" y2="150"/><line x1="360" y1="134" x2="360" y2="150"/><line x1="400" y1="134" x2="400" y2="150"/></g><rect x="386" y="18" width="22" height="175" fill="#1e5631" opacity="0.16"/></svg>
+      <div class="ds-head">  <div class="ds-head-left">    <img class="ds-emblem-sm" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDQwIDQwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlMgbW9ub2dyYW0iPjxwYXRoIGQ9Ik0yMCAzLjUgTDM0LjUgOC41IEwzNC41IDIxIEMzNC41IDI5IDI4IDM0LjUgMjAgMzcuNSBDMTIgMzQuNSA1LjUgMjkgNS41IDIxIEw1LjUgOC41IFoiIGZpbGw9IiMyYjM4MzEiIHN0cm9rZT0iI2Q0YTg1MyIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48cGF0aCBkPSJNMTIuNSA5LjUgTDIwIDcgTDI3LjUgOS41IiBmaWxsPSJub25lIiBzdHJva2U9IiNkNGE4NTMiIHN0cm9rZS13aWR0aD0iMSIgb3BhY2l0eT0iMC43Ii8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjAgMTkuNCkgc2NhbGUoMC45MikgdHJhbnNsYXRlKC0xMiAtMTIpIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMi4xIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xNy41IDcgQzE2LjUgNSAxNC41IDQgMTIgNCBDOC44IDQgNyA1LjggNyA4IEM3IDEyLjUgMTcgMTEgMTcgMTYgQzE3IDE4LjUgMTUgMjAgMTIgMjAgQzkuMyAyMCA3LjMgMTkgNi41IDE3Ii8+PC9nPjwvc3ZnPg==" alt="Summit Partners Group Inc. emblem" />    <span class="ds-head-name">Summit Partners Group Inc.</span>    <span class="ds-pill-ticker">OTCQB: PUMG</span>  </div>  <div class="ds-head-right">SLIDE 06 / 08 | Financial Discipline</div></div>
+      <div class="ds-title-row">
+        <div>
+          <div class="eyebrow">Slide 06 | Financial Discipline</div>
+          <h2>Capital Allocation &amp; Reporting</h2>
+        </div>
+        <span class="ds-tag-sim">Illustrative Plan</span>
+      </div>
+      <div class="ds-grid-2">
+        <div class="ds-col">
+          <div class="ds-panel">
+            <div class="ds-panel-k">Governance &amp; Reporting Standards</div>
+            <ul class="ds-clean-list">
+              <li>Quarterly financial statements and MD&amp;A disclosure cadence</li>
+              <li>Stage-gated capital deployment across highest-return milestones</li>
+              <li>Consistent institutional and retail shareholder communications</li>
+            </ul>
+          </div>
+          <div class="ds-kpi-grid ds-kpi-2">
+            <div class="ds-kpi"><span>Illustrative Cash</span><strong>C$28.5M</strong><small>Synthetic balance</small></div>
+            <div class="ds-kpi"><span>Implied Runway</span><strong>7 Qtrs</strong><small>Illustrative model</small></div>
+          </div>
+        </div>
+        <div class="ds-col">
+          <div class="ds-panel">
+            <div class="ds-panel-k">Illustrative Capital Allocation (Industrials &amp; Commercial Operations)</div>
+            <div class="ds-alloc-row">  <div class="ds-alloc-lbl"><span>Facility Automation &amp; CapEx</span><strong>50%</strong></div>  <div class="ds-range-track"><div class="ds-range-fill" style="width:50%;"></div></div></div><div class="ds-alloc-row">  <div class="ds-alloc-lbl"><span>Supply Chain &amp; Fleet</span><strong>31%</strong></div>  <div class="ds-range-track"><div class="ds-range-fill" style="width:31%;"></div></div></div><div class="ds-alloc-row">  <div class="ds-alloc-lbl"><span>Balance Sheet &amp; Liquidity</span><strong>19%</strong></div>  <div class="ds-range-track"><div class="ds-range-fill" style="width:19%;"></div></div></div>
+            <p class="ds-small-note">Synthetic budget split modeled for industrials &amp; commercial operations presentation structure. Not audited financial guidance.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="deck-slide ds-sec-industrial">
+      <svg class="ds-motif" viewBox="0 0 420 260" fill="none" aria-hidden="true"><g stroke="#d4a853" stroke-width="1.4" opacity="0.24"><polygon points="240,18 408,18 378,64 210,64"/><polygon points="270,76 408,76 382,116 244,116" fill="#d4a853" fill-opacity="0.06"/><line x1="210" y1="142" x2="408" y2="142"/><line x1="240" y1="134" x2="240" y2="150"/><line x1="280" y1="134" x2="280" y2="150"/><line x1="320" y1="134" x2="320" y2="150"/><line x1="360" y1="134" x2="360" y2="150"/><line x1="400" y1="134" x2="400" y2="150"/></g><rect x="386" y="18" width="22" height="175" fill="#1e5631" opacity="0.16"/></svg>
+      <div class="ds-head">  <div class="ds-head-left">    <img class="ds-emblem-sm" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDQwIDQwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlMgbW9ub2dyYW0iPjxwYXRoIGQ9Ik0yMCAzLjUgTDM0LjUgOC41IEwzNC41IDIxIEMzNC41IDI5IDI4IDM0LjUgMjAgMzcuNSBDMTIgMzQuNSA1LjUgMjkgNS41IDIxIEw1LjUgOC41IFoiIGZpbGw9IiMyYjM4MzEiIHN0cm9rZT0iI2Q0YTg1MyIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48cGF0aCBkPSJNMTIuNSA5LjUgTDIwIDcgTDI3LjUgOS41IiBmaWxsPSJub25lIiBzdHJva2U9IiNkNGE4NTMiIHN0cm9rZS13aWR0aD0iMSIgb3BhY2l0eT0iMC43Ii8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjAgMTkuNCkgc2NhbGUoMC45MikgdHJhbnNsYXRlKC0xMiAtMTIpIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMi4xIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xNy41IDcgQzE2LjUgNSAxNC41IDQgMTIgNCBDOC44IDQgNyA1LjggNyA4IEM3IDEyLjUgMTcgMTEgMTcgMTYgQzE3IDE4LjUgMTUgMjAgMTIgMjAgQzkuMyAyMCA3LjMgMTkgNi41IDE3Ii8+PC9nPjwvc3ZnPg==" alt="Summit Partners Group Inc. emblem" />    <span class="ds-head-name">Summit Partners Group Inc.</span>    <span class="ds-pill-ticker">OTCQB: PUMG</span>  </div>  <div class="ds-head-right">SLIDE 07 / 08 | Leadership</div></div>
+      <div class="ds-title-row">
+        <div>
+          <div class="eyebrow">Slide 07 | Leadership &amp; Governance</div>
+          <h2>Management &amp; Governance</h2>
+        </div>
+        <span class="ds-tag-sim">Fictional Roster</span>
+      </div>
+      <p class="ds-lead">Experienced fictional leadership roster structured for Summit Partners Group Inc. (OTCQB: PUMG) across technical execution, capital markets and governance.</p>
+      <div class="ds-grid-2x2"><div class="ds-panel ds-leader-card">  <div class="ds-avatar">OH</div>  <div><h3>Owen Haddad</h3><p>Chief Executive Officer</p></div></div><div class="ds-panel ds-leader-card">  <div class="ds-avatar">HD</div>  <div><h3>Hannah Delgado</h3><p>Chief Financial Officer</p></div></div><div class="ds-panel ds-leader-card">  <div class="ds-avatar">NK</div>  <div><h3>Nadia Kerr</h3><p>VP Investor Relations &amp; Corporate Development</p></div></div></div>
+      <div class="ds-foot-note">Governance committees (Fictional): Audit &amp; Risk | Compensation &amp; Nominating | Operating Oversight</div>
+    </div>
+    <div class="deck-slide ds-sec-industrial">
+      <svg class="ds-motif" viewBox="0 0 420 260" fill="none" aria-hidden="true"><g stroke="#d4a853" stroke-width="1.4" opacity="0.24"><polygon points="240,18 408,18 378,64 210,64"/><polygon points="270,76 408,76 382,116 244,116" fill="#d4a853" fill-opacity="0.06"/><line x1="210" y1="142" x2="408" y2="142"/><line x1="240" y1="134" x2="240" y2="150"/><line x1="280" y1="134" x2="280" y2="150"/><line x1="320" y1="134" x2="320" y2="150"/><line x1="360" y1="134" x2="360" y2="150"/><line x1="400" y1="134" x2="400" y2="150"/></g><rect x="386" y="18" width="22" height="175" fill="#1e5631" opacity="0.16"/></svg>
+      <div class="ds-head">  <div class="ds-head-left">    <img class="ds-emblem-sm" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDQwIDQwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlMgbW9ub2dyYW0iPjxwYXRoIGQ9Ik0yMCAzLjUgTDM0LjUgOC41IEwzNC41IDIxIEMzNC41IDI5IDI4IDM0LjUgMjAgMzcuNSBDMTIgMzQuNSA1LjUgMjkgNS41IDIxIEw1LjUgOC41IFoiIGZpbGw9IiMyYjM4MzEiIHN0cm9rZT0iI2Q0YTg1MyIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48cGF0aCBkPSJNMTIuNSA5LjUgTDIwIDcgTDI3LjUgOS41IiBmaWxsPSJub25lIiBzdHJva2U9IiNkNGE4NTMiIHN0cm9rZS13aWR0aD0iMSIgb3BhY2l0eT0iMC43Ii8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjAgMTkuNCkgc2NhbGUoMC45MikgdHJhbnNsYXRlKC0xMiAtMTIpIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMi4xIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xNy41IDcgQzE2LjUgNSAxNC41IDQgMTIgNCBDOC44IDQgNyA1LjggNyA4IEM3IDEyLjUgMTcgMTEgMTcgMTYgQzE3IDE4LjUgMTUgMjAgMTIgMjAgQzkuMyAyMCA3LjMgMTkgNi41IDE3Ii8+PC9nPjwvc3ZnPg==" alt="Summit Partners Group Inc. emblem" />    <span class="ds-head-name">Summit Partners Group Inc.</span>    <span class="ds-pill-ticker">OTCQB: PUMG</span>  </div>  <div class="ds-head-right">SLIDE 08 / 08 | Investor Contact</div></div>
+      <div class="ds-title-row">
+        <div>
+          <div class="eyebrow">Slide 08 | Contact</div>
+          <h2>Non-Monitored Contact Details</h2>
+        </div>
+        <span class="ds-tag-sim">Non-Monitored</span>
+      </div>
+      <p class="ds-lead">Fictional issuer contact details shown for illustration only. Nothing on this slide reaches a real investor relations team.</p>
+      <div class="ds-grid-2">
+        <div class="ds-panel ds-contact-card">
+          <div class="ds-panel-k">Synthetic Issuer Contact Record</div>
+          <ul class="ds-clean-list">
+            <li>Synthetic Email: ir@summit-partners-0916.ir-sandbox.test</li>
+            <li>Synthetic Headquarters: Montreal, Quebec</li>
+            <li>Synthetic details only, non-monitored (not a live investor desk)</li>
+          </ul>
+        </div>
+        <div class="ds-panel ds-contact-card">
+          <div class="ds-panel-k">On-Site IR Agent Scope</div>
+          <ul class="ds-clean-list">
+            <li>Offline on-site IR Agent on every page (local synthetic responses only, no live round-the-clock support or external messages)</li>
+            <li>All forms, telephony indicators and wire feeds in this showcase are offline illustrative mocks</li>
+          </ul>
+        </div>
+      </div>
+    </div></div><div class="deck-controls"><div style="display:flex;gap:10px;"><button type="button" id="deck-prev" class="btn btn-secondary">&larr; Previous</button><button type="button" id="deck-next" class="btn btn-primary">Next Slide &rarr;</button></div><span id="deck-counter" style="font-family:var(--font-mono);font-size:0.86rem;">Slide 1 of 8</span><button type="button" class="btn btn-secondary" onclick="window.print()">Print / Save PDF</button></div></div>
           <div class="deck-pills"><button type="button" class="deck-pill active">01</button><button type="button" class="deck-pill ">02</button><button type="button" class="deck-pill ">03</button><button type="button" class="deck-pill ">04</button><button type="button" class="deck-pill ">05</button><button type="button" class="deck-pill ">06</button><button type="button" class="deck-pill ">07</button><button type="button" class="deck-pill ">08</button></div>
         </div></section></main>
   <footer class="site-footer">
@@ -63,14 +787,9 @@
           </ul>
         </div>
         <div>
-          <h4>Subscribe for Updates</h4>
-          <form data-ir-form="subscribe">
-            <div class="form-row">
-              <input class="form-input" type="email" required placeholder="investor@example.com" aria-label="Email address" />
-              <button class="btn btn-primary" type="submit">Subscribe</button>
-            </div>
-            <div class="form-msg" role="status" aria-live="polite"></div>
-          </form>
+          <h4>Company Updates</h4>
+          <p class="footer-updates-note" style="margin:0 0 14px;font-size:0.9rem;color:rgba(255,255,255,0.78);">Read the latest press releases and corporate updates in the newsroom.</p>
+          <a class="btn btn-primary footer-updates-link" href="news.html">View Updates</a>
         </div>
       </div>
       <div class="footer-bottom">
@@ -81,7 +800,7 @@
       </div>
     </div>
   </footer>
-  <script>window.__IR_DATA__ = {"mode": "simulation", "name": "Summit Partners Group Inc.", "short": "Summit", "sectorLabel": "Industrial/Financial", "hq": "Montreal, Quebec", "thesis": "Summit Partners Group Inc. (OTCQB: PUMG, fictional simulated issuer) is a simulated industrial/financial profile focused on Automated Precision Fabrication Hub.", "projects": ["Automated Precision Fabrication Hub", "Cross-Border Cold Chain Network", "Specialty Equipment Leasing Portfolio"], "highlights": ["Consistent free cash flow generation supporting disciplined capital allocation", "Diversified North American customer base with multi-year service contracts", "Operational margin expansion driven by facility automation initiatives", "Conservative leverage profile with ample undrawn credit capacity"], "kpis": [{"label": "Simulated Share Price", "value": "C$1.43", "sub": "Illustrative OTCQB: PUMG (-1.9%)"}, {"label": "Simulated Market Cap", "value": "C$203.4M", "sub": "Synthetic: ~142.2M shares"}, {"label": "Simulated 52-Week Range", "value": "C$1.01 - C$2.11", "sub": "Synthetic volume: 536,997"}, {"label": "Simulated Core Assets", "value": "3 Core", "sub": "Fictional Industrial/Financial profile"}], "facts": [["Exchange & Ticker", "OTCQB: PUMG"], ["Shares Outstanding", "142.2 million basic"], ["Market Capitalization", "C$203.4 million"], ["52-Week Trading Range", "C$1.01 to C$2.11"], ["Primary Newswire", "Fallback/Other"], ["Headquarters", "Montreal, Quebec"]], "leaders": [{"name": "Owen Haddad", "role": "Chief Executive Officer"}, {"name": "Hannah Delgado", "role": "Chief Financial Officer"}, {"name": "Nadia Kerr", "role": "VP Investor Relations & Corporate Development"}], "news": [{"date": "2026-12-14", "headline": "Summit Partners Group Inc. Announces Q4 Operational Milestone and 2027 Strategic Roadmap", "summary": "Simulated announcement for Summit Partners Group Inc. regarding Automated Precision Fabrication Hub."}, {"date": "2026-11-28", "headline": "Summit Partners Group Inc. Reports Third Quarter Financial Results and Strong Liquidity Position", "summary": "Simulated announcement for Summit Partners Group Inc. regarding Automated Precision Fabrication Hub."}, {"date": "2026-10-19", "headline": "Summit Partners Group Inc. Appoints Independent Board Advisor to Support Institutional Growth", "summary": "Simulated announcement for Summit Partners Group Inc. regarding Automated Precision Fabrication Hub."}]};</script>
+  <script>window.__IR_DATA__ = {"mode": "simulation", "name": "Summit Partners Group Inc.", "short": "Summit", "sectorLabel": "Industrial/Financial", "hq": "Montreal, Quebec", "thesis": "Summit Partners Group Inc. (OTCQB: PUMG, fictional issuer) is a fictional industrial/financial profile focused on Automated Precision Fabrication Hub.", "projects": ["Automated Precision Fabrication Hub", "Cross-Border Cold Chain Network", "Specialty Equipment Leasing Portfolio"], "highlights": ["Consistent free cash flow generation supporting disciplined capital allocation", "Diversified North American customer base with multi-year service contracts", "Operational margin expansion driven by facility automation initiatives", "Conservative leverage profile with ample undrawn credit capacity"], "kpis": [{"label": "Illustrative Share Price", "value": "C$1.43", "sub": "Illustrative OTCQB: PUMG (-1.9%)"}, {"label": "Illustrative Market Cap", "value": "C$203.4M", "sub": "Synthetic: ~142.2M shares"}, {"label": "Illustrative 52-Week Range", "value": "C$1.01 - C$2.11", "sub": "Synthetic volume: 536,997"}, {"label": "Illustrative Core Assets", "value": "3 Core", "sub": "Fictional Industrial/Financial profile"}], "facts": [["Exchange & Ticker", "OTCQB: PUMG"], ["Shares Outstanding", "142.2 million basic"], ["Market Capitalization", "C$203.4 million"], ["52-Week Trading Range", "C$1.01 to C$2.11"], ["Primary Newswire", "Fallback/Other"], ["Headquarters", "Montreal, Quebec"]], "leaders": [{"name": "Owen Haddad", "role": "Chief Executive Officer"}, {"name": "Hannah Delgado", "role": "Chief Financial Officer"}, {"name": "Nadia Kerr", "role": "VP Investor Relations & Corporate Development"}], "news": [{"date": "2026-12-14", "headline": "Summit Partners Group Inc. Announces Q4 Operational Milestone and 2027 Strategic Roadmap", "summary": "Illustrative announcement for Summit Partners Group Inc. regarding Automated Precision Fabrication Hub."}, {"date": "2026-11-28", "headline": "Summit Partners Group Inc. Reports Third Quarter Financial Results and Strong Liquidity Position", "summary": "Illustrative announcement for Summit Partners Group Inc. regarding Automated Precision Fabrication Hub."}, {"date": "2026-10-19", "headline": "Summit Partners Group Inc. Appoints Independent Board Advisor to Support Institutional Growth", "summary": "Illustrative announcement for Summit Partners Group Inc. regarding Automated Precision Fabrication Hub."}]};</script>
   <script src="../assets/grade-p-agent.js"></script>
 </body>
 </html>

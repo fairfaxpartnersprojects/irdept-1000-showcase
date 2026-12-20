@@ -35,12 +35,150 @@
       --radius-sm: 5px;
       --logo-h: 38px;
     }
+    
+    /* Screen: keep the sticky site header from covering the slide eyebrow when the deck is scrolled to the top.
+       Screen: keep the floating IR agent pill from covering deck controls. The slide selector (01 to 09) moves
+       above the deck stage and Previous, Next and Print / Save PDF move to the top of the deck stage, so all
+       controls sit near the top of the deck, away from the bottom-right agent pill, at every scroll position. */
+    @media screen {
+      main > .section:has(.deck-stage) > .container {
+        display: flex;
+        flex-direction: column;
+      }
+      main > .section:has(.deck-stage) .deck-pills {
+        order: -1;
+        margin-top: 0;
+        margin-bottom: 14px;
+        scroll-margin-top: 120px;
+      }
+      main > .section:has(.deck-stage) {
+        scroll-margin-top: 120px;
+      }
+      .deck-stage {
+        scroll-margin-top: 0;
+        padding-top: 22px;
+      }
+      .deck-stage > .deck-controls {
+        order: -1;
+        margin-top: 0;
+        padding-top: 0;
+        border-top: 0;
+        margin-bottom: 22px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid rgba(255,255,255,0.15);
+      }
+      .deck-pill,
+      .deck-controls button {
+        scroll-margin-top: 96px;
+      }
+    }
+    @media screen and (max-width: 760px) {
+      .deck-controls {
+        justify-content: flex-start;
+      }
+      .deck-controls > span {
+        margin-right: auto;
+      }
+    }
+
+    /* Print / Save PDF: export the full deck, one slide per landscape page */
+    @media print {
+      @page { size: 11in 8.5in; margin: 0; }
+      html, body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #0f172a !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .sim-banner,
+      .site-header,
+      .mobile-drawer,
+      .page-banner,
+      .deck-controls,
+      .deck-pills,
+      .site-footer,
+      .ir-agent-launcher,
+      .ir-agent-panel {
+        display: none !important;
+      }
+      main,
+      main > .section,
+      main > .section > .container,
+      .deck-stage,
+      .deck-stage > div:first-child {
+        display: block !important;
+        width: 11in !important;
+        max-width: none !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+      }
+      .deck-slide,
+      .deck-slide.active {
+        display: flex !important;
+        flex-direction: column;
+        justify-content: center;
+        position: relative;
+        box-sizing: border-box;
+        width: 11in;
+        height: 8.5in;
+        margin: 0;
+        padding: 0.75in 0.9in 0.85in;
+        overflow: hidden;
+        background: #0f172a;
+        color: #ffffff;
+        break-inside: avoid;
+        page-break-inside: avoid;
+        break-after: page;
+        page-break-after: always;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .deck-slide:last-child {
+        break-after: auto;
+        page-break-after: auto;
+      }
+      .deck-slide::before {
+        content: "LiquidPiston  |  Investor Presentation";
+        position: absolute;
+        top: 0.38in;
+        left: 0.9in;
+        right: 0.9in;
+        font-family: var(--font-mono);
+        font-size: 9.5pt;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: rgba(226,232,240,0.75);
+      }
+      .deck-slide::after {
+        content: "Unofficial Preview \00B7  Public Information Only \00B7  Not Live Client Delivery";
+        position: absolute;
+        left: 0.9in;
+        right: 0.9in;
+        bottom: 0.34in;
+        padding-top: 0.12in;
+        border-top: 1px solid rgba(234,88,12,0.55);
+        font-family: var(--font-mono);
+        font-size: 9.5pt;
+        letter-spacing: 0.04em;
+        color: #fb923c;
+      }
+      .deck-slide .eyebrow { font-size: 12pt !important; margin-bottom: 10px; }
+      .deck-slide h2 { font-size: 30pt !important; line-height: 1.15; margin-bottom: 16px; color: #ffffff !important; }
+      .deck-slide p, .deck-slide li { font-size: 15pt !important; line-height: 1.45; color: rgba(226,232,240,0.92) !important; }
+      .deck-slide ul { gap: 10px; margin-top: 18px; }
+    }
     </style>
 </head>
 <body>
   <div class="sim-banner preview-mode" role="note" aria-label="Unofficial preview notice">
     <div class="container sim-banner-inner">
-      <span><span class="sim-pill">Unofficial Preview</span>Built from publicly available DealMaker and issuer disclosures for demonstration only. Not an official issuer website or live deployment.</span>
+      <span><span class="sim-pill">Unofficial Preview</span>Built from publicly available DealMaker and issuer disclosures. Not an official issuer website or live deployment.</span>
     </div>
   </div>
   <header class="site-header">
@@ -69,7 +207,7 @@
             <div class="breadcrumb"><a href="index.html">Home</a> / Presentation</div>
             <div class="eyebrow">Corporate Deck</div>
             <h1>LiquidPiston Investor Presentation</h1>
-            <p>Interactive 9-slide corporate presentation. Use the controls below or Left/Right arrow keys to navigate.</p>
+            <p>Interactive 9-slide corporate presentation. Use the slide controls at the top of the deck or Left/Right arrow keys to navigate.</p>
           </div>
         </section>
         <section class="section">
@@ -134,9 +272,9 @@
         
           <div class="deck-slide ">
             <div class="eyebrow">Slide 09 | Shareholder Contact</div>
-            <h2>Connect with Investor Relations</h2>
+            <h2>Public Investor Information</h2>
             <p>Stay informed with LiquidPiston news releases, filings, and investor updates.</p>
-            <ul><li>Headquarters: Bloomfield, Connecticut</li><li>Website: https://www.liquidpiston.com</li><li>Use the Contact page or on-site IR agent for immediate shareholder assistance</li></ul>
+            <ul><li>Headquarters: Bloomfield, Connecticut</li><li>Website: https://www.liquidpiston.com</li><li>This unofficial preview includes a static Contact page and an offline IR agent for questions about public facts only. It does not provide live shareholder support, form delivery, or official LiquidPiston investor communications.</li></ul>
           </div>
         </div>
               <div class="deck-controls">
@@ -182,14 +320,9 @@
           </ul>
         </div>
         <div>
-          <h4>Subscribe for Updates</h4>
-          <form data-ir-form="subscribe">
-            <div class="form-row">
-              <input class="form-input" type="email" required placeholder="investor@example.com" aria-label="Email address for investor updates" />
-              <button class="btn btn-primary" type="submit">Subscribe</button>
-            </div>
-            <div class="form-msg" role="status" aria-live="polite"></div>
-          </form>
+          <h4>Investor Updates</h4>
+          <p style="margin:0 0 14px;font-size:0.88rem;color:rgba(255,255,255,0.72);">Browse LiquidPiston press releases and investor updates in the newsroom.</p>
+          <a class="btn btn-primary" href="news.html">View Updates</a>
         </div>
       </div>
       <div class="footer-bottom">

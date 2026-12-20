@@ -655,7 +655,7 @@ tr:last-child td { border-bottom: none; }
   .deck-stage { padding: 22px; min-height: 360px; }
 }
 
-/* Staged Simulation & Unofficial Preview Disclosure Banners */
+/* Public Simulation & Unofficial Preview Disclosure Banners */
 .sim-banner {
   background: #0a3429;
   color: #fcfaf6;

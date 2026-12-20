@@ -23,8 +23,8 @@
       }
       if (msg) {
         msg.textContent = kind === 'contact'
-          ? 'Demo form only: inquiry captured locally for preview testing (not connected to live issuer email systems).'
-          : 'Demo form only: subscription preview recorded locally (not connected to live issuer distribution lists).';
+          ? 'Captured locally in this browser; not connected to external email or delivery systems.'
+          : 'Captured locally in this browser; not connected to external email or mailing lists.';
       }
       form.reset();
     });
@@ -76,27 +76,27 @@
 
   const isSim = data.mode === 'simulation';
   const scopeText = isSim
-    ? 'Demo IR Agent: Answers are grounded strictly in this simulated issuer profile (fictional company and synthetic data). Not connected to live systems.'
-    : 'Demo IR Agent: Answers are grounded strictly in this preview page\'s public disclosures. Not connected to live issuer systems.';
+    ? 'IR Agent: Answers are grounded strictly in this fictional issuer profile (fictional company and synthetic data). Not connected to live systems.'
+    : 'IR Agent: Answers are grounded strictly in this preview page\'s public disclosures. Not connected to live issuer systems.';
 
   const launcher = document.createElement('button');
   launcher.type = 'button';
   launcher.className = 'ir-agent-launcher';
-  launcher.setAttribute('aria-label', 'Ask ' + data.name + ' Demo IR Agent');
+  launcher.setAttribute('aria-label', 'Ask ' + data.name + ' IR Agent');
   launcher.textContent = 'Ask ' + data.short + ' IR Agent';
 
   const panel = document.createElement('section');
   panel.className = 'ir-agent-panel';
   panel.setAttribute('role', 'dialog');
-  panel.setAttribute('aria-label', data.name + ' On-Site Demo IR Agent');
+  panel.setAttribute('aria-label', data.name + ' On-Site IR Agent');
   panel.innerHTML =
     '<div class="ir-agent-head">' +
-      '<strong>' + data.name + ' Demo IR Agent</strong>' +
+      '<strong>' + data.name + ' IR Agent</strong>' +
       '<button type="button" class="ir-agent-close" aria-label="Close IR Agent">Close</button>' +
     '</div>' +
     '<div class="ir-agent-scope"><strong>Preview Scope:</strong> ' +
       (isSim
-        ? 'Grounded strictly in this simulated issuer profile (fictional data). Not connected to live systems.'
+        ? 'Grounded strictly in this fictional issuer profile (fictional data). Not connected to live systems.'
         : 'Grounded strictly in this preview page&#39;s public disclosures. Not connected to live issuer systems.') +
     '</div>' +
     '<div class="ir-agent-msgs" aria-live="polite"></div>' +
@@ -126,7 +126,7 @@
   addMsg(
     'agent',
     (isSim
-      ? 'Welcome to the ' + data.name + ' simulated IR preview. '
+      ? 'Welcome to the ' + data.name + ' IR portal. '
       : 'Welcome to the ' + data.name + ' unofficial IR preview. ') +
     'Ask me what ' + data.name + ' does, or ask about news releases, key metrics, leadership, or the investor presentation. ' +
     scopeText
@@ -179,10 +179,10 @@
     if (data.points && data.points.length) {
       parts.push('Key disclosed highlights: ' + data.points.slice(0, 2).join(' '));
     } else if (data.projects && data.projects.length) {
-      parts.push('Simulated core assets include: ' + data.projects.join(', ') + '.');
+      parts.push('Core assets include: ' + data.projects.join(', ') + '.');
     }
     parts.push(isSim
-      ? '(Scope note: fictional issuer profile built for IR Dept architecture simulation; not a live company.)'
+      ? '(Scope note: fictional issuer profile built for IR Dept architecture illustration; not a live company.)'
       : '(Scope note: grounded in publicly available disclosures published on this preview page; not connected to live issuer systems.)');
     return parts.join(' ');
   }
@@ -243,7 +243,7 @@
         return x.label + ': ' + x.value + (x.sub ? ' (' + x.sub + ')' : '');
       }).join('; ');
       const f = (data.facts || []).slice(0, 4).map(function (x) { return x[0] + ': ' + x[1]; }).join('; ');
-      const prefix = isSim ? '[Simulated Market Data - Fictional Issuer] ' : '';
+      const prefix = isSim ? '[Illustrative Market Data - Fictional Issuer] ' : '';
       const note = data.factsNote ? ' Source note: ' + data.factsNote : '';
       return prefix + data.name + ' disclosed metrics: ' + k + '. Corporate facts: ' + f + '.' + note;
     }
@@ -255,7 +255,7 @@
 
     // 7. Contact / HQ / phone / email / subscribe
     if (/contact|email|phone|transfer|portal|hq|headquarter|location|where|subscribe/.test(q)) {
-      return data.name + ' is listed as headquartered in ' + data.hq + '. This staged preview includes demonstration contact and subscribe forms only; it is not connected to live issuer telephony, email inboxes, or transfer agents.';
+      return data.name + ' is listed as headquartered in ' + data.hq + '. The contact inquiry form on this site stays in this browser; it is not connected to live issuer telephony, email inboxes, or transfer agents.';
     }
 
     // 8. Keyword-scored search over all page disclosures
@@ -273,12 +273,12 @@
       if (scored.length) {
         return 'Based on this preview page\'s disclosures for ' + data.name + ': ' +
           scored.slice(0, 2).map(function (x) { return x.text; }).join(' ') +
-          ' (Demo IR Agent scope: page disclosures only.)';
+          ' (IR Agent scope: page disclosures only.)';
       }
     }
 
     // 9. Honest out-of-scope disclosure (never fabricate)
-    return 'That question is outside the scope of this ' + (isSim ? 'simulated issuer profile' : 'preview page\'s public disclosures') +
+    return 'That question is outside the scope of this ' + (isSim ? 'fictional issuer profile' : 'preview page\'s public disclosures') +
       ' for ' + data.name + '. I can only answer from the content published on this page (what ' + data.name +
       ' does, disclosed metrics, news releases, leadership, presentation, and headquarters). Not connected to live issuer systems.';
   }

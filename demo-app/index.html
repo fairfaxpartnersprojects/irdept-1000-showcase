@@ -1,0 +1,1423 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IR Department Workspace</title>
+<meta name="theme-color" content="#0a3429">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%230a3429%27/%3E%3Ctext x=%2716%27 y=%2722%27 text-anchor=%27middle%27 font-family=%27Georgia,serif%27 font-size=%2715%27 font-weight=%27700%27 fill=%27%23dcf7e1%27%3EIR%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --paper:#fcfaf6;
+  --paper2:#f7f5f1;
+  --stone:#f4f4f2;
+  --card:#ffffff;
+  --line:#e7e4e0;
+  --line2:#d8d3cc;
+  --ink:#1c1c1f;
+  --muted:#62626b;
+  --forest:#0a3429;
+  --forest2:#124a3b;
+  --emerald:#00794c;
+  --emerald2:#107537;
+  --mint:#f1f7f4;
+  --mint2:#dcf7e1;
+  --amber-bg:#fef6e7;
+  --amber-ink:#8a5200;
+  --amber-line:#edd3a1;
+  --red-bg:#fdf0ef;
+  --red-ink:#9a261f;
+  --serif:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--emerald);text-decoration:none}
+a:hover{text-decoration:underline}
+button,input,select,textarea{font-family:inherit;font-size:13.5px}
+
+/* Persistent Simulation Banner */
+.sim-banner{background:var(--forest);color:#f5f2ea;padding:9px 18px;font-size:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #06251d}
+.sim-banner strong{color:#dcf7e1;letter-spacing:.04em;text-transform:uppercase;font-size:11px}
+.sim-banner .pills{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.sim-pill{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:99px;font-size:11px;font-weight:600;background:rgba(255,255,255,.12);color:#f5f2ea;border:1px solid rgba(255,255,255,.2)}
+.sim-pill.preview{background:#4f3808;border-color:#a1761f;color:#ffebbf}
+
+/* Top Navigation Shell */
+.topbar{background:var(--card);border-bottom:1px solid var(--line);padding:14px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;position:sticky;top:0;z-index:20}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.seal{width:34px;height:34px;border-radius:10px;background:var(--forest);color:#dcf7e1;display:grid;place-items:center;font-family:var(--serif);font-size:17px;font-weight:700;flex-shrink:0}
+.brand-title{font-family:var(--serif);font-size:20px;line-height:1.15;color:var(--ink)}
+.brand-sub{font-size:11.5px;color:var(--muted)}
+
+.switcher{display:flex;flex-wrap:wrap;align-items:center;gap:8px;max-width:100%}
+.search-wrap{position:relative;min-width:230px;flex:1 1 230px}
+.search-wrap input{width:100%;padding:8px 11px;border:1px solid var(--line2);border-radius:10px;background:var(--paper2);color:var(--ink)}
+.search-wrap input:focus{outline:2px solid var(--emerald);background:var(--card)}
+.search-results{position:absolute;top:calc(100% + 4px);left:0;right:0;background:var(--card);border:1px solid var(--line2);border-radius:12px;box-shadow:0 14px 36px rgba(10,52,41,.14);max-height:300px;overflow:auto;z-index:40;display:none}
+.search-results.open{display:block}
+.sr-item{padding:8px 12px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid var(--stone)}
+.sr-item:last-child{border-bottom:0}
+.sr-item:hover{background:var(--mint)}
+.sr-item .nm{font-weight:600;color:var(--ink);font-size:13px}
+.sr-item .mt{font-size:11.5px;color:var(--muted)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 13px;border-radius:10px;border:1px solid var(--line2);background:var(--card);color:var(--ink);font-weight:600;cursor:pointer;transition:background .15s,border-color .15s;white-space:nowrap}
+.btn:hover{background:var(--paper2);border-color:#bdb6ac}
+.btn.primary{background:var(--forest);border-color:var(--forest);color:#f5f2ea}
+.btn.primary:hover{background:var(--forest2)}
+.btn.emerald{background:var(--emerald);border-color:var(--emerald);color:#fff}
+.btn.emerald:hover{background:var(--emerald2)}
+.btn.sm{padding:5px 10px;font-size:12px;border-radius:8px}
+.btn.danger{background:var(--red-bg);border-color:#e8c1be;color:var(--red-ink)}
+
+/* Quick Client Chips */
+.quickbar{background:var(--paper2);border-bottom:1px solid var(--line);padding:9px 20px;display:flex;align-items:center;gap:8px;overflow-x:auto}
+.quickbar .lbl{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);white-space:nowrap;margin-right:4px}
+.qchip{padding:4px 10px;border-radius:99px;border:1px solid var(--line2);background:var(--card);color:var(--ink);font-size:12px;cursor:pointer;white-space:nowrap;font-weight:500}
+.qchip:hover{border-color:var(--emerald);color:var(--forest)}
+.qchip.active{background:var(--forest);border-color:var(--forest);color:#f5f2ea}
+.qchip.prev-chip{border-style:dashed}
+
+/* Layout */
+.wrap{max-width:1240px;margin:0 auto;padding:20px}
+.client-hero{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin-bottom:16px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:14px}
+.client-hero h1{margin:0;font-family:var(--serif);font-size:28px;font-weight:400;line-height:1.15;color:var(--ink)}
+.client-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;font-size:11.5px;font-weight:600;border:1px solid var(--line);background:var(--paper2);color:var(--ink)}
+.badge.green{background:var(--mint2);border-color:#b6e6c0;color:var(--forest)}
+.badge.sim{background:var(--amber-bg);border-color:var(--amber-line);color:var(--amber-ink)}
+.badge.ni{background:var(--stone);border-color:var(--line2);color:var(--muted)}
+.badge.forest{background:var(--forest);border-color:var(--forest);color:#dcf7e1}
+.tenant-key{font-family:var(--mono);font-size:11.5px;color:var(--muted);background:var(--paper2);padding:4px 8px;border-radius:8px;border:1px solid var(--line)}
+
+/* Tabs */
+.tabs{display:flex;gap:6px;overflow-x:auto;border-bottom:1px solid var(--line);margin-bottom:18px;padding-bottom:8px}
+.tab{padding:8px 14px;border-radius:10px;border:1px solid transparent;background:transparent;color:var(--muted);font-weight:600;cursor:pointer;white-space:nowrap}
+.tab:hover{background:var(--paper2);color:var(--ink)}
+.tab.active{background:var(--forest);color:#f5f2ea}
+.tab .cnt{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:99px;font-size:11px;background:rgba(255,255,255,.18);color:inherit}
+.tab:not(.active) .cnt{background:var(--stone);color:var(--muted)}
+
+/* Cards & Grids */
+.kpi-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.kpi .k-lbl{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+.kpi .k-val{font-family:var(--serif);font-size:30px;line-height:1.15;margin:6px 0 2px;color:var(--forest)}
+.kpi .k-sub{font-size:11.5px;color:var(--muted)}
+
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid-asymm{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.card h2,.card h3{margin:0 0 6px;font-family:var(--serif);font-weight:400;color:var(--ink)}
+.card h2{font-size:20px}
+.card h3{font-size:17px}
+.subtxt{font-size:12.5px;color:var(--muted);margin:0 0 14px}
+
+/* Rails Strip */
+.rails-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.rail{background:var(--mint);border:1px solid #cfe3d8;border-radius:12px;padding:11px 13px}
+.rail .r-top{display:flex;justify-content:space-between;align-items:center;gap:6px;font-weight:700;font-size:12.5px;color:var(--forest)}
+.rail .r-val{font-size:12px;color:var(--ink);margin-top:4px;word-break:break-word}
+.rail .r-note{font-size:11px;color:var(--muted);margin-top:2px}
+
+.ni-strip{background:var(--paper2);border:1px dashed var(--line2);border-radius:12px;padding:11px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:16px;font-size:12px;color:var(--muted)}
+
+/* Forms & Inputs */
+.field{margin-bottom:11px}
+.field label{display:block;font-size:12px;font-weight:600;color:var(--ink);margin-bottom:4px}
+.field input,.field select,.field textarea{width:100%;padding:8px 10px;border:1px solid var(--line2);border-radius:9px;background:var(--paper);color:var(--ink)}
+.field textarea{min-height:76px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--emerald);background:var(--card)}
+.row-inline{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+
+/* Lists & Tables */
+.list{display:flex;flex-direction:column;gap:10px}
+.item{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--paper)}
+.item.selected{border-color:var(--emerald);background:var(--mint)}
+.item-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:5px}
+.item-title{font-weight:700;color:var(--ink)}
+.item-meta{font-size:11.5px;color:var(--muted)}
+.item-body{font-size:13px;color:var(--ink);margin:4px 0 0}
+
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);background:var(--paper2)}
+
+/* Slide Viewer */
+.slide-box{background:var(--forest);color:#f5f2ea;border-radius:14px;padding:24px;min-height:240px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.slide-eyebrow{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:#9fd8b9;font-weight:700}
+.slide-title{font-family:var(--serif);font-size:24px;line-height:1.2;margin:6px 0}
+.slide-bullets{margin:8px 0 0;padding-left:18px;font-size:13.5px;color:#e8f2ec}
+.slide-bullets li{margin-bottom:6px}
+.slide-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,.16);padding-top:10px;font-size:11.5px;color:#b8d5c5}
+.slide-nav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px}
+
+/* 5-Agent Loop */
+.loop{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:16px}
+.loop-step{background:var(--mint);border:1px solid #cfe3d8;border-radius:12px;padding:10px 11px}
+.loop-step .st-n{font-size:11px;font-weight:700;color:var(--emerald);text-transform:uppercase}
+.loop-step .st-name{font-weight:700;font-size:13px;color:var(--forest);margin:2px 0}
+.loop-step .st-desc{font-size:11.5px;color:var(--muted)}
+
+/* Transcript bubbles */
+.turn{padding:9px 11px;border-radius:10px;margin-bottom:8px;font-size:13px}
+.turn.caller{background:var(--paper2);border:1px solid var(--line)}
+.turn.agent{background:var(--mint);border:1px solid #cfe3d8}
+.turn .spk{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--forest);margin-bottom:3px}
+
+/* Toast */
+.toast{position:fixed;bottom:18px;right:18px;background:var(--forest);color:#f5f2ea;padding:10px 14px;border-radius:10px;font-size:13px;box-shadow:0 12px 30px rgba(10,52,41,.25);z-index:80;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+
+footer.app-foot{max-width:1240px;margin:8px auto 32px;padding:14px 20px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:12px;color:var(--muted)}
+
+@media (max-width:960px){
+  .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rails-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid2,.grid-asymm{grid-template-columns:1fr}
+  .loop{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){
+  .topbar{padding:12px 14px}
+  .quickbar{padding:8px 14px}
+  .wrap{padding:14px}
+  .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rails-strip{grid-template-columns:1fr}
+  .row-inline{grid-template-columns:1fr}
+  .loop{grid-template-columns:1fr}
+  .client-hero h1{font-size:23px}
+}
+
+/* Missing / unknown ?client= fallback (chooser or workspace-not-found) */
+.slug-fallback{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px 26px 22px;margin-bottom:16px}
+.slug-fallback[hidden]{display:none !important}
+.slug-fallback .sf-kicker{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--emerald)}
+.slug-fallback.unknown .sf-kicker{color:var(--amber-ink)}
+.slug-fallback h1{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.15;margin:6px 0 10px;color:var(--ink)}
+.slug-fallback p{margin:0 0 10px;font-size:14px;color:var(--muted);max-width:760px;line-height:1.55}
+.slug-fallback .sf-slug{display:inline-block;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;background:var(--paper2);border:1px solid var(--line);border-radius:8px;padding:3px 8px;color:var(--ink);word-break:break-all}
+.slug-fallback .sf-actions{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 20px}
+.slug-fallback .sf-actions a.btn{text-decoration:none}
+.slug-fallback h2{font-family:var(--serif);font-weight:400;font-size:20px;margin:0 0 6px;color:var(--ink)}
+.slug-fallback .sf-pick-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0 14px}
+.slug-fallback select{flex:1 1 320px;min-width:0;max-width:100%;padding:9px 11px;border-radius:10px;border:1px solid var(--line2);background:var(--card);color:var(--ink);font:inherit;font-size:13.5px}
+.slug-fallback .sf-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.slug-fallback .sf-card{text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 13px;cursor:pointer;color:var(--ink);font:inherit;transition:border-color .15s,background .15s}
+.slug-fallback .sf-card:hover,.slug-fallback .sf-card:focus-visible{border-color:var(--emerald);background:var(--mint)}
+.slug-fallback .sf-card .nm{font-weight:700;font-size:13.5px}
+.slug-fallback .sf-card .mt{font-size:11.5px;color:var(--muted);margin-top:3px}
+.slug-fallback .sf-note{margin:14px 0 0;font-size:12px}
+body.slug-fallback-active .quickbar,
+body.slug-fallback-active .client-hero,
+body.slug-fallback-active #storageNote,
+body.slug-fallback-active .tabs,
+body.slug-fallback-active #tabPanel,
+body.slug-fallback-active #unknownNotice,
+body.slug-fallback-active #resetBtn{display:none !important}
+@media (max-width:960px){.slug-fallback .sf-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.slug-fallback{padding:18px 16px}.slug-fallback h1{font-size:25px}.slug-fallback .sf-cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="sim-banner" role="banner">
+  <div>
+    <strong>IR Department Workspace</strong> · Synthetic Data Only · Offline Rails · Not Production <code>irdept.app</code>
+  </div>
+  <div class="pills">
+    <span class="sim-pill" id="bannerCategory">Fictional Issuer Workspace</span>
+    <span class="sim-pill">Zero Live Telephony / Email / Wire</span>
+    <span class="sim-pill">Per-Client Browser-Local State</span>
+  </div>
+</div>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="seal" aria-hidden="true">IR</div>
+    <div>
+      <div class="brand-title">IR Dept Workspace <span style="font-family:var(--sans);font-size:11px;font-weight:700;color:var(--emerald);text-transform:uppercase;letter-spacing:.06em;vertical-align:middle;margin-left:6px">Simulation</span></div>
+      <div class="brand-sub">Standalone workspace with per-client browser-local state · 1,010 showcase workspaces mapped</div>
+    </div>
+  </div>
+  <div class="switcher">
+    <div class="search-wrap">
+      <input id="clientSearch" type="text" placeholder="Switch workspace (search 1,010 clients)..." aria-label="Search 1,010 client workspaces" autocomplete="off">
+      <div id="searchResults" class="search-results" role="listbox"></div>
+    </div>
+    <button id="resetBtn" class="btn danger sm" type="button" title="Reset only this client workspace to default synthetic data">Reset Workspace</button>
+  </div>
+</header>
+
+<div class="quickbar" id="quickBar" aria-label="Representative client workspaces">
+  <span class="lbl">Representative Workspaces:</span>
+</div>
+
+<main class="wrap">
+  <div id="unknownNotice" style="display:none;margin-bottom:14px" class="ni-strip"></div>
+
+  <section id="slugFallback" class="slug-fallback" hidden aria-live="polite" data-fallback-mode="">
+    <div class="sf-kicker" id="slugFallbackKicker"></div>
+    <h1 id="slugFallbackTitle"></h1>
+    <div id="slugFallbackBody"></div>
+    <div class="sf-actions">
+      <a class="btn" id="backToControlCenter" href="../index.html">Back to Control Center</a>
+    </div>
+    <h2 id="slugFallbackPickerTitle">Select a simulated client</h2>
+    <div class="sf-pick-row">
+      <select id="fallbackSelect" aria-label="Select a simulated client workspace"></select>
+      <button type="button" class="btn primary" id="fallbackOpenBtn">Open selected workspace</button>
+    </div>
+    <div class="sf-cards" id="fallbackCards" aria-label="Quick-pick representative simulated clients"></div>
+    <p class="sf-note">No client workspace or client-specific records are loaded until you choose one. You can also use the workspace search at the top.</p>
+  </section>
+
+  <section class="client-hero" aria-label="Active client workspace header">
+    <div>
+      <h1 id="clientName">Loading...</h1>
+      <div class="client-meta" id="clientMeta"></div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">
+      <span class="badge forest" id="workspaceBadge">Synthetic Workspace (Browser-Local State)</span>
+      <span class="tenant-key" id="storageKeyLabel">browser-local-state::...</span>
+    </div>
+  </section>
+
+  <div class="ni-strip" id="storageNote" role="note" style="margin-top:-6px"><span id="storageNoteText">Synthetic issuer workspace running locally in this browser. No live agents, calls, outbound sends, or production systems are connected. Browser-local storage separates client state in this UI only (UI separation only, not a production security boundary). Standalone browser-local storage persists across refreshes and reopens in this browser.</span></div>
+
+  <nav class="tabs" role="tablist" aria-label="IR Department sections">
+    <button class="tab active" role="tab" aria-selected="true" data-tab="overview">Overview</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="conversations">Calls, Conversations &amp; Contacts <span class="cnt" id="cntConv">0</span></button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="kb">Knowledge Base <span class="cnt" id="cntKb">0</span></button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="site">Site &amp; Presentations <span class="cnt" id="cntSite">6</span></button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="newsroom">Newsroom <span class="cnt" id="cntNews">0</span></button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="flows">Draft &amp; Flow Activities <span class="cnt" id="cntFlows">0</span></button>
+  </nav>
+
+  <div id="tabPanel"></div>
+</main>
+
+<footer class="app-foot">
+  <div>IR Department Workspace · Standalone static bundle (subpath-safe, per-client browser-local storage that persists across refreshes and reopens in this browser, zero production credentials or live rails).</div>
+  <div id="rosterFoot">Roster loaded: checking...</div>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="./roster.js"></script>
+<script>
+(function(){
+  "use strict";
+
+  const CURATED_SLUGS = [
+    "boreal-metals-0001",
+    "aether-systems-0201",
+    "alba-therapeutics-0401",
+    "aero-energy-0601",
+    "anchor-industrials-0801",
+    "westport-equipment-1000",
+    "bion-therapeutics-0402",
+    "energyx",
+    "miso-robotics"
+  ];
+
+  // Built-in fallback roster for the 9 curated representative clients if roster.js is unavailable
+  const FALLBACK_ROSTER = [
+    [1,"s","boreal-metals-0001","Boreal Metals Corp.","OORB","TSXV","Mining/Resources","sites/boreal-metals-0001/index.html"],
+    [201,"s","aether-systems-0201","Aether Systems Corp.","SETT","TSX","Tech/AI","sites/aether-systems-0201/index.html"],
+    [401,"s","alba-therapeutics-0401","Alba Therapeutics Ltd.","LLBL","TSXV","Biotech/Health","sites/alba-therapeutics-0401/index.html"],
+    [601,"s","aero-energy-0601","Aero Energy Corp.","EERD","AIM","CleanTech/Energy","sites/aero-energy-0601/index.html"],
+    [801,"s","anchor-industrials-0801","Anchor Industrials Corp.","CNCV","OTCQB","Industrial/Financial","sites/anchor-industrials-0801/index.html"],
+    [1000,"s","westport-equipment-1000","Westport Equipment Group Inc.","EESM","AIM","Industrial/Financial","sites/westport-equipment-1000/index.html"],
+    [402,"s","bion-therapeutics-0402","Bion Therapeutics Inc.","OIOM","AIM","Biotech/Health","sites/bion-therapeutics-0402/index.html"],
+    [1,"p","energyx","EnergyX","","","CleanTech / Lithium","previews/energyx/index.html"],
+    [4,"p","miso-robotics","Miso Robotics","","","Robotics / AI","previews/miso-robotics/index.html"]
+  ];
+
+  const RAW_ROSTER = (Array.isArray(window.IRDEPT_ROSTER) && window.IRDEPT_ROSTER.length > 0) ? window.IRDEPT_ROSTER : FALLBACK_ROSTER;
+  const ROSTER = RAW_ROSTER.map(r => ({
+    n: r[0],
+    kind: r[1] === "p" ? "preview" : "sim",
+    slug: r[2],
+    name: r[3],
+    ticker: r[4] || "",
+    exchange: r[5] || "",
+    sector: r[6] || "Public Issuer",
+    showcaseUrl: r[7] || ""
+  }));
+  const BY_SLUG = new Map(ROSTER.map(r => [r.slug, r]));
+
+  function hashStr(str){
+    let h = 2166136261;
+    for(let i=0;i<str.length;i++){
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+
+  function esc(s){
+    return String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+  }
+
+  function nowLabel(){
+    const d = new Date();
+    return d.toLocaleTimeString([], { hour:"2-digit", minute:"2-digit" }) + " (Local Sim)";
+  }
+
+  function synthPhone(issuer){
+    const pfx = ["888","844","877","866"][hashStr(issuer.slug) % 4];
+    const last4 = String(1000 + (hashStr(issuer.slug + ":p") % 8999));
+    return "+1 (" + pfx + ") 555-" + last4;
+  }
+
+  function synthDomain(issuer){
+    return issuer.slug.replace(/-d{4}$/, "") + ".example";
+  }
+
+  function sectorProfile(sector){
+    const s = (sector || "").toLowerCase();
+    if(s.includes("mining") || s.includes("potash") || s.includes("resource")){
+      return {
+        tier: "Pro (Sim)",
+        focus: "drilling milestones, NI 43-101 technical disclosures, and capital allocation",
+        facts: [
+          ["Operations", "Flagship Exploration Program", "Synthetic 18,000m Phase 2 diamond drill campaign targeting high-grade copper-gold mineralization in northern British Columbia, fully funded through Q4."],
+          ["Financials", "Treasury & Capital Structure", "Synthetic cash balance of C$14.8M with zero long-term debt and 84.2M basic shares outstanding as of the latest quarterly filing."],
+          ["Catalysts", "Upcoming Assay & Resource Schedule", "Next batch of synthetic drill assay results is scheduled for release within 4 to 6 weeks, followed by an updated resource estimate."]
+        ],
+        releases: [
+          ["Reports Synthetic Phase 2 Intercept of 42.5m Grading 1.84% CuEq", "Exploration", "2026-12-12", "Synthetic sample release highlighting step-out drilling progress on the primary corridor."],
+          ["Files Synthetic Q3 Financial Statements and MD&A", "Financials", "2026-11-28", "Synthetic quarterly update detailing treasury runway and exploration expenditures."]
+        ]
+      };
+    }
+    if(s.includes("biotech") || s.includes("health") || s.includes("therapeutics")){
+      return {
+        tier: "Exec (Sim)",
+        focus: "clinical trial enrollment, regulatory milestones, and runway disclosures",
+        facts: [
+          ["Clinical", "Lead Program Enrollment Status", "Synthetic Phase 2b multi-center clinical study has reached 78% target patient enrollment across 14 participating trial sites."],
+          ["Financials", "Cash Runway & R&D Allocation", "Synthetic cash and short-term equivalents total US$31.4M, projected to fund clinical operations through Q2 2028."],
+          ["Regulatory", "Upcoming FDA / EMA Readout Window", "Synthetic interim safety and efficacy readout is anticipated in late Q1, subject to independent data monitoring review."]
+        ],
+        releases: [
+          ["Completes 78% Enrollment in Synthetic Phase 2b Clinical Study", "Clinical", "2026-12-14", "Synthetic clinical milestone update across North American and European sites."],
+          ["Presents Synthetic Preclinical Biomarker Data at Annual Oncology Symposium", "Scientific", "2026-11-30", "Synthetic poster summary describing target selectivity and biomarker correlation."]
+        ]
+      };
+    }
+    if(s.includes("clean") || s.includes("energy") || s.includes("lithium")){
+      return {
+        tier: "Pro (Sim)",
+        focus: "pilot plant commissioning, offtake discussions, and project financing",
+        facts: [
+          ["Technology", "Pilot Commissioning & Recovery Rate", "Synthetic pilot unit achieved 92.4% recovery efficiency across continuous 30-day operating cycles in bench-to-pilot testing."],
+          ["Commercial", "Offtake & Strategic Partnering", "Synthetic non-binding offtake memoranda cover 60% of planned Phase 1 nameplate output across two regional industrial partners."],
+          ["Financials", "Project Capex & Grant Funding", "Synthetic balance sheet holds US$22.6M in unrestricted cash alongside US$8.5M in non-dilutive clean-energy grant milestones."]
+        ],
+        releases: [
+          ["Achieves 92.4% Continuous Recovery in Synthetic Pilot Operations", "Operations", "2026-12-15", "Synthetic technical update confirming 30-day continuous pilot performance."],
+          ["Signs Synthetic Offtake Memorandum for Phase 1 Output", "Commercial", "2026-12-01", "Synthetic commercial milestone outlining initial volume commitments."]
+        ]
+      };
+    }
+    if(s.includes("tech") || s.includes("ai") || s.includes("robotics") || s.includes("smart")){
+      return {
+        tier: "Exec (Sim)",
+        focus: "ARR expansion, enterprise deployment velocity, and gross margin progression",
+        facts: [
+          ["Commercial", "Enterprise Deployment & ARR", "Synthetic annual recurring revenue reached US$18.6M (+41% YoY) with 114% net dollar retention across enterprise accounts."],
+          ["Product", "Platform Release & Architecture", "Synthetic v4.2 platform release reduces inference latency by 34% while adding SOC 2 aligned audit logging for enterprise buyers."],
+          ["Financials", "Gross Margin & Cash Position", "Synthetic software gross margin stands at 79.2% with US$16.9M cash on hand and disciplined operating burn."]
+        ],
+        releases: [
+          ["Announces Synthetic Q3 ARR Growth of 41% Year-Over-Year", "Financials", "2026-12-11", "Synthetic quarterly commercial update highlighting enterprise seat expansion."],
+          ["Launches Synthetic v4.2 Enterprise Automation Platform", "Product", "2026-11-26", "Synthetic product milestone featuring improved throughput and compliance controls."]
+        ]
+      };
+    }
+    return {
+      tier: "Starter (Sim)",
+      focus: "order backlog, manufacturing capacity, and disciplined capital allocation",
+      facts: [
+        ["Operations", "Order Backlog & Facility Utilization", "Synthetic firm order backlog stands at C$46.2M across North American industrial distributors with 86% plant utilization."],
+        ["Financials", "Adjusted EBITDA & Balance Sheet", "Synthetic trailing 12-month revenue of C$64.0M with 14.8% adjusted EBITDA margin and conservative net leverage of 0.7x."],
+        ["Guidance", "Annual Outlook & Capex Plan", "Synthetic full-year maintenance capex is budgeted at C$3.1M with focus on automated assembly throughput."]
+      ],
+      releases: [
+        ["Reports Record Synthetic Backlog of C$46.2M in Q3 Update", "Financials", "2026-12-10", "Synthetic quarterly release summarizing distributor demand and margin stability."],
+        ["Expands Synthetic Regional Distribution Across Western Markets", "Commercial", "2026-11-24", "Synthetic operational expansion covering three new industrial hubs."]
+      ]
+    };
+  }
+
+  function buildInitialState(issuer){
+    const prof = sectorProfile(issuer.sector);
+    const isPrev = issuer.kind === "preview";
+    const dom = synthDomain(issuer);
+    const tickerLabel = issuer.ticker ? (issuer.exchange + ":" + issuer.ticker) : "Private / Unofficial Preview";
+
+    // Curated unique starter contact names derived deterministically per client (100% synthetic)
+    const firstNames = ["Jordan","Morgan","Taylor","Avery","Casey","Riley","Quinn","Cameron","Drew","Skyler"];
+    const lastNames = ["Mercer","Kessler","Vance","Hollis","Sutton","Bramwell","Prescott","Whitman","Langley","Caldwell"];
+    const firms = ["Northstar Capital (Sim)","Harborview Partners (Sim)","Crestline Research (Sim)","Alderbrook Asset Mgmt (Sim)","Clearwater Family Office (Sim)"];
+    const h = hashStr(issuer.slug);
+    const c1Name = firstNames[h % firstNames.length] + " " + lastNames[(h >> 3) % lastNames.length];
+    const c2Name = firstNames[(h + 3) % firstNames.length] + " " + lastNames[((h >> 3) + 4) % lastNames.length];
+    const c1Firm = firms[h % firms.length];
+    const c2Firm = firms[(h + 2) % firms.length];
+
+    const kbFacts = prof.facts.map((f, idx) => ({
+      id: "kb-" + (idx + 1),
+      category: f[0],
+      title: f[1],
+      body: f[2],
+      status: "Active",
+      updatedAt: "2026-12-18 (Sim)"
+    }));
+
+    const conversations = [
+      {
+        id: "conv-1",
+        contactName: c1Name,
+        contactEmail: c1Name.toLowerCase().replace(/s+/g, ".") + "@example.com",
+        firm: c1Firm,
+        channel: "Web Agent",
+        status: "Open",
+        timestamp: "2026-12-19 09:15 (Sim)",
+        question: "Can you summarize " + issuer.name + "'s latest treasury and cash position?",
+        agentReply: "Based on " + issuer.name + "'s active Knowledge Base (" + kbFacts[1].title + "): " + kbFacts[1].body + " [Offline IR Agent · Synthetic Data Only]",
+        draftReply: "",
+        transcript: null
+      },
+      {
+        id: "conv-2",
+        contactName: c2Name,
+        contactEmail: c2Name.toLowerCase().replace(/s+/g, ".") + "@example.com",
+        firm: c2Firm,
+        channel: "Phone (Sim)",
+        status: "Resolved",
+        timestamp: "2026-12-18 14:40 (Sim)",
+        question: "Requested overview of upcoming milestones and investor deck timing.",
+        agentReply: "Based on " + issuer.name + "'s active Knowledge Base (" + kbFacts[2].title + "): " + kbFacts[2].body + " [Simulated Inbound Call · Zero Live Telephony]",
+        draftReply: "",
+        transcript: [
+          { speaker: "Caller (" + c2Name + ")", text: "Hi, I am calling from " + c2Firm + " regarding " + issuer.name + ". What is the next key catalyst on your calendar?" },
+          { speaker: issuer.name + " IR Agent", text: "Thanks for calling " + issuer.name + "'s simulated IR line. " + kbFacts[2].body + " Please note this is an offline walkthrough with synthetic disclosures only." }
+        ]
+      }
+    ];
+
+    const contacts = [
+      {
+        id: "ct-1",
+        name: c1Name,
+        email: c1Name.toLowerCase().replace(/s+/g, ".") + "@example.com",
+        firm: c1Firm,
+        type: "Institutional (Sim)",
+        lastChannel: "Web Agent",
+        inquiries: 1,
+        updatedAt: "2026-12-19 (Sim)"
+      },
+      {
+        id: "ct-2",
+        name: c2Name,
+        email: c2Name.toLowerCase().replace(/s+/g, ".") + "@example.com",
+        firm: c2Firm,
+        type: "Buy-Side Analyst (Sim)",
+        lastChannel: "Phone (Sim)",
+        inquiries: 1,
+        updatedAt: "2026-12-18 (Sim)"
+      }
+    ];
+
+    const newsroom = prof.releases.map((r, idx) => ({
+      id: "nr-" + (idx + 1),
+      headline: issuer.name + " " + r[0],
+      category: r[1],
+      date: r[2],
+      summary: r[3],
+      distribution: "Simulated Only - Not Distributed to Any Live Newswire"
+    }));
+
+    const flows = [
+      {
+        id: "fl-1",
+        title: "Verify Investor Presentation print/PDF layout",
+        agent: "Inspector Agent",
+        risk: "Low",
+        status: "Verified (Sim)",
+        updatedAt: "2026-12-19 (Sim)"
+      },
+      {
+        id: "fl-2",
+        title: "Refresh Knowledge Base disclosures for Q4 investor FAQ",
+        agent: "Onboarding Agent",
+        risk: "Medium",
+        status: "In Progress",
+        updatedAt: "2026-12-19 (Sim)"
+      },
+      {
+        id: "fl-3",
+        title: "Stage synthetic quarterly newsroom update and summary",
+        agent: "Build Agent",
+        risk: "Low",
+        status: "Queued",
+        updatedAt: "2026-12-19 (Sim)"
+      }
+    ];
+
+    const activity = [
+      { id: "act-1", text: "Simulated Web Agent inquiry received from " + c1Name + " (" + c1Firm + ")", time: "2026-12-19 09:15 (Sim)" },
+      { id: "act-2", text: "Knowledge Base synced with 3 active synthetic IR facts for " + issuer.name, time: "2026-12-18 17:00 (Sim)" },
+      { id: "act-3", text: "Simulated Inbound Call logged from " + c2Name + " (" + c2Firm + ")", time: "2026-12-18 14:40 (Sim)" }
+    ];
+
+    const slides = [
+      { num: "01", label: "Cover", title: issuer.name + " Investor Overview", bullets: [isPrev ? "Unofficial Preview · Synthetic Showcase Only" : "Fictional Issuer · Synthetic Showcase Entity", "Identifier: " + tickerLabel + " | Sector: " + issuer.sector, "Focus: " + prof.focus] },
+      { num: "02", label: "Operations", title: kbFacts[0].title, bullets: [kbFacts[0].body, "Simulated multi-page site synced with Knowledge Base", "Offline local environment only"] },
+      { num: "03", label: "Financials", title: kbFacts[1].title, bullets: [kbFacts[1].body, "Illustrative synthetic metrics for review", "Not an investment recommendation or live filing"] },
+      { num: "04", label: "Catalysts", title: kbFacts[2].title, bullets: [kbFacts[2].body, "Tracked in IR Dept Draft & Flow Activities", "Zero live newswire or regulatory filing integration"] },
+      { num: "05", label: "Contact", title: "Simulated Shareholder Contact", bullets: ["This workspace includes an offline IR agent grounded only in synthetic Knowledge Base facts.", "Phone Rail (Sim): " + synthPhone(issuer) + " | Email Rail (Sim): ir@" + dom, "Does not provide live shareholder support or official issuer communications."] }
+    ];
+
+    return {
+      slug: issuer.slug,
+      planTier: isPrev ? "Unofficial Preview (Sim)" : prof.tier,
+      phoneSim: synthPhone(issuer),
+      emailSim: "ir@" + dom,
+      domainSim: dom,
+      kbFacts,
+      conversations,
+      contacts,
+      newsroom,
+      flows,
+      activity,
+      slides,
+      slideIdx: 0,
+      selectedConvId: "conv-1"
+    };
+  }
+
+  function storageKey(slug){ return "irdept_demo_state_v1::" + slug; }
+
+  function loadState(issuer){
+    try {
+      const raw = localStorage.getItem(storageKey(issuer.slug));
+      if(raw){
+        const parsed = JSON.parse(raw);
+        if(parsed && parsed.slug === issuer.slug) return parsed;
+      }
+    } catch(e){}
+    const fresh = buildInitialState(issuer);
+    saveState(fresh);
+    return fresh;
+  }
+
+  function saveState(st){
+    try { localStorage.setItem(storageKey(st.slug), JSON.stringify(st)); } catch(e){}
+  }
+
+  function showToast(msg){
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(window.__toastTimer);
+    window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+  }
+
+  // Ground IR Agent reply directly in THIS client's active KB facts
+  function generateAgentReply(issuer, st, question, channelLabel){
+    const activeFacts = st.kbFacts.filter(f => f.status === "Active");
+    if(activeFacts.length === 0){
+      return "There are currently no Active facts in " + issuer.name + "'s Knowledge Base. Add or activate a fact in the Knowledge Base tab so the IR Agent can answer. [Offline Simulation Only]";
+    }
+    const qWords = String(question || "").toLowerCase().replace(/[^a-z0-9s]/g, " ").split(/s+/).filter(w => w.length > 2);
+    let best = activeFacts[0];
+    let bestScore = -1;
+    for(const f of activeFacts){
+      const hay = (f.category + " " + f.title + " " + f.body).toLowerCase();
+      let score = 0;
+      for(const w of qWords){
+        if(hay.includes(w)) score += 2;
+      }
+      // Slight recency preference for user-added facts when tied
+      if(f.id.startsWith("kb-custom-")) score += 0.5;
+      if(score > bestScore){
+        bestScore = score;
+        best = f;
+      }
+    }
+    return "Grounded in " + issuer.name + "'s Knowledge Base (" + best.title + "): " + best.body + " [" + channelLabel + " · Offline Simulation Only · Synthetic Data]";
+  }
+
+  function upsertContact(st, name, email, firm, channel){
+    const cleanEmail = (email || "").trim().toLowerCase() || (name.toLowerCase().replace(/[^a-z0-9]+/g, ".") + "@example.com");
+    const existing = st.contacts.find(c => c.email.toLowerCase() === cleanEmail || c.name.toLowerCase() === name.trim().toLowerCase());
+    if(existing){
+      existing.inquiries += 1;
+      existing.lastChannel = channel;
+      existing.updatedAt = nowLabel();
+      if(firm) existing.firm = firm;
+      return existing;
+    }
+    const created = {
+      id: "ct-" + Date.now(),
+      name: name.trim(),
+      email: cleanEmail,
+      firm: firm || "Simulated Investor Inquiry",
+      type: "Synthetic Contact",
+      lastChannel: channel,
+      inquiries: 1,
+      updatedAt: nowLabel()
+    };
+    st.contacts.unshift(created);
+    return created;
+  }
+
+  // Resolve initial slug from ?client=<slug>
+  const urlParams = new URLSearchParams(window.location.search);
+  const requestedSlug = (urlParams.get("client") || "").trim();
+  // Missing (?client= omitted or empty) or unknown slugs NEVER fall back to another client's workspace.
+  // They render an explicit chooser / "Workspace not found" state with no client data loaded.
+  let fallbackMode = null; // null | "missing" | "unknown"
+  let activeIssuer = null;
+  if(!urlParams.has("client") || !requestedSlug){
+    fallbackMode = "missing";
+  } else if(!BY_SLUG.has(requestedSlug)){
+    fallbackMode = "unknown";
+  } else {
+    activeIssuer = BY_SLUG.get(requestedSlug);
+  }
+  let activeTab = "overview";
+  let state = activeIssuer ? loadState(activeIssuer) : null;
+
+  function renderSlugFallback(){
+    const box = document.getElementById("slugFallback");
+    const unknown = fallbackMode === "unknown";
+    box.hidden = false;
+    box.dataset.fallbackMode = fallbackMode;
+    box.classList.toggle("unknown", unknown);
+    document.body.classList.add("slug-fallback-active");
+    document.getElementById("slugFallbackKicker").textContent = unknown ? "Simulated Workspace Lookup" : "IR Department Workspace";
+    document.getElementById("slugFallbackTitle").textContent = unknown ? "Workspace not found" : "Select a simulated client workspace";
+    const body = document.getElementById("slugFallbackBody");
+    if(unknown){
+      const shown = requestedSlug.length > 120 ? requestedSlug.slice(0, 120) + "..." : requestedSlug;
+      body.innerHTML = "<p>No simulated client workspace matches the requested slug <span class=\"sf-slug\" id=\"slugFallbackRequested\">" + esc(shown) + "</span>. Nothing was opened in its place, and no other client's workspace or records are shown.</p>";
+    } else {
+      body.innerHTML = "<p>No simulated client was specified in this link" + (urlParams.has("client") ? " (the <span class=\"sf-slug\">?client=</span> value is empty)" : "") + ". Choose a simulated client below to open its browser-local workspace.</p>";
+    }
+    document.title = (unknown ? "Workspace not found" : "Select a simulated client workspace") + " | IR Department Workspace";
+    document.getElementById("bannerCategory").textContent = "No Client Workspace Loaded";
+    document.getElementById("bannerCategory").className = "sim-pill";
+
+    // Unload any client-specific content from the DOM
+    document.getElementById("tabPanel").innerHTML = "";
+    document.getElementById("clientName").textContent = "";
+    document.getElementById("clientMeta").innerHTML = "";
+    document.getElementById("storageKeyLabel").textContent = "";
+    document.getElementById("quickBar").innerHTML = "";
+    ["cntConv","cntKb","cntNews","cntFlows"].forEach(id => { const el = document.getElementById(id); if(el) el.textContent = "0"; });
+    document.getElementById("rosterFoot").textContent = "Roster loaded: " + ROSTER.length.toLocaleString("en-US") + " mapped showcase workspaces (10 unofficial previews + 1,000 fictional issuers).";
+
+    // Picker: dropdown of the full roster + quick-pick cards for representative clients
+    const sel = document.getElementById("fallbackSelect");
+    sel.innerHTML = '<option value="">Choose a simulated client...</option>' + ROSTER.map(r =>
+      '<option value="' + esc(r.slug) + '">' + esc(r.name) + " (" + esc(r.slug) + ")</option>"
+    ).join("");
+    sel.value = "";
+    const cards = document.getElementById("fallbackCards");
+    cards.innerHTML = "";
+    CURATED_SLUGS.forEach(slug => {
+      const iss = BY_SLUG.get(slug);
+      if(!iss) return;
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "sf-card";
+      b.dataset.pickClient = iss.slug;
+      b.innerHTML = '<div class="nm">' + (iss.kind === "preview" ? "[Preview] " : "#" + String(iss.n).padStart(4, "0") + " ") + esc(iss.name) + '</div><div class="mt">' + esc(iss.slug) + " · " + esc(iss.sector) + "</div>";
+      b.addEventListener("click", () => switchClient(iss.slug));
+      cards.appendChild(b);
+    });
+  }
+
+  document.getElementById("fallbackOpenBtn").addEventListener("click", () => {
+    const v = document.getElementById("fallbackSelect").value;
+    if(v) switchClient(v);
+  });
+
+  function switchClient(slug){
+    const next = BY_SLUG.get(slug);
+    if(!next) return;
+    activeIssuer = next;
+    state = loadState(activeIssuer);
+    document.getElementById("unknownNotice").style.display = "none";
+    if(fallbackMode){
+      fallbackMode = null;
+      const fb = document.getElementById("slugFallback");
+      fb.hidden = true;
+      fb.dataset.fallbackMode = "";
+      document.body.classList.remove("slug-fallback-active");
+      activeTab = "overview";
+    }
+    try {
+      const u = new URL(window.location.href);
+      u.searchParams.set("client", slug);
+      window.history.replaceState({}, "", u.toString());
+    } catch(e){}
+    renderAll();
+    showToast("Switched to browser-local workspace: " + activeIssuer.name);
+  }
+
+  function renderQuickBar(){
+    if(!activeIssuer) return;
+    const bar = document.getElementById("quickBar");
+    bar.innerHTML = '<span class="lbl">Representative Workspaces:</span>';
+    CURATED_SLUGS.forEach(slug => {
+      const iss = BY_SLUG.get(slug);
+      if(!iss) return;
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "qchip" + (iss.slug === activeIssuer.slug ? " active" : "") + (iss.kind === "preview" ? " prev-chip" : "");
+      b.textContent = (iss.kind === "preview" ? "[Preview] " : "#" + String(iss.n).padStart(4, "0") + " ") + iss.name;
+      b.dataset.slug = iss.slug;
+      b.addEventListener("click", () => switchClient(iss.slug));
+      bar.appendChild(b);
+    });
+  }
+
+  function renderHeader(){
+    if(!activeIssuer) return;
+    const isPrev = activeIssuer.kind === "preview";
+    document.title = activeIssuer.name + " | IR Department Workspace";
+    const bannerCat = document.getElementById("bannerCategory");
+    bannerCat.textContent = isPrev ? "Unofficial Preview" : "Fictional Issuer Workspace";
+    bannerCat.className = "sim-pill" + (isPrev ? " preview" : "");
+
+    document.getElementById("clientName").textContent = activeIssuer.name;
+    document.getElementById("storageKeyLabel").textContent = "browser-local-state::" + activeIssuer.slug;
+    document.getElementById("workspaceBadge").textContent = isPrev ? "Unofficial Preview Workspace (Browser-Local State)" : "Fictional Issuer Workspace (Browser-Local State)";
+
+    const meta = document.getElementById("clientMeta");
+    const tickerBadge = activeIssuer.ticker
+      ? '<span class="badge green">' + esc(activeIssuer.exchange) + ":" + esc(activeIssuer.ticker) + '</span>'
+      : '<span class="badge sim">Unofficial Preview · Not Live Client</span>';
+    meta.innerHTML =
+      tickerBadge +
+      '<span class="badge">' + esc(activeIssuer.sector) + '</span>' +
+      '<span class="badge">Plan: ' + esc(state.planTier) + '</span>' +
+      '<span class="badge sim">Slug: ' + esc(activeIssuer.slug) + '</span>';
+
+    // Tab counts
+    const openConv = state.conversations.filter(c => c.status === "Open").length;
+    document.getElementById("cntConv").textContent = String(state.conversations.length);
+    document.getElementById("cntKb").textContent = String(state.kbFacts.filter(f => f.status === "Active").length);
+    document.getElementById("cntNews").textContent = String(state.newsroom.length);
+    document.getElementById("cntFlows").textContent = String(state.flows.filter(f => f.status !== "Verified (Sim)").length);
+    document.getElementById("rosterFoot").textContent = "Roster loaded: " + ROSTER.length.toLocaleString("en-US") + " mapped showcase workspaces (10 unofficial previews + 1,000 fictional issuers).";
+
+    // Active tab highlight
+    document.querySelectorAll(".tab").forEach(btn => {
+      const on = btn.dataset.tab === activeTab;
+      btn.classList.toggle("active", on);
+      btn.setAttribute("aria-selected", on ? "true" : "false");
+    });
+  }
+
+  function renderOverview(){
+    const openInq = state.conversations.filter(c => c.status === "Open").length;
+    const activeKb = state.kbFacts.filter(f => f.status === "Active").length;
+    const activeFlows = state.flows.filter(f => f.status !== "Verified (Sim)").length;
+
+    return '' +
+      '<div class="card" style="margin-bottom:16px;padding:14px 18px"><h2>Workspace Overview (Locally Connected Simulated State)</h2><p class="subtxt" style="margin:0">Every count below updates immediately, inside this browser, when you simulate an inquiry, run a simulated call, add Knowledge Base facts, publish a simulated release, or advance a workflow. <span id="overviewStorageNote">Standalone browser-local storage persists across refreshes and reopens in this browser (per-client storage keys; UI separation only, not a security guarantee).</span></p></div>' +
+      '<div class="kpi-grid">' +
+        '<div class="kpi"><div class="k-lbl">Open Inquiries</div><div class="k-val" data-kpi="open-inquiries">' + openInq + '</div><div class="k-sub">' + state.conversations.length + ' total conversations</div></div>' +
+        '<div class="kpi"><div class="k-lbl">Contacts</div><div class="k-val" data-kpi="contacts">' + state.contacts.length + '</div><div class="k-sub">Synthetic directory</div></div>' +
+        '<div class="kpi"><div class="k-lbl">Knowledge Base Facts</div><div class="k-val" data-kpi="kb-facts">' + activeKb + '</div><div class="k-sub">' + state.kbFacts.length + ' total (' + activeKb + ' active)</div></div>' +
+        '<div class="kpi"><div class="k-lbl">Newsroom Releases</div><div class="k-val" data-kpi="newsroom">' + state.newsroom.length + '</div><div class="k-sub">Simulated archive</div></div>' +
+        '<div class="kpi"><div class="k-lbl">Active Flows</div><div class="k-val" data-kpi="active-flows">' + activeFlows + '</div><div class="k-sub">' + state.flows.length + ' total workflow items</div></div>' +
+      '</div>' +
+      '<div class="rails-strip">' +
+        '<div class="rail"><div class="r-top"><span>Phone (Sim)</span><span class="badge sim">Offline</span></div><div class="r-val">' + esc(state.phoneSim) + '</div><div class="r-note">Browser speech/text sim · No ElevenLabs</div></div>' +
+        '<div class="rail"><div class="r-top"><span>Email (Sim)</span><span class="badge sim">Offline</span></div><div class="r-val">' + esc(state.emailSim) + '</div><div class="r-note">Local state only · No emails sent</div></div>' +
+        '<div class="rail"><div class="r-top"><span>Wire (Sim)</span><span class="badge sim">Offline</span></div><div class="r-val">Simulated Newswire Feed</div><div class="r-note">No live newswire distribution</div></div>' +
+        '<div class="rail"><div class="r-top"><span>On-Site IR Agent (Sim)</span><span class="badge green">Locally Connected</span></div><div class="r-val">Reads this browser&#39;s Knowledge Base</div><div class="r-note">Scoped to ' + esc(activeIssuer.name) + ' only</div></div>' +
+      '</div>' +
+      '<div class="ni-strip">' +
+        '<strong>Explicitly Not Implemented Here:</strong>' +
+        '<span class="badge ni">Not Implemented: Live Telephony</span>' +
+        '<span class="badge ni">Not Implemented: Real Email Delivery</span>' +
+        '<span class="badge ni">Not Implemented: Live Newswire Filing</span>' +
+        '<span class="badge ni">Not Implemented: Multi-User Cloud Database</span>' +
+        '<span class="badge ni">Not Implemented: Production Billing / Stripe</span>' +
+      '</div>' +
+      '<div class="grid-asymm">' +
+        '<div class="card">' +
+          '<h2>Recent Workspace Activity</h2>' +
+          '<p class="subtxt">Updates immediately when you simulate an inquiry, run a simulated call, edit Knowledge Base facts, publish a simulated release, or advance a flow.</p>' +
+          '<div class="list">' +
+            state.activity.slice(0, 8).map(a =>
+              '<div class="item"><div class="item-head"><span class="item-title">' + esc(a.text) + '</span><span class="item-meta">' + esc(a.time) + '</span></div></div>'
+            ).join("") +
+          '</div>' +
+        '</div>' +
+        '<div class="card">' +
+          '<h2>Quick Interactive Paths</h2>' +
+          '<p class="subtxt">Test how every module in ' + esc(activeIssuer.name) + '&#39;s workspace connects locally in this browser:</p>' +
+          '<div class="list">' +
+            '<div class="item"><div class="item-head"><span class="item-title">1. Simulate Investor Inquiry or Inbound Call</span><button class="btn sm emerald" type="button" data-jump="conversations">Open Tab</button></div><div class="item-body">Generates a Knowledge Base grounded reply, adds a conversation/transcript, creates a contact, and updates Overview KPIs.</div></div>' +
+            '<div class="item"><div class="item-head"><span class="item-title">2. Teach the IR Agent a New Fact</span><button class="btn sm primary" type="button" data-jump="kb">Open Tab</button></div><div class="item-body">Add or edit a fact in Knowledge Base and immediately see the IR Agent cite it in new inquiries or calls.</div></div>' +
+            '<div class="item"><div class="item-head"><span class="item-title">3. Publish a Simulated Newsroom Release</span><button class="btn sm" type="button" data-jump="newsroom">Open Tab</button></div><div class="item-body">Adds a simulated release to Newsroom, increments Overview counts, and creates a tracked Draft &amp; Flow item.</div></div>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+  }
+
+  function renderConversations(){
+    const selected = state.conversations.find(c => c.id === state.selectedConvId) || state.conversations[0];
+    const speechSupported = typeof window !== "undefined" && "speechSynthesis" in window;
+
+    return '' +
+      '<div class="grid2" style="margin-bottom:16px">' +
+        '<div class="card">' +
+          '<h2>Simulate Investor Inquiry</h2>' +
+          '<p class="subtxt">Creates a conversation thread, updates Contacts, increments Overview KPIs, and answers from ' + esc(activeIssuer.name) + '&#39;s active Knowledge Base.</p>' +
+          '<div class="row-inline">' +
+            '<div class="field"><label for="inqName">Investor Name</label><input id="inqName" type="text" placeholder="e.g. Alex Rivera"></div>' +
+            '<div class="field"><label for="inqEmail">Synthetic Email</label><input id="inqEmail" type="email" placeholder="alex.rivera@example.com"></div>' +
+          '</div>' +
+          '<div class="field"><label for="inqChannel">Channel</label><select id="inqChannel"><option value="Web Agent">On-Site IR Agent (Sim)</option><option value="Email (Sim)">Email (Sim)</option><option value="Phone (Sim)">Phone (Sim)</option></select></div>' +
+          '<div class="field"><label for="inqQuestion">Investor Question</label><textarea id="inqQuestion" placeholder="Ask about cash position, drill program, clinical trials, or any custom Knowledge Base fact..."></textarea></div>' +
+          '<button id="submitInqBtn" class="btn primary" type="button">Submit Simulated Inquiry</button>' +
+          '<span style="margin-left:10px;font-size:11.5px;color:var(--muted)">Simulated - No Email Sent</span>' +
+        '</div>' +
+        '<div class="card">' +
+          '<h2>Simulate Inbound Call</h2>' +
+          '<p class="subtxt">Runs a local text transcript simulation with optional browser speech playback (no ElevenLabs, no live telephony).</p>' +
+          '<div class="row-inline">' +
+            '<div class="field"><label for="callName">Caller Name</label><input id="callName" type="text" placeholder="e.g. Samira Patel"></div>' +
+            '<div class="field"><label for="callFirm">Firm / Role</label><input id="callFirm" type="text" placeholder="e.g. Summit Equity (Sim)"></div>' +
+          '</div>' +
+          '<div class="field"><label for="callTopic">Caller Question / Topic</label><textarea id="callTopic" placeholder="e.g. What is your latest cash balance and upcoming milestone?"></textarea></div>' +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">' +
+            '<button id="runCallBtn" class="btn emerald" type="button">Run Simulated Inbound Call</button>' +
+            '<span class="badge ni">' + (speechSupported ? "Browser Speech Available (Optional)" : "Text Transcript Mode (Speech API Unavailable)") + '</span>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="grid-asymm" style="margin-bottom:16px">' +
+        '<div class="card">' +
+          '<h3>Conversations &amp; Call Log (' + state.conversations.length + ')</h3>' +
+          '<div class="list">' +
+            state.conversations.map(c =>
+              '<div class="item' + (selected && selected.id === c.id ? " selected" : "") + '" data-conv-id="' + esc(c.id) + '" style="cursor:pointer">' +
+                '<div class="item-head">' +
+                  '<span class="item-title">' + esc(c.contactName) + ' <span style="font-weight:400;color:var(--muted)">(' + esc(c.firm) + ')</span></span>' +
+                  '<span><span class="badge ' + (c.status === "Open" ? "sim" : "green") + '">' + esc(c.status) + '</span> <span class="badge">' + esc(c.channel) + '</span></span>' +
+                '</div>' +
+                '<div class="item-body">' + esc(c.question) + '</div>' +
+                '<div class="item-meta" style="margin-top:4px">' + esc(c.timestamp) + '</div>' +
+              '</div>'
+            ).join("") +
+          '</div>' +
+        '</div>' +
+        '<div class="card">' +
+          '<h3>Thread &amp; Transcript Detail</h3>' +
+          (selected ? (
+            '<div style="margin-bottom:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center">' +
+              '<span class="badge forest">' + esc(selected.contactName) + '</span>' +
+              '<span class="badge">' + esc(selected.channel) + '</span>' +
+              '<span class="badge ' + (selected.status === "Open" ? "sim" : "green") + '">' + esc(selected.status) + '</span>' +
+            '</div>' +
+            (selected.transcript ? (
+              '<div style="margin-bottom:10px">' +
+                selected.transcript.map(t =>
+                  '<div class="turn ' + (t.speaker.includes("Caller") ? "caller" : "agent") + '"><div class="spk">' + esc(t.speaker) + '</div><div>' + esc(t.text) + '</div></div>'
+                ).join("") +
+                '<button id="speakTranscriptBtn" class="btn sm" type="button">Play Spoken Transcript (Browser Speech)</button>' +
+              '</div>'
+            ) : (
+              '<div class="turn caller"><div class="spk">Investor (' + esc(selected.contactName) + ')</div><div>' + esc(selected.question) + '</div></div>' +
+              '<div class="turn agent" data-agent-reply="true"><div class="spk">' + esc(activeIssuer.name) + ' IR Agent</div><div>' + esc(selected.agentReply) + '</div></div>'
+            )) +
+            '<div class="field" style="margin-top:12px"><label for="draftReplyBox">Simulated Follow-up Draft (Local State Only - No Email Sent)</label><textarea id="draftReplyBox" placeholder="Write a simulated follow-up note or draft reply...">' + esc(selected.draftReply || "") + '</textarea></div>' +
+            '<div style="display:flex;flex-wrap:wrap;gap:8px">' +
+              '<button id="saveDraftBtn" class="btn sm" type="button">Save Draft Reply (Sim)</button>' +
+              '<button id="toggleResolveBtn" class="btn sm primary" type="button">' + (selected.status === "Open" ? "Mark Resolved" : "Reopen Inquiry") + '</button>' +
+            '</div>'
+          ) : '<p class="subtxt">Select a conversation to view details.</p>') +
+        '</div>' +
+      '</div>' +
+      '<div class="card">' +
+        '<h3>Synthetic Contacts Directory (' + state.contacts.length + ')</h3>' +
+        '<p class="subtxt">Separate browser-local state for ' + esc(activeIssuer.name) + ' in this browser only (UI separation only). New inquiries and simulated calls automatically create or update contacts here.</p>' +
+        '<div class="tbl-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Firm / Type</th><th>Last Channel</th><th>Inquiries</th><th>Updated</th></tr></thead><tbody>' +
+          state.contacts.map(ct =>
+            '<tr><td><strong>' + esc(ct.name) + '</strong></td><td>' + esc(ct.email) + '</td><td>' + esc(ct.firm) + '</td><td>' + esc(ct.lastChannel) + '</td><td>' + ct.inquiries + '</td><td>' + esc(ct.updatedAt) + '</td></tr>'
+          ).join("") +
+        '</tbody></table></div>' +
+      '</div>';
+  }
+
+  function renderKb(){
+    return '' +
+      '<div class="grid-asymm">' +
+        '<div class="card">' +
+          '<h2>IR Agent Knowledge Base (' + state.kbFacts.length + ')</h2>' +
+          '<p class="subtxt">Active facts immediately ground ' + esc(activeIssuer.name) + '&#39;s IR Agent in simulated inquiries and calls.</p>' +
+          '<div class="list">' +
+            state.kbFacts.map(f =>
+              '<div class="item" data-kb-id="' + esc(f.id) + '">' +
+                '<div class="item-head">' +
+                  '<span class="item-title">' + esc(f.title) + '</span>' +
+                  '<div style="display:flex;gap:6px;align-items:center">' +
+                    '<span class="badge">' + esc(f.category) + '</span>' +
+                    '<span class="badge ' + (f.status === "Active" ? "green" : "sim") + '">' + esc(f.status) + '</span>' +
+                    '<button class="btn sm" type="button" data-toggle-kb="' + esc(f.id) + '">' + (f.status === "Active" ? "Set Draft" : "Activate") + '</button>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="item-body">' + esc(f.body) + '</div>' +
+                '<div class="item-meta" style="margin-top:5px">Updated: ' + esc(f.updatedAt) + '</div>' +
+              '</div>'
+            ).join("") +
+          '</div>' +
+        '</div>' +
+        '<div class="card">' +
+          '<h2>Add New Knowledge Base Fact</h2>' +
+          '<p class="subtxt">Immediately updates Overview KPIs and changes what ' + esc(activeIssuer.name) + '&#39;s IR Agent answers.</p>' +
+          '<div class="field"><label for="kbCategory">Category</label><select id="kbCategory"><option value="Operations">Operations</option><option value="Financials">Financials</option><option value="Catalysts">Catalysts</option><option value="Governance">Governance</option><option value="FAQ">FAQ</option></select></div>' +
+          '<div class="field"><label for="kbTitle">Fact Title</label><input id="kbTitle" type="text" placeholder="e.g. Q4 Synthetic Drill Budget"></div>' +
+          '<div class="field"><label for="kbBody">Fact Statement</label><textarea id="kbBody" placeholder="e.g. Q4 synthetic drill program budget is $4.2M across 12 priority targets."></textarea></div>' +
+          '<button id="addKbBtn" class="btn primary" type="button">Add Active Fact</button>' +
+        '</div>' +
+      '</div>';
+  }
+
+  function renderSite(){
+    const slide = state.slides[state.slideIdx] || state.slides[0];
+    const pages = [
+      ["Home", "index.html", "Multi-page landing & locally updating synthetic KPI strip (Sim)"],
+      ["Company", "company.html", "Leadership, governance & story"],
+      ["Investors", "investors.html", "Share structure & disclosures"],
+      ["Newsroom", "newsroom.html", "Synced with " + state.newsroom.length + " simulated releases"],
+      ["Presentation", "deck.html", "Interactive print/PDF investor deck"],
+      ["Contact", "contact.html", "IR agent & offline contact disclosure"]
+    ];
+    return '' +
+      '<div class="grid-asymm">' +
+        '<div class="card">' +
+          '<h2>Interactive Presentation Preview (Synthetic)</h2>' +
+          '<p class="subtxt">Slide ' + (state.slideIdx + 1) + ' of ' + state.slides.length + ' · Scoped to ' + esc(activeIssuer.name) + '</p>' +
+          '<div class="slide-box">' +
+            '<div>' +
+              '<div class="slide-eyebrow">SLIDE ' + esc(slide.num) + ' | ' + esc(slide.label) + '</div>' +
+              '<div class="slide-title">' + esc(slide.title) + '</div>' +
+              '<ul class="slide-bullets">' + slide.bullets.map(b => '<li>' + esc(b) + '</li>').join("") + '</ul>' +
+            '</div>' +
+            '<div class="slide-foot"><span>' + esc(activeIssuer.name) + '</span><span>IR Department Workspace · Synthetic Data Only</span></div>' +
+          '</div>' +
+          '<div class="slide-nav">' +
+            '<button id="prevSlideBtn" class="btn sm" type="button">&larr; Previous Slide</button>' +
+            '<span style="font-size:12px;color:var(--muted)">Slide ' + (state.slideIdx + 1) + ' / ' + state.slides.length + '</span>' +
+            '<button id="nextSlideBtn" class="btn sm primary" type="button">Next Slide &rarr;</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="card">' +
+          '<h2>Simulated IR Site Inventory</h2>' +
+          '<p class="subtxt">Domain placeholder: <code>' + esc(state.domainSim) + '</code> (Offline Simulation)</p>' +
+          '<div class="tbl-wrap" style="margin-bottom:14px"><table><thead><tr><th>Page</th><th>Route</th><th>Status</th></tr></thead><tbody>' +
+            pages.map(p => '<tr><td><strong>' + esc(p[0]) + '</strong></td><td><code>' + esc(p[1]) + '</code><div class="item-meta">' + esc(p[2]) + '</div></td><td><span class="badge green">Sim Ready</span></td></tr>').join("") +
+          '</tbody></table></div>' +
+          '<h3>Request Simulated Site Update</h3>' +
+          '<div class="field"><label for="siteReqTxt">Update Description</label><input id="siteReqTxt" type="text" placeholder="e.g. Refresh executive bios and upload Q4 deck"></div>' +
+          '<button id="siteReqBtn" class="btn emerald" type="button">Queue Simulated Update Flow</button>' +
+        '</div>' +
+      '</div>';
+  }
+
+  function renderNewsroom(){
+    return '' +
+      '<div class="grid-asymm">' +
+        '<div class="card">' +
+          '<h2>Simulated Newsroom (' + state.newsroom.length + ')</h2>' +
+          '<p class="subtxt">All releases below are synthetic local entries. Zero live newswire or regulatory distribution occurs.</p>' +
+          '<div class="list">' +
+            state.newsroom.map(n =>
+              '<div class="item">' +
+                '<div class="item-head"><span class="item-title">' + esc(n.headline) + '</span><span><span class="badge">' + esc(n.category) + '</span> <span class="badge sim">Simulated Only</span></span></div>' +
+                '<div class="item-body">' + esc(n.summary) + '</div>' +
+                '<div class="item-meta" style="margin-top:5px">' + esc(n.date) + ' · ' + esc(n.distribution) + '</div>' +
+              '</div>'
+            ).join("") +
+          '</div>' +
+        '</div>' +
+        '<div class="card">' +
+          '<h2>Draft &amp; Publish Simulated Release</h2>' +
+          '<p class="subtxt">Adds to Newsroom, increments Overview KPIs, and creates a tracked Draft &amp; Flow activity.</p>' +
+          '<div class="field"><label for="nrHeadline">Release Headline</label><input id="nrHeadline" type="text" placeholder="e.g. Announces Synthetic Q4 Operational Milestone"></div>' +
+          '<div class="field"><label for="nrCategory">Category</label><select id="nrCategory"><option value="Operations">Operations</option><option value="Financials">Financials</option><option value="Commercial">Commercial</option><option value="Clinical">Clinical</option><option value="Governance">Governance</option></select></div>' +
+          '<div class="field"><label for="nrSummary">Summary</label><textarea id="nrSummary" placeholder="Short synthetic release summary..."></textarea></div>' +
+          '<button id="pubReleaseBtn" class="btn primary" type="button">Publish Simulated Release</button>' +
+          '<div class="item-meta" style="margin-top:8px">Explicit boundary: Simulated Only - Not Distributed to Any Live Newswire.</div>' +
+        '</div>' +
+      '</div>';
+  }
+
+  function renderFlows(){
+    const steps = [
+      ["01", "Prospect Agent", "Identifies issuer gaps and stages brief"],
+      ["02", "Draft Agent", "Builds Grade D preview draft"],
+      ["03", "Onboarding Agent", "Coordinates client inputs and KB facts"],
+      ["04", "Build Agent", "Implements multi-page IR site and deck"],
+      ["05", "Inspector Agent", "Runs desktop/mobile QA gate"]
+    ];
+    return '' +
+      '<div class="card" style="margin-bottom:16px">' +
+        '<h2>IR Dept 5-Agent Delivery Loop (Simulated Tracker)</h2>' +
+        '<p class="subtxt">Workflow model grounded in IR Dept operations. Status transitions below run locally in this workspace.</p>' +
+        '<div class="loop">' +
+          steps.map(s => '<div class="loop-step"><div class="st-n">Step ' + s[0] + '</div><div class="st-name">' + s[1] + '</div><div class="st-desc">' + s[2] + '</div></div>').join("") +
+        '</div>' +
+      '</div>' +
+      '<div class="card">' +
+        '<h2>Client Draft &amp; Flow Activities (' + state.flows.length + ')</h2>' +
+        '<p class="subtxt">Advance any flow locally (Queued -> In Progress -> Verified (Sim)) to see Overview Active Flows update live.</p>' +
+        '<div class="list">' +
+          state.flows.map(fl => {
+            const nextStatus = fl.status === "Queued" ? "In Progress" : (fl.status === "In Progress" ? "Verified (Sim)" : null);
+            const tone = fl.status === "Verified (Sim)" ? "green" : (fl.status === "In Progress" ? "sim" : "");
+            return '<div class="item">' +
+              '<div class="item-head">' +
+                '<span class="item-title">' + esc(fl.title) + '</span>' +
+                '<div style="display:flex;gap:6px;align-items:center">' +
+                  '<span class="badge">' + esc(fl.agent) + '</span>' +
+                  '<span class="badge">Risk: ' + esc(fl.risk) + '</span>' +
+                  '<span class="badge ' + tone + '">' + esc(fl.status) + '</span>' +
+                  (nextStatus ? '<button class="btn sm primary" type="button" data-advance-flow="' + esc(fl.id) + '">Advance to ' + esc(nextStatus) + '</button>' : '') +
+                '</div>' +
+              '</div>' +
+              '<div class="item-meta">Updated: ' + esc(fl.updatedAt) + '</div>' +
+            '</div>';
+          }).join("") +
+        '</div>' +
+      '</div>';
+  }
+
+  function wireTabHandlers(){
+    const panel = document.getElementById("tabPanel");
+
+    // Overview quick jumps
+    panel.querySelectorAll("[data-jump]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeTab = btn.dataset.jump;
+        renderAll();
+      });
+    });
+
+    // Submit simulated inquiry
+    const submitInq = document.getElementById("submitInqBtn");
+    if(submitInq){
+      submitInq.addEventListener("click", () => {
+        const name = (document.getElementById("inqName").value || "").trim();
+        const email = (document.getElementById("inqEmail").value || "").trim();
+        const channel = document.getElementById("inqChannel").value;
+        const question = (document.getElementById("inqQuestion").value || "").trim();
+        if(!name || !question){
+          showToast("Please enter an investor name and question.");
+          return;
+        }
+        const reply = generateAgentReply(activeIssuer, state, question, channel);
+        const conv = {
+          id: "conv-" + Date.now(),
+          contactName: name,
+          contactEmail: email || (name.toLowerCase().replace(/[^a-z0-9]+/g, ".") + "@example.com"),
+          firm: "Simulated Inquiry",
+          channel,
+          status: "Open",
+          timestamp: nowLabel(),
+          question,
+          agentReply: reply,
+          draftReply: "",
+          transcript: null
+        };
+        state.conversations.unshift(conv);
+        state.selectedConvId = conv.id;
+        upsertContact(state, name, email, "Simulated Inquiry", channel);
+        state.activity.unshift({ id: "act-" + Date.now(), text: "Simulated " + channel + " inquiry from " + name + " answered via Knowledge Base", time: nowLabel() });
+        saveState(state);
+        renderAll();
+        showToast("Simulated inquiry created and answered by the IR Agent.");
+      });
+    }
+
+    // Run simulated inbound call
+    const runCall = document.getElementById("runCallBtn");
+    if(runCall){
+      runCall.addEventListener("click", () => {
+        const name = (document.getElementById("callName").value || "").trim() || "Jordan Lee (Sim Caller)";
+        const firm = (document.getElementById("callFirm").value || "").trim() || "Synthetic Institutional Caller";
+        const topic = (document.getElementById("callTopic").value || "").trim() || "Requesting summary of latest operational update and cash runway.";
+        const agentAns = generateAgentReply(activeIssuer, state, topic, "Simulated Inbound Call");
+        const conv = {
+          id: "call-" + Date.now(),
+          contactName: name,
+          contactEmail: name.toLowerCase().replace(/[^a-z0-9]+/g, ".") + "@example.com",
+          firm,
+          channel: "Phone (Sim)",
+          status: "Open",
+          timestamp: nowLabel(),
+          question: topic,
+          agentReply: agentAns,
+          draftReply: "",
+          transcript: [
+            { speaker: "Caller (" + name + ")", text: topic },
+            { speaker: activeIssuer.name + " IR Agent", text: agentAns }
+          ]
+        };
+        state.conversations.unshift(conv);
+        state.selectedConvId = conv.id;
+        upsertContact(state, name, conv.contactEmail, firm, "Phone (Sim)");
+        state.activity.unshift({ id: "act-" + Date.now(), text: "Simulated inbound call logged from " + name + " (" + firm + ")", time: nowLabel() });
+        saveState(state);
+        renderAll();
+        showToast("Simulated inbound call transcript logged.");
+      });
+    }
+
+    // Conversation selection
+    panel.querySelectorAll("[data-conv-id]").forEach(el => {
+      el.addEventListener("click", () => {
+        state.selectedConvId = el.dataset.convId;
+        saveState(state);
+        renderAll();
+      });
+    });
+
+    // Optional browser speech playback
+    const speakBtn = document.getElementById("speakTranscriptBtn");
+    if(speakBtn){
+      speakBtn.addEventListener("click", () => {
+        const selected = state.conversations.find(c => c.id === state.selectedConvId);
+        if(!selected || !selected.transcript) return;
+        if(typeof window !== "undefined" && "speechSynthesis" in window){
+          try {
+            window.speechSynthesis.cancel();
+            const spoken = selected.transcript.map(t => t.speaker + " says: " + t.text).join(" ");
+            const u = new SpeechSynthesisUtterance(spoken);
+            window.speechSynthesis.speak(u);
+            showToast("Playing transcript via browser speech synthesis (local only).");
+          } catch(e){
+            showToast("Browser speech unavailable; text transcript shown above.");
+          }
+        } else {
+          showToast("Browser speech API not available in this browser; text transcript shown above.");
+        }
+      });
+    }
+
+    // Save draft reply & toggle resolve
+    const saveDraft = document.getElementById("saveDraftBtn");
+    if(saveDraft){
+      saveDraft.addEventListener("click", () => {
+        const selected = state.conversations.find(c => c.id === state.selectedConvId);
+        if(!selected) return;
+        selected.draftReply = document.getElementById("draftReplyBox").value;
+        saveState(state);
+        showToast("Simulated draft saved locally (no email sent).");
+      });
+    }
+    const toggleResolve = document.getElementById("toggleResolveBtn");
+    if(toggleResolve){
+      toggleResolve.addEventListener("click", () => {
+        const selected = state.conversations.find(c => c.id === state.selectedConvId);
+        if(!selected) return;
+        selected.status = selected.status === "Open" ? "Resolved" : "Open";
+        state.activity.unshift({ id: "act-" + Date.now(), text: "Conversation with " + selected.contactName + " marked " + selected.status, time: nowLabel() });
+        saveState(state);
+        renderAll();
+      });
+    }
+
+    // Knowledge Base add & toggle
+    const addKb = document.getElementById("addKbBtn");
+    if(addKb){
+      addKb.addEventListener("click", () => {
+        const category = document.getElementById("kbCategory").value;
+        const title = (document.getElementById("kbTitle").value || "").trim();
+        const body = (document.getElementById("kbBody").value || "").trim();
+        if(!title || !body){
+          showToast("Enter both a fact title and statement.");
+          return;
+        }
+        state.kbFacts.unshift({
+          id: "kb-custom-" + Date.now(),
+          category,
+          title,
+          body,
+          status: "Active",
+          updatedAt: nowLabel()
+        });
+        state.activity.unshift({ id: "act-" + Date.now(), text: "Added Knowledge Base fact: " + title, time: nowLabel() });
+        saveState(state);
+        renderAll();
+        showToast("Knowledge Base fact added. IR Agent updated.");
+      });
+    }
+    panel.querySelectorAll("[data-toggle-kb]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const fact = state.kbFacts.find(f => f.id === btn.dataset.toggleKb);
+        if(!fact) return;
+        fact.status = fact.status === "Active" ? "Draft" : "Active";
+        fact.updatedAt = nowLabel();
+        saveState(state);
+        renderAll();
+      });
+    });
+
+    // Slide viewer & site update request
+    const prevS = document.getElementById("prevSlideBtn");
+    const nextS = document.getElementById("nextSlideBtn");
+    if(prevS) prevS.addEventListener("click", () => { state.slideIdx = (state.slideIdx - 1 + state.slides.length) % state.slides.length; saveState(state); renderAll(); });
+    if(nextS) nextS.addEventListener("click", () => { state.slideIdx = (state.slideIdx + 1) % state.slides.length; saveState(state); renderAll(); });
+    const siteReq = document.getElementById("siteReqBtn");
+    if(siteReq){
+      siteReq.addEventListener("click", () => {
+        const txt = (document.getElementById("siteReqTxt").value || "").trim();
+        if(!txt){ showToast("Enter an update description."); return; }
+        state.flows.unshift({ id: "fl-" + Date.now(), title: "Site Update (Sim): " + txt, agent: "Build Agent", risk: "Low", status: "Queued", updatedAt: nowLabel() });
+        state.activity.unshift({ id: "act-" + Date.now(), text: "Queued simulated site update: " + txt, time: nowLabel() });
+        saveState(state);
+        renderAll();
+        showToast("Simulated site update queued in Draft & Flow Activities.");
+      });
+    }
+
+    // Newsroom publish simulated release
+    const pubBtn = document.getElementById("pubReleaseBtn");
+    if(pubBtn){
+      pubBtn.addEventListener("click", () => {
+        const headline = (document.getElementById("nrHeadline").value || "").trim();
+        const category = document.getElementById("nrCategory").value;
+        const summary = (document.getElementById("nrSummary").value || "").trim();
+        if(!headline || !summary){ showToast("Enter a headline and summary."); return; }
+        const fullHead = headline.toLowerCase().includes(activeIssuer.name.toLowerCase()) ? headline : (activeIssuer.name + " " + headline);
+        state.newsroom.unshift({
+          id: "nr-" + Date.now(),
+          headline: fullHead,
+          category,
+          date: new Date().toISOString().slice(0, 10),
+          summary,
+          distribution: "Simulated Only - Not Distributed to Any Live Newswire"
+        });
+        state.flows.unshift({
+          id: "fl-" + Date.now(),
+          title: "Newsroom Release Sync (Sim): " + fullHead,
+          agent: "Build Agent",
+          risk: "Medium",
+          status: "Queued",
+          updatedAt: nowLabel()
+        });
+        state.activity.unshift({ id: "act-" + Date.now(), text: "Published simulated release: " + fullHead, time: nowLabel() });
+        saveState(state);
+        renderAll();
+        showToast("Simulated release published locally and linked to Flows.");
+      });
+    }
+
+    // Advance flow
+    panel.querySelectorAll("[data-advance-flow]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const fl = state.flows.find(f => f.id === btn.dataset.advanceFlow);
+        if(!fl) return;
+        fl.status = fl.status === "Queued" ? "In Progress" : "Verified (Sim)";
+        fl.updatedAt = nowLabel();
+        state.activity.unshift({ id: "act-" + Date.now(), text: "Flow '" + fl.title + "' moved to " + fl.status, time: nowLabel() });
+        saveState(state);
+        renderAll();
+      });
+    });
+  }
+
+  function renderAll(){
+    if(fallbackMode || !activeIssuer){ renderSlugFallback(); return; }
+    renderQuickBar();
+    renderHeader();
+    const panel = document.getElementById("tabPanel");
+    if(activeTab === "overview") panel.innerHTML = renderOverview();
+    else if(activeTab === "conversations") panel.innerHTML = renderConversations();
+    else if(activeTab === "kb") panel.innerHTML = renderKb();
+    else if(activeTab === "site") panel.innerHTML = renderSite();
+    else if(activeTab === "newsroom") panel.innerHTML = renderNewsroom();
+    else if(activeTab === "flows") panel.innerHTML = renderFlows();
+    wireTabHandlers();
+  }
+
+  // Tab navigation
+  document.querySelectorAll(".tab").forEach(btn => {
+    btn.addEventListener("click", () => {
+      activeTab = btn.dataset.tab;
+      renderAll();
+    });
+  });
+
+  // Reset only THIS client's workspace
+  document.getElementById("resetBtn").addEventListener("click", () => {
+    if(!activeIssuer || !state) return;
+    try { localStorage.removeItem(storageKey(activeIssuer.slug)); } catch(e){}
+    state = buildInitialState(activeIssuer);
+    saveState(state);
+    renderAll();
+    showToast("Reset workspace for " + activeIssuer.name + " only.");
+  });
+
+  // Search across all 1,010 clients
+  const searchInput = document.getElementById("clientSearch");
+  const searchBox = document.getElementById("searchResults");
+  function updateSearch(){
+    const q = searchInput.value.trim().toLowerCase();
+    if(!q){ searchBox.classList.remove("open"); return; }
+    const hits = ROSTER.filter(r =>
+      r.name.toLowerCase().includes(q) ||
+      r.slug.toLowerCase().includes(q) ||
+      r.ticker.toLowerCase().includes(q) ||
+      r.sector.toLowerCase().includes(q) ||
+      String(r.n) === q.replace(/^#/, "")
+    ).slice(0, 18);
+    if(hits.length === 0){
+      searchBox.innerHTML = '<div class="sr-item"><span class="mt">No matching showcase client found.</span></div>';
+    } else {
+      searchBox.innerHTML = hits.map(r =>
+        '<div class="sr-item" role="option" data-pick="' + esc(r.slug) + '">' +
+          '<div><div class="nm">' + esc(r.name) + '</div><div class="mt">' + esc(r.slug) + ' · ' + esc(r.sector) + '</div></div>' +
+          '<span class="badge ' + (r.kind === "preview" ? "sim" : "green") + '">' + (r.kind === "preview" ? "Preview" : "#" + String(r.n).padStart(4, "0")) + '</span>' +
+        '</div>'
+      ).join("");
+      searchBox.querySelectorAll("[data-pick]").forEach(item => {
+        item.addEventListener("click", () => {
+          searchInput.value = "";
+          searchBox.classList.remove("open");
+          switchClient(item.dataset.pick);
+        });
+      });
+    }
+    searchBox.classList.add("open");
+  }
+  searchInput.addEventListener("input", updateSearch);
+  searchInput.addEventListener("focus", updateSearch);
+  document.addEventListener("click", e => {
+    if(!searchBox.contains(e.target) && e.target !== searchInput){
+      searchBox.classList.remove("open");
+    }
+  });
+
+  renderAll();
+})();
+</script>
+</body>
+</html>
