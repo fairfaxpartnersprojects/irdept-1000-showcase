@@ -526,6 +526,37 @@ a{color:inherit}
 .upd-diff .del{color:#9b1c1c;background:#fdecec;display:block}
 .upd-diff .hunk{color:#62626b;font-weight:600;display:block}
 .upd-actions{display:flex;gap:10px;flex-wrap:wrap}
+/* === Tab 5 drawer v2: visual + human-readable Before vs After === */
+.upd-drawer{width:min(980px,97vw)}
+.upd-ba-shots{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.upd-ba-fig{margin:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--paper2)}
+.upd-ba-fig figcaption{display:flex;justify-content:space-between;align-items:center;padding:7px 10px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:var(--card);border-bottom:1px solid var(--line)}
+.upd-ba-fig.after figcaption{color:var(--forest);background:var(--mint)}
+.upd-ba-fig button{display:block;width:100%;padding:0;border:0;background:transparent;cursor:zoom-in}
+.upd-ba-fig img{display:block;width:100%;height:auto}
+.upd-ba-hint{font-size:11.5px;color:var(--muted);margin:8px 0 0}
+.upd-ba-sec{font-size:12.5px;font-weight:600;color:var(--forest);margin:0 0 10px}
+.upd-ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.upd-ba-col{border:1px solid var(--line);border-radius:10px;background:var(--paper2);overflow:hidden;min-width:0}
+.upd-ba-col .lbl{padding:7px 12px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:var(--card);border-bottom:1px solid var(--line)}
+.upd-ba-col.after .lbl{color:var(--forest);background:var(--mint)}
+.upd-ba-col pre{margin:0;padding:10px 12px;font-family:'Switzer',system-ui,-apple-system,sans-serif;font-size:12.5px;line-height:1.55;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
+.upd-ba-col.after pre .hl{background:var(--mint2);color:var(--forest);font-weight:600;border-radius:4px;padding:0 3px}
+.upd-ba-high{margin:12px 0 0;padding:0 0 0 18px;font-size:12.5px;line-height:1.6;color:var(--ink)}
+.upd-ba-high li{margin:2px 0}
+.upd-tech{border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.upd-tech summary{cursor:pointer;padding:12px 16px;font-size:12.5px;font-weight:600;color:var(--forest);list-style:none}
+.upd-tech summary::-webkit-details-marker{display:none}
+.upd-tech summary::before{content:"+ ";font-weight:700}
+.upd-tech[open] summary::before{content:"- "}
+.upd-tech .upd-diff{margin:0 16px 16px;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;overflow-x:hidden}
+.upd-lightbox{position:fixed;inset:0;z-index:400;background:rgba(10,52,41,.82);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px}
+.upd-lightbox[hidden]{display:none}
+.upd-lightbox img{max-width:96vw;max-height:86vh;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.35);background:#fff}
+.upd-lightbox .cap{color:#fff;font-size:13px;font-weight:600}
+.upd-lightbox .upd-drawer-close{position:absolute;top:18px;right:18px}
+@media(max-width:760px){.upd-ba-shots,.upd-ba-grid{grid-template-columns:1fr}}
+
 
 
 </style>
@@ -891,7 +922,7 @@ main.wrap{max-width:1360px;margin:0 auto;padding:22px 24px 72px}
 
 </head>
 <body>
-<div class="sim-top-ribbon" role="note" aria-label="Synthetic showcase scope notice"><div><span class="badge">Synthetic Showcase</span>Fictional showcase for review only. Not live client delivery and not connected to live issuer telephony, email, or newswire systems.</div><div><strong>Synthetic Showcase &#183; Dec 19, 2026</strong></div></div>
+<div class="sim-top-ribbon" role="note" aria-label="Simulated Scale scope notice"><div><span class="badge">Simulated Scale</span>Fictional showcase for review only. Not live client delivery and not connected to live issuer telephony, email, or newswire systems.</div><div><strong>Simulated Scale &#183; Dec 19, 2026</strong></div></div>
 <header class="top">
   <div class="l">
     <a href="https://irdept.app" target="_blank" rel="noopener"><img class="lock" src="previews/assets/irdept-lockup-dark.svg" alt="IR Dept" /></a>
@@ -1558,7 +1589,7 @@ function apply(){
   render();
 }
 
-const CONN=[['site','Site','Simulation Site in Synthetic Showcase'],['phone','Phone (Sim)','Simulated Phone Rail (Offline Mock)'],['email','Email (Sim)','Simulated Email Rail (Offline Mock)'],['wire','Wire (Sim)','Simulated Newswire Rail (Offline Mock)'],['agent','IR Agent','On-Site IR Agent (Page Scope)'],['irdept','Portal (Sim)','Simulated Portal Rail (Offline Mock)']];
+const CONN=[['site','Site','Simulation Site in Simulated Scale'],['phone','Phone (Sim)','Simulated Phone Rail (Offline Mock)'],['email','Email (Sim)','Simulated Email Rail (Offline Mock)'],['wire','Wire (Sim)','Simulated Newswire Rail (Offline Mock)'],['agent','IR Agent','On-Site IR Agent (Page Scope)'],['irdept','Portal (Sim)','Simulated Portal Rail (Offline Mock)']];
 function conn(r){
   if(r.kind==='preview'||!r.checks){ const o={}; CONN.forEach(c=>o[c[0]]='g'); return o; }
   const c=r.checks, q=r.qa||{};
@@ -3401,6 +3432,41 @@ span.r5nw,span.r5nwh{color:inherit}
     const val = status === "pass" ? "PASS" : (status === "fail" ? "FAIL" : "PENDING");
     return '<span class="upd-qa-badge ' + cls + '">' + esc(label) + ': ' + val + '</span>';
   }
+
+  function renderShots(t){
+    const s = t.screenshots;
+    if (!s || !s.before || !s.after) return "";
+    const fig = (kind, src) => '<figure class="upd-ba-fig ' + kind + '"><figcaption><span>' + (kind === "before" ? "Before" : "After") + '</span><span>' + esc(t.id) + '</span></figcaption>' +
+      '<button type="button" data-upd-zoom="' + esc(src) + '" data-upd-cap="' + esc(t.id + " " + (kind === "before" ? "Before" : "After") + ": " + t.issuer_name) + '" aria-label="Enlarge ' + kind + ' screenshot for ' + esc(t.id) + '">' +
+      '<img src="' + esc(src) + '" alt="' + esc(t.id + " " + kind + " screenshot of " + t.target_rel_path) + '" loading="eager" /></button></figure>';
+    return '<div class="upd-card" id="updShotsCard"><h4>Visual Before &amp; After (Playwright Desktop 1280 x 800)</h4><div class="upd-ba-shots">' + fig("before", s.before) + fig("after", s.after) + '</div><p class="upd-ba-hint">Both captures are scrolled to the changed section. The green outline marks the updated content. Click either image to enlarge.</p></div>';
+  }
+  function renderBeforeAfter(t){
+    const ba = t.before_after;
+    if (!ba) return '<div class="upd-card" id="updBeforeAfterCard"><h4>Before vs. After</h4><p style="margin:0;font-size:13px;color:var(--muted)">Queued for execution. The readable Before vs. After comparison appears here once the ticket runs.</p></div>';
+    const afterHtml = String(ba.after_text || "").split("\n").map(line => {
+      const e = esc(line);
+      return /\[(NEW|UPDATED)\]/.test(line) ? '<span class="hl">' + e + '</span>' : e;
+    }).join("\n");
+    const hi = (ba.highlights || []).map(x => '<li>' + esc(x) + '</li>').join("");
+    return '<div class="upd-card" id="updBeforeAfterCard"><h4>Before vs. After (Visible Page Copy)</h4>' +
+      '<p class="upd-ba-sec">Section: ' + esc(ba.section_label) + '</p>' +
+      '<div class="upd-ba-grid">' +
+        '<div class="upd-ba-col before"><div class="lbl">Before</div><pre>' + esc(ba.before_text) + '</pre></div>' +
+        '<div class="upd-ba-col after"><div class="lbl">After</div><pre>' + afterHtml + '</pre></div>' +
+      '</div>' + (hi ? '<ul class="upd-ba-high">' + hi + '</ul>' : '') + '</div>';
+  }
+  function openLightbox(src, cap){
+    const lb = document.getElementById("updLightbox");
+    document.getElementById("updLightboxImg").src = src;
+    document.getElementById("updLightboxImg").alt = cap || "";
+    document.getElementById("updLightboxCap").textContent = cap || "";
+    lb.hidden = false;
+  }
+  function closeLightbox(){
+    const lb = document.getElementById("updLightbox");
+    if (lb) lb.hidden = true;
+  }
   function renderDiff(diffText){
     if (!diffText) return '<div class="upd-diff empty">No file mutations yet (ticket is queued in pre-run state). Once executed, the exact before/after unified diff appears here.</div>';
     const lines = diffText.split("\n").map(line => {
@@ -3521,8 +3587,10 @@ span.r5nw,span.r5nwh{color:inherit}
         qaBadge("Playwright Desktop + Mobile", qa.playwright_desktop_mobile) +
         qaBadge("Brand & Copy Linter", qa.brand_copy_linter) +
       '</div>' + (t.error_reason ? '<p style="margin:10px 0 0;color:#9b1c1c;font-size:12.5px"><strong>Failure / Quarantine Reason:</strong> ' + esc(t.error_reason) + '</p>' : '') + '</div>' +
+      renderShots(t) +
+      renderBeforeAfter(t) +
       '<div class="upd-card"><h4>Plain-English Change Summary</h4><p style="margin:0;font-size:13px;color:var(--ink)">' + esc(t.summary_of_change || "Queued for execution. No edits applied yet.") + '</p></div>' +
-      '<div class="upd-card"><h4>Exact Before / After Unified Diff</h4>' + renderDiff(t.unified_diff) + '</div>';
+      '<details class="upd-tech" id="updTechDiff"><summary>Show technical HTML diff</summary>' + renderDiff(t.unified_diff) + '</details>';
     document.getElementById("updDrawerBackdrop").hidden = false;
   }
 
@@ -3566,9 +3634,26 @@ span.r5nw,span.r5nwh{color:inherit}
   });
   document.getElementById("updDrawerClose")?.addEventListener("click", closeDrawer);
   document.getElementById("updDrawerBackdrop")?.addEventListener("click", (e) => { if (e.target === e.currentTarget) closeDrawer(); });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeDrawer(); });
+  document.getElementById("updDrawerBody")?.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-upd-zoom]");
+    if (btn) openLightbox(btn.getAttribute("data-upd-zoom"), btn.getAttribute("data-upd-cap"));
+  });
+  document.getElementById("updLightboxClose")?.addEventListener("click", closeLightbox);
+  document.getElementById("updLightbox")?.addEventListener("click", (e) => { if (e.target === e.currentTarget) closeLightbox(); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    const lb = document.getElementById("updLightbox");
+    if (lb && !lb.hidden) { closeLightbox(); return; }
+    closeDrawer();
+  });
   window.__updateLedgerReady = fetchLedger().then(() => { startPolling(); return true; });
 })();
 </script>
+
+<div id="updLightbox" class="upd-lightbox" hidden role="dialog" aria-modal="true" aria-label="Enlarged before or after screenshot">
+  <button id="updLightboxClose" type="button" class="upd-drawer-close">Close</button>
+  <img id="updLightboxImg" src="" alt="" />
+  <div class="cap" id="updLightboxCap"></div>
+</div>
 </body>
 </html>

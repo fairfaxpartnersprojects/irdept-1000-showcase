@@ -50,7 +50,24 @@
         "brand_copy_linter": "pass"
       },
       "error_reason": null,
-      "executed_at": "2026-12-21T16:07:33.053Z"
+      "executed_at": "2026-12-21T16:07:33.053Z",
+      "before_after": {
+        "section_label": "Newsroom Archive (boreal-metals-0001/news.html)",
+        "before_text": "Newsroom listed 3 press releases, newest first:\n1. 2026-12-14 | Newsfile: Boreal Metals Corp. Announces Q4 Operational Milestone and 2027 Strategic Roadmap. Boreal Metals Corp. reports corporate and operational milestones across North Ridge Gold-Copper Trend and key strategic priorities.\n2. 2026-11-28 | Newsfile: Boreal Metals Corp. Reports Third Quarter Financial Results and Strong Liquidity Position. Boreal Metals Corp. reports corporate and operational milestones across North Ridge Gold-Copper Trend and key strategic priorities.\n3. 2026-10-19 | Newsfile: Boreal Metals Corp. Appoints Independent Board Advisor to Support Institutional Growth. Boreal Metals Corp. reports corporate and operational milestones across North Ridge Gold-Copper Trend and key strategic priorities.",
+        "after_text": "Newsroom lists 4 press releases, newest first:\n1. 2026-12-16 | Newsfile: Boreal Metals Corp. Announces Q4 2026 Resource Expansion Program Update and 2027 Outlook. Boreal Metals Corp. (TSXV: OORB) reports completed Q4 2026 deliverables for its resource expansion program initiative and outlines 2027 institutional milestones. [NEW]\n2. 2026-12-14 | Newsfile: Boreal Metals Corp. Announces Q4 Operational Milestone and 2027 Strategic Roadmap. Boreal Metals Corp. reports corporate and operational milestones across North Ridge Gold-Copper Trend and key strategic priorities.\n3. 2026-11-28 | Newsfile: Boreal Metals Corp. Reports Third Quarter Financial Results and Strong Liquidity Position. Boreal Metals Corp. reports corporate and operational milestones across North Ridge Gold-Copper Trend and key strategic priorities.\n4. 2026-10-19 | Newsfile: Boreal Metals Corp. Appoints Independent Board Advisor to Support Institutional Growth. Boreal Metals Corp. reports corporate and operational milestones across North Ridge Gold-Copper Trend and key strategic priorities.",
+        "highlights": [
+          "Added new release at the top of the archive: \"Boreal Metals Corp. Announces Q4 2026 Resource Expansion Program Update and 2027 Outlook\"",
+          "Release date and newswire shown: 2026-12-16 | Newsfile",
+          "Previous top release \"Boreal Metals Corp. Announces Q4 Operational Milestone and 2027 Strategic Roadmap\" moved down to position 2"
+        ]
+      },
+      "screenshots": {
+        "before": "switchboard/canary_shots/UPD-0001-before.jpg",
+        "after": "switchboard/canary_shots/UPD-0001-after.jpg",
+        "viewport": "1280x800",
+        "format": "jpeg q85",
+        "captured_from": "pre-edit snapshot served via temporary route (before) and updated page on disk (after)"
+      }
     },
     {
       "id": "UPD-0002",
@@ -79,7 +96,23 @@
         "brand_copy_linter": "pass"
       },
       "error_reason": null,
-      "executed_at": "2026-12-21T16:07:34.453Z"
+      "executed_at": "2026-12-21T16:07:34.453Z",
+      "before_after": {
+        "section_label": "Investors: Share Structure and Investor Documents Table (aether-systems-0201/investors.html)",
+        "before_text": "Exchange & Ticker: TSX: SETT\nShares Outstanding: 16.1 million basic\nMarket Capitalization: C$134.2 million\n52-Week Trading Range: C$4.55 to C$11.25\nPrimary Newswire: Fallback/Other\nHeadquarters: Vancouver, British Columbia\nFinancial Statements: Quarterly interim financial statements, annual report, and MD&A filings\nInvestor Presentation: Interactive 8-slide Corporate Presentation",
+        "after_text": "Exchange & Ticker: TSX: SETT\nShares Outstanding: 16.1 million basic\nMarket Capitalization: C$134.2 million\n52-Week Trading Range: C$4.55 to C$11.25\nPrimary Newswire: Fallback/Other\nHeadquarters: Vancouver, British Columbia\nFinancial Statements: Quarterly interim financial statements, annual report, and MD&A filings\nInvestor Presentation: Interactive 8-slide Corporate Presentation (Q4 2026 Rev. 4) (Updated 2026-12-17) [UPDATED]",
+        "highlights": [
+          "Investor Presentation link label changed from \"Interactive 8-slide Corporate Presentation\" to \"Interactive 8-slide Corporate Presentation (Q4 2026 Rev. 4) (Updated 2026-12-17)\"",
+          "Deck link still opens the interactive presentation (deck.html)"
+        ]
+      },
+      "screenshots": {
+        "before": "switchboard/canary_shots/UPD-0002-before.jpg",
+        "after": "switchboard/canary_shots/UPD-0002-after.jpg",
+        "viewport": "1280x800",
+        "format": "jpeg q85",
+        "captured_from": "pre-edit snapshot served via temporary route (before) and updated page on disk (after)"
+      }
     },
     {
       "id": "UPD-0003",
@@ -108,7 +141,24 @@
         "brand_copy_linter": "pass"
       },
       "error_reason": null,
-      "executed_at": "2026-12-21T16:07:35.894Z"
+      "executed_at": "2026-12-21T16:07:35.894Z",
+      "before_after": {
+        "section_label": "Leadership: Executive and Board Cards (alba-therapeutics-0401/leadership.html)",
+        "before_text": "Leadership page showed 3 leadership cards:\n1. Priya Whitaker, Chief Executive Officer\n2. Hannah Nakamura, Chief Financial Officer\n3. Julian Haddad, VP Investor Relations & Corporate Development\nLast section on the page: \"Priya Whitaker\"",
+        "after_text": "Leadership page showed 3 leadership cards:\n1. Priya Whitaker, Chief Executive Officer\n2. Hannah Nakamura, Chief Financial Officer\n3. Julian Haddad, VP Investor Relations & Corporate Development\nLeadership page still shows the same 3 leadership cards, followed by a new governance section:\n  Corporate Governance Committee\n  Governance Update (2026-12-18): Board and executive bios refreshed to reflect Corporate Governance Committee oversight and 2027 shareholder reporting mandates for Alba Therapeutics Ltd.",
+        "highlights": [
+          "Added governance section: \"Corporate Governance Committee\"",
+          "Section label: Governance Refresh | 2026-12-18",
+          "Footer lockup and on-site IR agent unchanged"
+        ]
+      },
+      "screenshots": {
+        "before": "switchboard/canary_shots/UPD-0003-before.jpg",
+        "after": "switchboard/canary_shots/UPD-0003-after.jpg",
+        "viewport": "1280x800",
+        "format": "jpeg q85",
+        "captured_from": "pre-edit snapshot served via temporary route (before) and updated page on disk (after)"
+      }
     },
     {
       "id": "UPD-0004",
@@ -137,7 +187,23 @@
         "brand_copy_linter": "pass"
       },
       "error_reason": null,
-      "executed_at": "2026-12-21T16:07:37.336Z"
+      "executed_at": "2026-12-21T16:07:37.336Z",
+      "before_after": {
+        "section_label": "Investors: Share Structure and Financial Reporting Table (aero-energy-0601/investors.html)",
+        "before_text": "Exchange & Ticker: AIM: EERD\nShares Outstanding: 13.3 million basic\nMarket Capitalization: C$87.4 million\n52-Week Trading Range: C$4.26 to C$7.78\nPrimary Newswire: Fallback/Other\nHeadquarters: Vancouver, British Columbia\nFinancial Statements: Quarterly interim financial statements, annual report, and MD&A filings\nInvestor Presentation: Interactive 8-slide Corporate Presentation",
+        "after_text": "Exchange & Ticker: AIM: EERD\nShares Outstanding: 13.3 million basic\nMarket Capitalization: C$87.4 million\n52-Week Trading Range: C$4.26 to C$7.78\nPrimary Newswire: Fallback/Other\nHeadquarters: Vancouver, British Columbia\nFinancial Statements: Quarterly interim financial statements, annual report, and MD&A filings\nInvestor Presentation: Interactive 8-slide Corporate Presentation\nCapital Structure Verification: Verified 2026-12-19 (AIM: EERD): Basic share count, reporting calendar, and capital structure snapshot confirmed current for Q4 2026 institutional disclosure. [NEW]",
+        "highlights": [
+          "Added row \"Capital Structure Verification\": Verified 2026-12-19 (AIM: EERD): Basic share count, reporting calendar, and capital structure snapshot confirmed current for Q4 2026 institutional disclosure.",
+          "All 8 existing share structure rows kept unchanged"
+        ]
+      },
+      "screenshots": {
+        "before": "switchboard/canary_shots/UPD-0004-before.jpg",
+        "after": "switchboard/canary_shots/UPD-0004-after.jpg",
+        "viewport": "1280x800",
+        "format": "jpeg q85",
+        "captured_from": "pre-edit snapshot served via temporary route (before) and updated page on disk (after)"
+      }
     },
     {
       "id": "UPD-0005",
@@ -166,7 +232,24 @@
         "brand_copy_linter": "pass"
       },
       "error_reason": null,
-      "executed_at": "2026-12-21T16:07:38.942Z"
+      "executed_at": "2026-12-21T16:07:38.942Z",
+      "before_after": {
+        "section_label": "Company: Project and Operations Sections (anchor-industrials-0801/company.html)",
+        "before_text": "Last section on the company before the edit: \"Balance Sheet, Credit and Oversight\"\nBalance Sheet, Credit and Oversight\nCapital allocation, leasing credit standards and customer concentration are reviewed regularly by management and the board.\nBalance Sheet\nA conservative leverage profile and ample undrawn credit capacity support equipment investment and selective acquisitions.\nCredit & Counterparty Risk\nLeasing customers are assessed through credit review, and contract terms are structured to manage residual value and payment risk.\nNo Q4 2026 technical update was present.",
+        "after_text": "Previous last section \"Balance Sheet, Credit and Oversight\" kept unchanged, followed by a new section:\n  Q4 2026 Technical Update: Precision Assembly Line Upgrade\n  Recent Q4 2026 work across Precision Assembly Line Upgrade confirmed schedule discipline and capital efficiency for Anchor Industrials Corp. (OTCQB: CNCV), with next-stage results scheduled for Q1 2027.",
+        "highlights": [
+          "Added project copy update: \"Q4 2026 Technical Update: Precision Assembly Line Upgrade\"",
+          "Section label: Operational Update | 2026-12-20",
+          "Footer lockup and on-site IR agent unchanged"
+        ]
+      },
+      "screenshots": {
+        "before": "switchboard/canary_shots/UPD-0005-before.jpg",
+        "after": "switchboard/canary_shots/UPD-0005-after.jpg",
+        "viewport": "1280x800",
+        "format": "jpeg q85",
+        "captured_from": "pre-edit snapshot served via temporary route (before) and updated page on disk (after)"
+      }
     },
     {
       "id": "UPD-0006",
@@ -195,7 +278,24 @@
         "brand_copy_linter": "pass"
       },
       "error_reason": null,
-      "executed_at": "2026-12-21T16:07:40.408Z"
+      "executed_at": "2026-12-21T16:07:40.408Z",
+      "before_after": {
+        "section_label": "Contact: Investor Contact and Imprint (westport-equipment-1000/contact.html)",
+        "before_text": "Contact details shown before the edit:\nInvestor Inquiry Form\nLocal only form: submitting shows a confirmation in this browser and sends nothing externally.\nWestport Equipment Group Inc.\nTicker: AIM: EESM\nSynthetic Headquarters: Seattle, Washington\nSynthetic Email: ir@westport-equipment-1000.ir-sandbox.test\nContact Status: Synthetic details only, non-monitored (not a live investor desk).\nOn-Site IR Agent: Offline IR Agent on every page (local synthetic responses only, no live support or external messages).",
+        "after_text": "Contact details shown before the edit:\nInvestor Inquiry Form\nLocal only form: submitting shows a confirmation in this browser and sends nothing externally.\nWestport Equipment Group Inc.\nTicker: AIM: EESM\nSynthetic Headquarters: Seattle, Washington\nSynthetic Email: ir@westport-equipment-1000.ir-sandbox.test\nContact Status: Synthetic details only, non-monitored (not a live investor desk).\nOn-Site IR Agent: Offline IR Agent on every page (local synthetic responses only, no live support or external messages).\nNew section added below the contact details:\n  Investor Desk Update\n  Investor Desk Update (2026-12-15): Synthetic inquiry hours (Monday to Friday, 8:00 AM to 5:00 PM PT (Fictional Example Hours)) and quarterly briefing schedule updated for Westport Equipment Group Inc.",
+        "highlights": [
+          "Added investor desk update: \"Investor Desk Update\"",
+          "Section label: Imprint & Desk Schedule | 2026-12-15",
+          "Footer lockup and on-site IR agent unchanged"
+        ]
+      },
+      "screenshots": {
+        "before": "switchboard/canary_shots/UPD-0006-before.jpg",
+        "after": "switchboard/canary_shots/UPD-0006-after.jpg",
+        "viewport": "1280x800",
+        "format": "jpeg q85",
+        "captured_from": "pre-edit snapshot served via temporary route (before) and updated page on disk (after)"
+      }
     },
     {
       "id": "UPD-0007",
@@ -224,7 +324,25 @@
         "brand_copy_linter": "pass"
       },
       "error_reason": null,
-      "executed_at": "2026-12-21T16:07:41.830Z"
+      "executed_at": "2026-12-21T16:07:41.830Z",
+      "before_after": {
+        "section_label": "Company: Media Gallery (bion-therapeutics-0402/company.html)",
+        "before_text": "Last section on the company before the edit: \"Manufacturing Readiness and Regulatory Planning\"\nManufacturing Readiness and Regulatory Planning\nChemistry, manufacturing and controls work and regulatory planning run in parallel with clinical development.\nCMC & Supply\nManufacturing processes, analytical methods and stability programs are developed with qualified contract manufacturers ahead of later-stage trials.\nRegulatory Engagement\nPre-IND and end-of-Phase regulatory interactions are used to align trial design, endpoints and submission requirements.\nNo media gallery brief was present.",
+        "after_text": "Previous last section \"Manufacturing Readiness and Regulatory Planning\" kept unchanged, followed by a new section:\n  Regulatory Pre-IND Package Visual Brief\n  Regulatory Pre-IND Package visual brief (2026-12-16) illustrating Bion Therapeutics Inc. operational progress.",
+        "highlights": [
+          "Added media gallery brief: \"Regulatory Pre-IND Package Visual Brief\"",
+          "Section label: Media Gallery Update",
+          "Image added: ../assets/biotech-hero.jpg (alt text: \"Bion Therapeutics Inc. Regulatory Pre-IND Package illustration\")",
+          "Footer lockup and on-site IR agent unchanged"
+        ]
+      },
+      "screenshots": {
+        "before": "switchboard/canary_shots/UPD-0007-before.jpg",
+        "after": "switchboard/canary_shots/UPD-0007-after.jpg",
+        "viewport": "1280x800",
+        "format": "jpeg q85",
+        "captured_from": "pre-edit snapshot served via temporary route (before) and updated page on disk (after)"
+      }
     },
     {
       "id": "UPD-0008",
@@ -253,7 +371,24 @@
         "brand_copy_linter": "pass"
       },
       "error_reason": null,
-      "executed_at": "2026-12-21T16:07:43.322Z"
+      "executed_at": "2026-12-21T16:07:43.322Z",
+      "before_after": {
+        "section_label": "Homepage: Main Content Sections (aether-cloud-0221/index.html)",
+        "before_text": "Last section on the homepage before the edit: \"Latest Company Updates\"\nLatest Company Updates\nBrowse Aether Cloud Corp. press releases, quarterly financial results, and investor presentation updates in the newsroom.\nNo Q4 2026 refresh notice was present.",
+        "after_text": "Previous last section \"Latest Company Updates\" kept unchanged, followed by a new section:\n  Q4 2026 Issuer Refresh: Enterprise Inference Cluster\n  Aether Cloud Corp. (TSX: EETN) completed its Q4 2026 homepage disclosure refresh covering Enterprise Inference Cluster, updated corporate presentation metadata, and 2027 investor calendar checkpoints.",
+        "highlights": [
+          "Added homepage refresh notice: \"Q4 2026 Issuer Refresh: Enterprise Inference Cluster\"",
+          "Section label: Q4 2026 Homepage Refresh | 2026-12-17",
+          "Footer lockup and on-site IR agent unchanged"
+        ]
+      },
+      "screenshots": {
+        "before": "switchboard/canary_shots/UPD-0008-before.jpg",
+        "after": "switchboard/canary_shots/UPD-0008-after.jpg",
+        "viewport": "1280x800",
+        "format": "jpeg q85",
+        "captured_from": "pre-edit snapshot served via temporary route (before) and updated page on disk (after)"
+      }
     },
     {
       "id": "UPD-0009",
@@ -282,7 +417,24 @@
         "brand_copy_linter": "pass"
       },
       "error_reason": null,
-      "executed_at": "2026-12-21T16:07:44.915Z"
+      "executed_at": "2026-12-21T16:07:44.915Z",
+      "before_after": {
+        "section_label": "Newsroom Archive (aero-grid-0641/news.html)",
+        "before_text": "Newsroom listed 3 press releases, newest first:\n1. 2026-12-14 | LSE RNS: Aero Grid Energy Corp. Announces Q4 Operational Milestone and 2027 Strategic Roadmap. Aero Grid Energy Corp. reports corporate and operational milestones across Utility-Scale Solid-State Storage Hub and key strategic priorities.\n2. 2026-11-28 | LSE RNS: Aero Grid Energy Corp. Reports Third Quarter Financial Results and Strong Liquidity Position. Aero Grid Energy Corp. reports corporate and operational milestones across Utility-Scale Solid-State Storage Hub and key strategic priorities.\n3. 2026-10-19 | LSE RNS: Aero Grid Energy Corp. Appoints Independent Board Advisor to Support Institutional Growth. Aero Grid Energy Corp. reports corporate and operational milestones across Utility-Scale Solid-State Storage Hub and key strategic priorities.",
+        "after_text": "Newsroom lists 4 press releases, newest first:\n1. 2026-12-18 | LSE RNS: Aero Grid Energy Corp. Announces Q4 2026 Electrolyzer Efficiency Trial Update and 2027 Outlook. Aero Grid Energy Corp. (AIM: RGDY) reports completed Q4 2026 deliverables for its electrolyzer efficiency trial initiative and outlines 2027 institutional milestones. [NEW]\n2. 2026-12-14 | LSE RNS: Aero Grid Energy Corp. Announces Q4 Operational Milestone and 2027 Strategic Roadmap. Aero Grid Energy Corp. reports corporate and operational milestones across Utility-Scale Solid-State Storage Hub and key strategic priorities.\n3. 2026-11-28 | LSE RNS: Aero Grid Energy Corp. Reports Third Quarter Financial Results and Strong Liquidity Position. Aero Grid Energy Corp. reports corporate and operational milestones across Utility-Scale Solid-State Storage Hub and key strategic priorities.\n4. 2026-10-19 | LSE RNS: Aero Grid Energy Corp. Appoints Independent Board Advisor to Support Institutional Growth. Aero Grid Energy Corp. reports corporate and operational milestones across Utility-Scale Solid-State Storage Hub and key strategic priorities.",
+        "highlights": [
+          "Added new release at the top of the archive: \"Aero Grid Energy Corp. Announces Q4 2026 Electrolyzer Efficiency Trial Update and 2027 Outlook\"",
+          "Release date and newswire shown: 2026-12-18 | LSE RNS",
+          "Previous top release \"Aero Grid Energy Corp. Announces Q4 Operational Milestone and 2027 Strategic Roadmap\" moved down to position 2"
+        ]
+      },
+      "screenshots": {
+        "before": "switchboard/canary_shots/UPD-0009-before.jpg",
+        "after": "switchboard/canary_shots/UPD-0009-after.jpg",
+        "viewport": "1280x800",
+        "format": "jpeg q85",
+        "captured_from": "pre-edit snapshot served via temporary route (before) and updated page on disk (after)"
+      }
     },
     {
       "id": "UPD-0010",
@@ -311,7 +463,23 @@
         "brand_copy_linter": "pass"
       },
       "error_reason": null,
-      "executed_at": "2026-12-21T16:07:46.364Z"
+      "executed_at": "2026-12-21T16:07:46.364Z",
+      "before_after": {
+        "section_label": "Investors: Share Structure and Investor Documents Table (quarry-logistics-0874/investors.html)",
+        "before_text": "Exchange & Ticker: TSXV: RUAQ\nShares Outstanding: 28.7 million basic\nMarket Capitalization: C$207.6 million\n52-Week Trading Range: C$4.73 to C$11.03\nPrimary Newswire: Fallback/Other\nHeadquarters: Toronto, Ontario\nFinancial Statements: Quarterly interim financial statements, annual report, and MD&A filings\nInvestor Presentation: Interactive 8-slide Corporate Presentation",
+        "after_text": "Exchange & Ticker: TSXV: RUAQ\nShares Outstanding: 28.7 million basic\nMarket Capitalization: C$207.6 million\n52-Week Trading Range: C$4.73 to C$11.03\nPrimary Newswire: Fallback/Other\nHeadquarters: Toronto, Ontario\nFinancial Statements: Quarterly interim financial statements, annual report, and MD&A filings\nInvestor Presentation: Interactive 8-slide Corporate Presentation (Q4 2026 Rev. 3) (Updated 2026-12-19) [UPDATED]",
+        "highlights": [
+          "Investor Presentation link label changed from \"Interactive 8-slide Corporate Presentation\" to \"Interactive 8-slide Corporate Presentation (Q4 2026 Rev. 3) (Updated 2026-12-19)\"",
+          "Deck link still opens the interactive presentation (deck.html)"
+        ]
+      },
+      "screenshots": {
+        "before": "switchboard/canary_shots/UPD-0010-before.jpg",
+        "after": "switchboard/canary_shots/UPD-0010-after.jpg",
+        "viewport": "1280x800",
+        "format": "jpeg q85",
+        "captured_from": "pre-edit snapshot served via temporary route (before) and updated page on disk (after)"
+      }
     },
     {
       "id": "UPD-0011",
