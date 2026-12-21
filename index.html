@@ -488,6 +488,46 @@ a{color:inherit}
 
 /* Font parity: drawer buttons inherit the live IR Dept Switzer stack instead of the UA Arial default. */
 .drawer button{font-family:inherit}
+
+.upd-kpis-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:14px 0 16px}
+@media(max-width:1100px){.upd-kpis-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.upd-filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 14px;background:var(--paper2);border:1px solid var(--line);border-radius:12px;margin-bottom:14px}
+.upd-filters input[type=search],.upd-filters select{font-family:inherit;font-size:12.5px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.upd-filters input[type=search]{min-width:240px;flex:1}
+.upd-chk{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--forest);cursor:pointer;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.upd-pager{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-top:1px solid var(--line);background:var(--paper2);font-size:12.5px;color:var(--muted)}
+.upd-pager .btns{display:flex;gap:8px;align-items:center}
+.upd-pager button{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit}
+.upd-pager button:disabled{opacity:.45;cursor:not-allowed}
+.upd-stage{display:inline-flex;align-items:center;padding:3px 9px;border-radius:99px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.upd-stage.open{background:var(--stone);color:var(--muted);border:1px solid var(--line)}
+.upd-stage.in_progress,.upd-stage.review{background:var(--amberbg);color:var(--amber);border:1px solid #edd3a1}
+.upd-stage.done{background:var(--mint2);color:var(--forest);border:1px solid #b6e3c6}
+.upd-stage.needs_review{background:#fdecec;color:#9b1c1c;border:1px solid #f5c2c2}
+.upd-canary-pill{display:inline-block;margin-left:6px;padding:2px 6px;border-radius:99px;font-size:10px;font-weight:700;background:var(--forest);color:#fff;vertical-align:middle}
+.upd-qa-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:99px;font-size:11px;font-weight:600;border:1px solid var(--line);background:var(--paper2);color:var(--muted)}
+.upd-qa-badge.pass{background:var(--mint2);color:var(--forest);border-color:#b6e3c6}
+.upd-qa-badge.fail{background:#fdecec;color:#9b1c1c;border-color:#f5c2c2}
+.upd-drawer-backdrop{position:fixed;inset:0;background:rgba(10,52,41,.36);z-index:200;display:flex;justify-content:flex-end}
+.upd-drawer-backdrop[hidden]{display:none}
+.upd-drawer{width:min(760px,96vw);height:100%;background:var(--paper);border-left:1px solid var(--line);box-shadow:-12px 0 36px rgba(10,52,41,.16);display:flex;flex-direction:column;overflow:hidden}
+.upd-drawer-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:18px 22px;background:var(--card);border-bottom:1px solid var(--line)}
+.upd-drawer-hd h2{font-family:'Switzer',system-ui,-apple-system,sans-serif;font-weight:400;font-size:24px;margin:4px 0 2px;color:var(--forest)}
+.upd-drawer-close{appearance:none;border:1px solid var(--line);background:var(--paper2);color:var(--ink);border-radius:8px;padding:6px 12px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit}
+.upd-drawer-body{padding:18px 22px 28px;overflow-y:auto;display:flex;flex-direction:column;gap:16px}
+.upd-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.upd-card h4{margin:0 0 8px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.upd-meta-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.upd-meta-item .k{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.upd-meta-item .v{display:block;font-size:13.5px;font-weight:600;color:var(--ink);margin-top:2px}
+.upd-diff{margin:0;padding:12px;border-radius:10px;background:#f7f5f1;border:1px solid var(--line);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;line-height:1.5;overflow-x:auto;white-space:pre}
+.upd-diff.empty{white-space:pre-wrap}
+.upd-diff .add{color:#00794c;background:#e6f6ec;display:block}
+.upd-diff .del{color:#9b1c1c;background:#fdecec;display:block}
+.upd-diff .hunk{color:#62626b;font-weight:600;display:block}
+.upd-actions{display:flex;gap:10px;flex-wrap:wrap}
+
+
 </style>
 <style id="coverage-fixes-v1-css">
 /* coverage-fixes-v1 */
@@ -1156,67 +1196,79 @@ main.wrap{max-width:1360px;margin:0 auto;padding:22px 24px 72px}
 </div>
 
 <div id="viewUpdate" role="tabpanel" aria-labelledby="tabUpdate" hidden>
-  <div class="tk-head">
-    <div>
-      <div class="eyebrow">Agency View &middot; Stage 5 of 5 &middot; Update Agent</div>
-      <h1>Tickets <span class="tk-shown" id="tkShown">0 shown</span></h1>
-      <div class="stage-role" data-stage="5" style="margin-top:8px"><span class="sr-step">Stage 5 of 5</span><span class="sr-badge">SIMULATED</span><span class="sr-sum"><b>Update Agent (Agency Tickets):</b> Ongoing synthetic client requests routed to Build and Inspector</span><span class="sr-chips"><span>Offline Synthetic Only</span><span>Real Client Records Excluded</span></span></div>
-    </div>
-    <button type="button" class="tk-new-btn" id="tkNewBtn">+ New ticket</button>
-  </div>
-  <section class="board">
-    <div class="tk-toolbar" role="region" aria-label="Ticket filters">
-      <div class="tk-seg" role="group" aria-label="View mode">
-        <button type="button" id="tkViewListBtn" class="on">List</button>
-        <button type="button" id="tkViewBoardBtn">Board</button>
+  <section class="ag-dash">
+    <div class="ag-dash-hd">
+      <div>
+        <div class="eyebrow">IR Dept Control Center / 5. Update Agent (Simulated Scale, Isolated Sandbox)</div>
+        <h1>Update Agent Dashboard</h1>
+        <div class="simnote"><i></i>Tracks 620 fictional client update tickets grounded in aggregate category mixes from public-safe-summary.json. Enforces strict sandbox allowlist, brand/copy linting, Playwright desktop and mobile QA, and atomic rollback. Zero real client data or external writes.</div>
       </div>
-      <select class="tk-sel" id="tkStatusSel" aria-label="Filter by status">
-        <option value="Active" selected>Active</option>
-        <option value="Open">Open</option>
-        <option value="In Progress">In Progress</option>
-        <option value="Review">Review</option>
-        <option value="Resolved">Resolved</option>
-        <option value="Cancelled">Cancelled</option>
-        <option value="All">All</option>
-      </select>
-      <select class="tk-sel" id="tkClientSel" aria-label="Filter by client">
-        <option value="All">All clients</option>
-      </select>
-      <select class="tk-sel" id="tkTypeSel" aria-label="Filter by type">
-        <option value="All">All types</option>
-        <option value="Change Request">Change Request</option>
-        <option value="Question">Question</option>
-        <option value="Other">Other</option>
-      </select>
-      <input class="tk-search" id="tkSearch" type="search" placeholder="Search tickets..." aria-label="Search tickets" />
+      <div class="upd-hd-right">
+        <span id="updRunBadge" class="upd-run-pill"><span class="dot"></span><span id="updRunText">Ready for 10-Ticket Canary</span></span>
+        <button id="updLiveToggle" type="button" class="upd-live-btn on" aria-pressed="true">Live Watch: ON (3s)</button>
+        <button id="updRefreshBtn" type="button" class="upd-live-btn">Refresh</button>
+        <span id="updLastUpdated" class="upd-ts">Waiting for ledger...</span>
+      </div>
     </div>
-    <div id="tkListWrap" class="tk-tbl-wrap">
-      <table class="tk-tbl">
-        <thead>
-          <tr>
-            <th>Client</th>
-            <th>Ticket</th>
-            <th>Status</th>
-            <th class="tk-col-hide-sm">Type</th>
-            <th class="tk-col-hide-md">Urgency</th>
-            <th class="tk-col-hide-lg">Replies</th>
-            <th class="tk-col-hide-lg">Files</th>
-            <th class="tk-col-hide-md">Assignee</th>
-            <th class="tk-col-hide-sm">Due</th>
-            <th class="tk-col-hide-lg">Size</th>
-            <th class="tk-col-hide-lg">Opened by</th>
-            <th class="tk-col-hide-md">Created</th>
-          </tr>
-        </thead>
-        <tbody id="tkRows"></tbody>
+    <div class="upd-kpis-grid" id="updateKpis"></div>
+    <div class="upd-filters" role="region" aria-label="Filter update tickets">
+      <input id="updSearch" type="search" placeholder="Search ticket ID, fictional issuer, ticker, or request text..." aria-label="Search tickets" />
+      <select id="updFilterCat" aria-label="Filter by category">
+        <option value="all">All Categories (8)</option>
+        <option value="press_release_addition">Press Release Addition</option>
+        <option value="investor_deck_swap">Investor Deck Swap</option>
+        <option value="media_gallery_addition">Media Gallery Addition</option>
+        <option value="project_page_copy_edit">Project Page Copy Edit</option>
+        <option value="management_bio_edit">Management / Board Bio Edit</option>
+        <option value="share_structure_update">Share Structure / Ticker Update</option>
+        <option value="contact_imprint_update">Contact / Imprint Update</option>
+        <option value="multi_page_refresh">Multi-Page Refresh</option>
+      </select>
+      <select id="updFilterStage" aria-label="Filter by loop stage">
+        <option value="all">All Stages</option>
+        <option value="open">Open (Queued)</option>
+        <option value="in_progress">In Progress</option>
+        <option value="review">In Review (QA)</option>
+        <option value="done">Done (Verified)</option>
+        <option value="needs_review">Needs Review (Quarantined)</option>
+      </select>
+      <select id="updFilterSector" aria-label="Filter by sector">
+        <option value="all">All Sectors (5)</option>
+        <option value="Mining/Resources">Mining/Resources</option>
+        <option value="Tech/AI">Tech/AI</option>
+        <option value="Biotech/Health">Biotech/Health</option>
+        <option value="CleanTech/Energy">CleanTech/Energy</option>
+        <option value="Industrial/Financial">Industrial/Financial</option>
+      </select>
+      <label class="upd-chk"><input id="updFilterCanary" type="checkbox" /> Canary Gate Only (10)</label>
+    </div>
+    <div class="ag-tbl-wrap">
+      <table class="ag-tbl">
+        <thead><tr><th>Ticket ID</th><th>Fictional Issuer</th><th>Category</th><th>Request Summary</th><th>Stage</th><th>QA Gate</th><th>Duration / Cost</th><th>Links</th></tr></thead>
+        <tbody id="updateRows"></tbody>
       </table>
-    </div>
-    <div id="tkBoardWrap" class="tk-board" hidden></div>
-    <div class="foot">
-      <div>Offline synthetic tickets modeled on Agency &gt; Tickets. Real client records are excluded.</div>
-      <div>Click any ticket to open Ticket details, advance the Build/Inspector loop, or open the issuer's IR Department.</div>
+      <div class="upd-pager">
+        <span id="updPageInfo">Loading tickets...</span>
+        <div class="btns">
+          <button id="updPrevBtn" type="button">Previous</button>
+          <button id="updNextBtn" type="button">Next</button>
+        </div>
+      </div>
     </div>
   </section>
+</div>
+<div id="updDrawerBackdrop" class="upd-drawer-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="updDrawerTitle">
+  <div class="upd-drawer">
+    <div class="upd-drawer-hd">
+      <div>
+        <div class="eyebrow" id="updDrawerEyebrow">Ticket Detail</div>
+        <h2 id="updDrawerTitle">Ticket</h2>
+        <div id="updDrawerSub" style="font-size:12.5px;color:var(--muted)"></div>
+      </div>
+      <button id="updDrawerClose" type="button" class="upd-drawer-close">Close</button>
+    </div>
+    <div class="upd-drawer-body" id="updDrawerBody"></div>
+  </div>
 </div>
 
 <div id="viewProspect" role="tabpanel" aria-labelledby="tabProspect" hidden>
@@ -3304,6 +3356,218 @@ span.r5nw,span.r5nwh{color:inherit}
   });
   attrObs.observe(document.body, {attributes:true, subtree:true, attributeFilter:["class","style","hidden","aria-hidden"]});
   window.addEventListener("hashchange", scheduleFit);
+})();
+</script>
+
+<script id="updateAgentLedgerScript">
+(function(){
+  const LEDGER_URL = "switchboard/update_tickets.json";
+  const PAGE_SIZE = 25;
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  let LEDGER = null;
+  let FILTERED = [];
+  let page = 1;
+  let liveOn = true;
+  let pollTimer = null;
+  let openTicketId = null;
+
+  function fmtMs(ms){
+    if (ms == null) return "Pending";
+    if (ms < 1000) return ms + " ms";
+    return (ms / 1000).toFixed(2) + " s";
+  }
+  function fmtCost(usd){
+    if (usd == null) return "Pending";
+    return "$" + Number(usd).toFixed(4);
+  }
+  function stageLabel(st){
+    const map = { open: "Open", in_progress: "In Progress", review: "In Review", done: "Done", needs_review: "Needs Review" };
+    return map[st] || st;
+  }
+  function runStatusLabel(st){
+    const map = {
+      ready_for_canary: "Ready for 10-Ticket Canary",
+      running_canary: "Running 10-Ticket Canary",
+      canary_complete: "Canary Complete (10/10)",
+      running_batch: "Running 620-Ticket Batch",
+      batch_complete: "Batch Complete",
+      complete: "All 620 Tickets Complete",
+      halted_circuit_breaker: "Halted: 2% Circuit Breaker"
+    };
+    return map[st] || st || "Ready";
+  }
+  function qaBadge(label, status){
+    const cls = status === "pass" ? "pass" : (status === "fail" ? "fail" : "");
+    const val = status === "pass" ? "PASS" : (status === "fail" ? "FAIL" : "PENDING");
+    return '<span class="upd-qa-badge ' + cls + '">' + esc(label) + ': ' + val + '</span>';
+  }
+  function renderDiff(diffText){
+    if (!diffText) return '<div class="upd-diff empty">No file mutations yet (ticket is queued in pre-run state). Once executed, the exact before/after unified diff appears here.</div>';
+    const lines = diffText.split("\n").map(line => {
+      if (line.startsWith("+") && !line.startsWith("+++")) return '<span class="add">' + esc(line) + '</span>';
+      if (line.startsWith("-") && !line.startsWith("---")) return '<span class="del">' + esc(line) + '</span>';
+      if (line.startsWith("@@")) return '<span class="hunk">' + esc(line) + '</span>';
+      return esc(line);
+    }).join("\n");
+    return '<pre class="upd-diff">' + lines + '</pre>';
+  }
+
+  function renderKpis(){
+    if (!LEDGER) return;
+    const s = LEDGER.summary || {};
+    const executed = (s.done || 0) + (s.needs_review || 0);
+    const badge = document.getElementById("updRunBadge");
+    const btxt = document.getElementById("updRunText");
+    if (btxt) btxt.textContent = runStatusLabel(LEDGER.run_status);
+    if (badge) badge.classList.toggle("warn", LEDGER.run_status === "halted_circuit_breaker" || (s.needs_review || 0) > 0);
+    const ts = document.getElementById("updLastUpdated");
+    if (ts && LEDGER.updated_at) ts.textContent = "Updated " + new Date(LEDGER.updated_at).toLocaleTimeString();
+
+    const kpis = document.getElementById("updateKpis");
+    if (!kpis) return;
+    kpis.innerHTML =
+      '<div class="ag-kpi"><span class="k">Total Tickets</span><span class="v">' + (s.total || 0) + '</span><span class="s">' + executed + ' executed, ' + (s.open || 0) + ' queued (10 canary)</span></div>' +
+      '<div class="ag-kpi"><span class="k">Pass Rate</span><span class="v">' + (s.pass_rate_pct == null ? "Pre-Run" : s.pass_rate_pct + "%") + '</span><span class="s">' + (s.done || 0) + ' verified done</span></div>' +
+      '<div class="ag-kpi"><span class="k">Retried / Quarantined</span><span class="v">' + (s.retried || 0) + ' / ' + (s.needs_review || 0) + '</span><span class="s">2% circuit breaker: ' + (s.circuit_breaker_tripped ? "TRIPPED" : "Armed") + '</span></div>' +
+      '<div class="ag-kpi"><span class="k">Median / Total Time</span><span class="v">' + fmtMs(s.median_duration_ms) + '</span><span class="s">Total measured: ' + fmtMs(s.total_duration_ms || 0) + '</span></div>' +
+      '<div class="ag-kpi"><span class="k">Measured Cost / Ticket</span><span class="v">' + fmtCost(s.avg_cost_usd) + '</span><span class="s">Total API spend: ' + fmtCost(s.total_cost_usd || 0) + '</span></div>';
+  }
+
+  function applyFilters(){
+    if (!LEDGER) return;
+    const q = (document.getElementById("updSearch")?.value || "").trim().toLowerCase();
+    const cat = document.getElementById("updFilterCat")?.value || "all";
+    const st = document.getElementById("updFilterStage")?.value || "all";
+    const sec = document.getElementById("updFilterSector")?.value || "all";
+    const canOnly = Boolean(document.getElementById("updFilterCanary")?.checked);
+    FILTERED = (LEDGER.tickets || []).filter(t => {
+      if (canOnly && !t.canary) return false;
+      if (cat !== "all" && t.category !== cat) return false;
+      if (st !== "all" && t.stage !== st) return false;
+      if (sec !== "all" && t.sector !== sec) return false;
+      if (q) {
+        const hay = (t.id + " " + t.issuer_name + " " + t.slug + " " + t.ticker + " " + t.request_text + " " + t.category_label).toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+    const maxPage = Math.max(1, Math.ceil(FILTERED.length / PAGE_SIZE));
+    if (page > maxPage) page = maxPage;
+    renderTable();
+  }
+
+  function renderTable(){
+    const tbody = document.getElementById("updateRows");
+    if (!tbody) return;
+    const start = (page - 1) * PAGE_SIZE;
+    const slice = FILTERED.slice(start, start + PAGE_SIZE);
+    if (slice.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:24px;color:var(--muted)">No tickets match the current filters.</td></tr>';
+    } else {
+      tbody.innerHTML = slice.map(t => {
+        const qa = t.qa || {};
+        const qaSummary = (qa.brand_copy_linter === "pass" && qa.html_link_check === "pass" && qa.playwright_desktop_mobile === "pass")
+          ? '<span class="upd-qa-badge pass">3/3 PASS</span>'
+          : (t.stage === "needs_review" ? '<span class="upd-qa-badge fail">Quarantined</span>' : '<span class="upd-qa-badge">Pending</span>');
+        return '<tr class="ag-row" data-upd-id="' + esc(t.id) + '" style="cursor:pointer">' +
+          '<td><strong>' + esc(t.id) + '</strong>' + (t.canary ? '<span class="upd-canary-pill">CANARY</span>' : '') + '</td>' +
+          '<td><strong>' + esc(t.issuer_name) + '</strong><div style="font-size:11.5px;color:var(--muted)">' + esc(t.exchange + ": " + t.ticker + " | " + t.sector) + '</div></td>' +
+          '<td><span class="ag-badge">' + esc(t.category_label) + '</span></td>' +
+          '<td style="max-width:340px">' + esc(t.request_text) + '</td>' +
+          '<td><span class="upd-stage ' + esc(t.stage) + '">' + esc(stageLabel(t.stage)) + '</span></td>' +
+          '<td>' + qaSummary + '</td>' +
+          '<td><div style="font-weight:600">' + fmtMs(t.duration_ms) + '</div><div style="font-size:11px;color:var(--muted)">' + fmtCost(t.cost_usd) + '</div></td>' +
+          '<td onclick="event.stopPropagation()"><a class="sim-portal-btn sec" href="' + esc(t.demo_page_url) + '" target="_blank" rel="noopener">Demo Page</a></td>' +
+          '</tr>';
+      }).join("");
+    }
+    tbody.querySelectorAll("tr[data-upd-id]").forEach(tr => {
+      tr.addEventListener("click", () => openDrawer(tr.getAttribute("data-upd-id")));
+    });
+    const maxPage = Math.max(1, Math.ceil(FILTERED.length / PAGE_SIZE));
+    const info = document.getElementById("updPageInfo");
+    if (info) info.textContent = "Showing " + (FILTERED.length ? start + 1 : 0) + " to " + Math.min(start + PAGE_SIZE, FILTERED.length) + " of " + FILTERED.length + " matching tickets (Page " + page + " of " + maxPage + ")";
+    const prev = document.getElementById("updPrevBtn");
+    const next = document.getElementById("updNextBtn");
+    if (prev) prev.disabled = page <= 1;
+    if (next) next.disabled = page >= maxPage;
+  }
+
+  function openDrawer(id){
+    if (!LEDGER) return;
+    const t = (LEDGER.tickets || []).find(x => x.id === id);
+    if (!t) return;
+    openTicketId = id;
+    document.getElementById("updDrawerEyebrow").textContent = t.id + (t.canary ? " | 10-Ticket Canary Gate" : " | 620-Ticket Simulated Scale Run");
+    document.getElementById("updDrawerTitle").textContent = t.issuer_name + " (" + t.exchange + ": " + t.ticker + ")";
+    document.getElementById("updDrawerSub").textContent = t.category_label + " | Target: " + t.target_rel_path + " | Sector: " + t.sector;
+    const qa = t.qa || {};
+    document.getElementById("updDrawerBody").innerHTML =
+      '<div class="upd-actions">' +
+        '<a class="sim-portal-btn" href="' + esc(t.demo_page_url) + '" target="_blank" rel="noopener">Open Updated Demo Page &rarr;</a>' +
+        '<a class="sim-portal-btn sec" href="' + esc(t.workspace_url) + '" target="_blank" rel="noopener">Open Issuer Demo App Workspace &rarr;</a>' +
+      '</div>' +
+      '<div class="upd-card"><h4>Ticket Metadata &amp; Measured Telemetry</h4><div class="upd-meta-grid">' +
+        '<div class="upd-meta-item"><span class="k">Loop Stage</span><span class="v"><span class="upd-stage ' + esc(t.stage) + '">' + esc(stageLabel(t.stage)) + '</span></span></div>' +
+        '<div class="upd-meta-item"><span class="k">Measured Duration</span><span class="v">' + fmtMs(t.duration_ms) + '</span></div>' +
+        '<div class="upd-meta-item"><span class="k">Measured Cost</span><span class="v">' + fmtCost(t.cost_usd) + '</span></div>' +
+        '<div class="upd-meta-item"><span class="k">Target File</span><span class="v">' + esc(t.target_rel_path) + '</span></div>' +
+        '<div class="upd-meta-item"><span class="k">Attempts</span><span class="v">' + (t.attempts || 0) + '</span></div>' +
+        '<div class="upd-meta-item"><span class="k">Calibration Bucket</span><span class="v">' + esc(t.calibration_bucket) + '</span></div>' +
+      '</div></div>' +
+      '<div class="upd-card"><h4>Original Fictional Client Request</h4><p style="margin:0;font-size:13.5px;line-height:1.55">' + esc(t.request_text) + '</p></div>' +
+      '<div class="upd-card"><h4>QA Verification Badges</h4><div style="display:flex;gap:8px;flex-wrap:wrap">' +
+        qaBadge("HTML & Link Check", qa.html_link_check) +
+        qaBadge("Playwright Desktop + Mobile", qa.playwright_desktop_mobile) +
+        qaBadge("Brand & Copy Linter", qa.brand_copy_linter) +
+      '</div>' + (t.error_reason ? '<p style="margin:10px 0 0;color:#9b1c1c;font-size:12.5px"><strong>Failure / Quarantine Reason:</strong> ' + esc(t.error_reason) + '</p>' : '') + '</div>' +
+      '<div class="upd-card"><h4>Plain-English Change Summary</h4><p style="margin:0;font-size:13px;color:var(--ink)">' + esc(t.summary_of_change || "Queued for execution. No edits applied yet.") + '</p></div>' +
+      '<div class="upd-card"><h4>Exact Before / After Unified Diff</h4>' + renderDiff(t.unified_diff) + '</div>';
+    document.getElementById("updDrawerBackdrop").hidden = false;
+  }
+
+  function closeDrawer(){
+    openTicketId = null;
+    const bd = document.getElementById("updDrawerBackdrop");
+    if (bd) bd.hidden = true;
+  }
+
+  async function fetchLedger(){
+    try {
+      const r = await fetch(LEDGER_URL + "?t=" + Date.now(), { cache: "no-store" });
+      if (!r.ok) return;
+      LEDGER = await r.json();
+      renderKpis();
+      applyFilters();
+      if (openTicketId) openDrawer(openTicketId);
+    } catch (e) {
+      console.error("Update ledger fetch error:", e);
+    }
+  }
+
+  function startPolling(){
+    if (pollTimer) clearInterval(pollTimer);
+    if (liveOn) pollTimer = setInterval(fetchLedger, 3000);
+  }
+
+  ["updSearch","updFilterCat","updFilterStage","updFilterSector","updFilterCanary"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener(id === "updSearch" ? "input" : "change", () => { page = 1; applyFilters(); });
+  });
+  document.getElementById("updPrevBtn")?.addEventListener("click", () => { if (page > 1) { page--; renderTable(); } });
+  document.getElementById("updNextBtn")?.addEventListener("click", () => { const m = Math.max(1, Math.ceil(FILTERED.length / PAGE_SIZE)); if (page < m) { page++; renderTable(); } });
+  document.getElementById("updRefreshBtn")?.addEventListener("click", fetchLedger);
+  document.getElementById("updLiveToggle")?.addEventListener("click", (e) => {
+    liveOn = !liveOn;
+    e.currentTarget.classList.toggle("on", liveOn);
+    e.currentTarget.setAttribute("aria-pressed", liveOn ? "true" : "false");
+    e.currentTarget.textContent = liveOn ? "Live Watch: ON (3s)" : "Live Watch: PAUSED";
+    startPolling();
+  });
+  document.getElementById("updDrawerClose")?.addEventListener("click", closeDrawer);
+  document.getElementById("updDrawerBackdrop")?.addEventListener("click", (e) => { if (e.target === e.currentTarget) closeDrawer(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeDrawer(); });
+  window.__updateLedgerReady = fetchLedger().then(() => { startPolling(); return true; });
 })();
 </script>
 </body>
