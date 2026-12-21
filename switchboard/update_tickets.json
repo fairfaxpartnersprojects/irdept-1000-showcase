@@ -1,24 +1,24 @@
 {
   "schema_version": "1.0.0",
-  "run_status": "ready_for_canary",
-  "run_mode": "pre_run",
-  "updated_at": "2026-12-21T15:45:29.301Z",
+  "run_status": "canary_complete",
+  "run_mode": "canary",
+  "updated_at": "2026-12-21T16:07:46.372Z",
   "sandbox_root": "/workspace/irdept-1000-staged/sites",
   "calibration_source": "public-safe-summary.json (aggregate category mix only; zero real client data)",
   "summary": {
     "total": 620,
     "canary_total": 10,
-    "open": 620,
+    "open": 610,
     "in_progress": 0,
     "review": 0,
-    "done": 0,
+    "done": 10,
     "needs_review": 0,
     "retried": 0,
-    "pass_rate_pct": null,
-    "median_duration_ms": null,
-    "total_duration_ms": 0,
+    "pass_rate_pct": 100,
+    "median_duration_ms": 1460,
+    "total_duration_ms": 15192,
     "total_cost_usd": 0,
-    "avg_cost_usd": null,
+    "avg_cost_usd": 0,
     "circuit_breaker_tripped": false,
     "circuit_breaker_threshold_pct": 2
   },
@@ -38,19 +38,19 @@
       "demo_page_url": "./boreal-metals-0001/news.html",
       "workspace_url": "./demo-app/index.html?client=boreal-metals-0001",
       "request_text": "Publish our Q4 2026 Resource Expansion Program press release to the Newsroom dated 2026-12-16 via Newsfile and keep the archive order newest-first.",
-      "stage": "open",
-      "attempts": 0,
-      "duration_ms": null,
-      "cost_usd": null,
-      "summary_of_change": null,
-      "unified_diff": null,
+      "stage": "done",
+      "attempts": 1,
+      "duration_ms": 1950,
+      "cost_usd": 0,
+      "summary_of_change": "Added Q4 2026 press release card to Newsroom: Boreal Metals Corp. Announces Q4 2026 Resource Expansion Program Update and 2027 Outlook",
+      "unified_diff": "--- a/boreal-metals-0001/news.html\n+++ b/boreal-metals-0001/news.html\n@@ -32,5 +32,6 @@\n   <main>\n         <section class=\"page-banner\"><div class=\"container\"><div class=\"breadcrumb\"><a href=\"index.html\">Home</a> / Newsroom</div><div class=\"eyebrow\">Newsfile</div><h1>Boreal Metals Corp. Newsroom</h1><p>Full archive of\n-        <section class=\"section\"><div class=\"container\"><div class=\"grid-3\"><article class=\"card\" data-news-year=\"2026\"><div class=\"card-meta\">2026-12-14 | Newsfile</div><h3><a href=\"news/boreal-metals-corp-announces-q4-\n+        <section class=\"section\"><div class=\"container\"><div class=\"grid-3\">\n+<article class=\"card\" data-news-year=\"2026\" data-update-ticket=\"UPD-0001\"><div class=\"card-meta\">2026-12-16 | Newsfile</div><h3><a href=\"news.html#upd-upd-0001\" id=\"upd-upd-0001\" style=\"color:var(--ink);\">Boreal Metals C\n   <footer class=\"site-footer\">\n     <div class=\"container\">",
       "qa": {
-        "html_link_check": "pending",
-        "playwright_desktop_mobile": "pending",
-        "brand_copy_linter": "pending"
+        "html_link_check": "pass",
+        "playwright_desktop_mobile": "pass",
+        "brand_copy_linter": "pass"
       },
       "error_reason": null,
-      "executed_at": null
+      "executed_at": "2026-12-21T16:07:33.053Z"
     },
     {
       "id": "UPD-0002",
@@ -67,19 +67,19 @@
       "demo_page_url": "./aether-systems-0201/investors.html",
       "workspace_url": "./demo-app/index.html?client=aether-systems-0201",
       "request_text": "Swap the corporate presentation version label on the Investors page to Q4 2026 Rev. 4 and note the December 2026 slide refresh for institutional review.",
-      "stage": "open",
-      "attempts": 0,
-      "duration_ms": null,
-      "cost_usd": null,
-      "summary_of_change": null,
-      "unified_diff": null,
+      "stage": "done",
+      "attempts": 1,
+      "duration_ms": 1394,
+      "cost_usd": 0,
+      "summary_of_change": "Swapped investor deck version label on Investors page to Q4 2026 Rev. 4",
+      "unified_diff": "--- a/aether-systems-0201/investors.html\n+++ b/aether-systems-0201/investors.html\n@@ -38,5 +38,5 @@\n             <tr><td><strong>Exchange &amp; Ticker</strong></td><td>TSX: SETT</td></tr><tr><td><strong>Shares Outstanding</strong></td><td>16.1 million basic</td></tr><tr><td><strong>Market Capitalization</strong></td><td\n             <tr><td><strong>Financial Statements</strong></td><td>Quarterly interim financial statements, annual report, and MD&amp;A filings</td></tr>\n-            <tr><td><strong>Investor Presentation</strong></td><td><a href=\"deck.html\">Interactive 8-slide Corporate Presentation</a></td></tr>\n+            <tr><td><strong>Investor Presentation</strong></td><td><a href=\"deck.html\" data-update-ticket=\"UPD-0002\">Interactive 8-slide Corporate Presentation (Q4 2026 Rev. 4)</a> <span style=\"font-size:0.82rem;color:va\n           </tbody></table></div>\n         </div></section></main>",
       "qa": {
-        "html_link_check": "pending",
-        "playwright_desktop_mobile": "pending",
-        "brand_copy_linter": "pending"
+        "html_link_check": "pass",
+        "playwright_desktop_mobile": "pass",
+        "brand_copy_linter": "pass"
       },
       "error_reason": null,
-      "executed_at": null
+      "executed_at": "2026-12-21T16:07:34.453Z"
     },
     {
       "id": "UPD-0003",
@@ -96,19 +96,19 @@
       "demo_page_url": "./alba-therapeutics-0401/leadership.html",
       "workspace_url": "./demo-app/index.html?client=alba-therapeutics-0401",
       "request_text": "Refresh the Leadership page to note our updated Corporate Governance Committee oversight and 2027 governance mandate.",
-      "stage": "open",
-      "attempts": 0,
-      "duration_ms": null,
-      "cost_usd": null,
-      "summary_of_change": null,
-      "unified_diff": null,
+      "stage": "done",
+      "attempts": 1,
+      "duration_ms": 1436,
+      "cost_usd": 0,
+      "summary_of_change": "Refreshed Leadership governance section with Corporate Governance Committee mandate",
+      "unified_diff": "--- a/alba-therapeutics-0401/leadership.html\n+++ b/alba-therapeutics-0401/leadership.html\n@@ -32,5 +32,7 @@\n   <main>\n         <section class=\"page-banner\"><div class=\"container\"><div class=\"breadcrumb\"><a href=\"index.html\">Home</a> / Leadership</div><div class=\"eyebrow\">Governance</div><h1>Leadership &amp; Corporate Governance</h1><p>Ex\n-        <section class=\"section\"><div class=\"container\"><div class=\"grid-3\"><div class=\"card\"><div class=\"card-meta\">Executive Leadership</div><h3>Priya Whitaker</h3><p style=\"font-weight:600;color:var(--ink);\">Chief Exe\n+        <section class=\"section\"><div class=\"container\"><div class=\"grid-3\"><div class=\"card\"><div class=\"card-meta\">Executive Leadership</div><h3>Priya Whitaker</h3><p style=\"font-weight:600;color:var(--ink);\">Chief Exe\n+<section class=\"section\" data-update-ticket=\"UPD-0003\"><div class=\"container\"><div class=\"card\"><div class=\"card-meta\">Governance Refresh | 2026-12-18</div><h3>Corporate Governance Committee</h3><p>Governance Update (202\n+</main>\n   <footer class=\"site-footer\">\n     <div class=\"container\">",
       "qa": {
-        "html_link_check": "pending",
-        "playwright_desktop_mobile": "pending",
-        "brand_copy_linter": "pending"
+        "html_link_check": "pass",
+        "playwright_desktop_mobile": "pass",
+        "brand_copy_linter": "pass"
       },
       "error_reason": null,
-      "executed_at": null
+      "executed_at": "2026-12-21T16:07:35.894Z"
     },
     {
       "id": "UPD-0004",
@@ -125,19 +125,19 @@
       "demo_page_url": "./aero-energy-0601/investors.html",
       "workspace_url": "./demo-app/index.html?client=aero-energy-0601",
       "request_text": "Update the Share Structure table on the Investors page with our 2026-12-19 Q4 2026 disclosure verification row for AIM: EERD.",
-      "stage": "open",
-      "attempts": 0,
-      "duration_ms": null,
-      "cost_usd": null,
-      "summary_of_change": null,
-      "unified_diff": null,
+      "stage": "done",
+      "attempts": 1,
+      "duration_ms": 1416,
+      "cost_usd": 0,
+      "summary_of_change": "Added Q4 2026 Capital Structure Verification disclosure row on Investors page",
+      "unified_diff": "--- a/aero-energy-0601/investors.html\n+++ b/aero-energy-0601/investors.html\n@@ -39,5 +39,6 @@\n             <tr><td><strong>Financial Statements</strong></td><td>Quarterly interim financial statements, annual report, and MD&amp;A filings</td></tr>\n             <tr><td><strong>Investor Presentation</strong></td><td><a href=\"deck.html\">Interactive 8-slide Corporate Presentation</a></td></tr>\n-          </tbody></table></div>\n+          <tr data-update-ticket=\"UPD-0004\"><td><strong>Capital Structure Verification</strong></td><td>Verified 2026-12-19 (AIM: EERD): Basic share count, reporting calendar, and capital structure snapshot confirmed cur\n+</tbody></table></div>\n         </div></section></main>\n   <footer class=\"site-footer\">",
       "qa": {
-        "html_link_check": "pending",
-        "playwright_desktop_mobile": "pending",
-        "brand_copy_linter": "pending"
+        "html_link_check": "pass",
+        "playwright_desktop_mobile": "pass",
+        "brand_copy_linter": "pass"
       },
       "error_reason": null,
-      "executed_at": null
+      "executed_at": "2026-12-21T16:07:37.336Z"
     },
     {
       "id": "UPD-0005",
@@ -154,19 +154,19 @@
       "demo_page_url": "./anchor-industrials-0801/company.html",
       "workspace_url": "./demo-app/index.html?client=anchor-industrials-0801",
       "request_text": "Update the Company page copy with our Q4 2026 Precision Assembly Line Upgrade milestone note and Q1 2027 reporting cadence.",
-      "stage": "open",
-      "attempts": 0,
-      "duration_ms": null,
-      "cost_usd": null,
-      "summary_of_change": null,
-      "unified_diff": null,
+      "stage": "done",
+      "attempts": 1,
+      "duration_ms": 1601,
+      "cost_usd": 0,
+      "summary_of_change": "Added Q4 2026 technical project copy update (Q4 2026 Technical Update: Precision Assembly Line Upgrade) to Company page",
+      "unified_diff": "--- a/anchor-industrials-0801/company.html\n+++ b/anchor-industrials-0801/company.html\n@@ -37,5 +37,7 @@\n         </div></section>\n         <section class=\"section section-alt\"><div class=\"container\"><div class=\"section-eyebrow\">Business Lines</div><h2>Where Revenue Is Generated</h2><div class=\"grid-3\" style=\"margin-top:20px;\"><div class=\"card\"><div \n-        <section class=\"section\"><div class=\"container\"><div class=\"section-eyebrow\">Capital Discipline &amp; Governance</div><h2>Balance Sheet, Credit and Oversight</h2><p class=\"section-sub\">Capital allocation, leasing\n+        <section class=\"section\"><div class=\"container\"><div class=\"section-eyebrow\">Capital Discipline &amp; Governance</div><h2>Balance Sheet, Credit and Oversight</h2><p class=\"section-sub\">Capital allocation, leasing\n+<section class=\"section\" data-update-ticket=\"UPD-0005\"><div class=\"container\"><div class=\"card\"><div class=\"card-meta\">Operational Update | 2026-12-20</div><h3>Q4 2026 Technical Update: Precision Assembly Line Upgrade</h\n+</main>\n   <footer class=\"site-footer\">\n     <div class=\"container\">",
       "qa": {
-        "html_link_check": "pending",
-        "playwright_desktop_mobile": "pending",
-        "brand_copy_linter": "pending"
+        "html_link_check": "pass",
+        "playwright_desktop_mobile": "pass",
+        "brand_copy_linter": "pass"
       },
       "error_reason": null,
-      "executed_at": null
+      "executed_at": "2026-12-21T16:07:38.942Z"
     },
     {
       "id": "UPD-0006",
@@ -183,19 +183,19 @@
       "demo_page_url": "./westport-equipment-1000/contact.html",
       "workspace_url": "./demo-app/index.html?client=westport-equipment-1000",
       "request_text": "Update the Contact page imprint card with our Q4 2026 investor desk hours and quarterly briefing schedule note.",
-      "stage": "open",
-      "attempts": 0,
-      "duration_ms": null,
-      "cost_usd": null,
-      "summary_of_change": null,
-      "unified_diff": null,
+      "stage": "done",
+      "attempts": 1,
+      "duration_ms": 1460,
+      "cost_usd": 0,
+      "summary_of_change": "Updated Contact page with Q4 2026 investor desk hours and briefing schedule",
+      "unified_diff": "--- a/westport-equipment-1000/contact.html\n+++ b/westport-equipment-1000/contact.html\n@@ -44,5 +44,7 @@\n           </div>\n           <div class=\"card\"><div class=\"card-meta\">Non-Monitored Synthetic Details</div><h3>Westport Equipment Group Inc.</h3><p><strong>Ticker:</strong> AIM: EESM</p><p><strong>Synthetic Headquarters:</strong> Seattle, \n-        </div></section></main>\n+        </div></section>\n+<section class=\"section\" data-update-ticket=\"UPD-0006\"><div class=\"container\"><div class=\"card\"><div class=\"card-meta\">Imprint &amp; Desk Schedule | 2026-12-15</div><h3>Investor Desk Update</h3><p>Investor Desk Update (2\n+</main>\n   <footer class=\"site-footer\">\n     <div class=\"container\">",
       "qa": {
-        "html_link_check": "pending",
-        "playwright_desktop_mobile": "pending",
-        "brand_copy_linter": "pending"
+        "html_link_check": "pass",
+        "playwright_desktop_mobile": "pass",
+        "brand_copy_linter": "pass"
       },
       "error_reason": null,
-      "executed_at": null
+      "executed_at": "2026-12-21T16:07:40.408Z"
     },
     {
       "id": "UPD-0007",
@@ -212,19 +212,19 @@
       "demo_page_url": "./bion-therapeutics-0402/company.html",
       "workspace_url": "./demo-app/index.html?client=bion-therapeutics-0402",
       "request_text": "Add a new Media Gallery visual card to the Company page featuring our Regulatory Pre-IND Package brief with verified local photography and clean caption.",
-      "stage": "open",
-      "attempts": 0,
-      "duration_ms": null,
-      "cost_usd": null,
-      "summary_of_change": null,
-      "unified_diff": null,
+      "stage": "done",
+      "attempts": 1,
+      "duration_ms": 1418,
+      "cost_usd": 0,
+      "summary_of_change": "Added Media Gallery visual brief section (Regulatory Pre-IND Package Visual Brief) to Company page",
+      "unified_diff": "--- a/bion-therapeutics-0402/company.html\n+++ b/bion-therapeutics-0402/company.html\n@@ -37,5 +37,7 @@\n         </div></section>\n         <section class=\"section section-alt\"><div class=\"container\"><div class=\"section-eyebrow\">Development Milestones</div><h2>IND to Phase Milestones</h2><div class=\"grid-3\" style=\"margin-top:20px;\"><div class=\"card\">\n-        <section class=\"section\"><div class=\"container\"><div class=\"section-eyebrow\">CMC &amp; Regulatory Pathway</div><h2>Manufacturing Readiness and Regulatory Planning</h2><p class=\"section-sub\">Chemistry, manufacturi\n+        <section class=\"section\"><div class=\"container\"><div class=\"section-eyebrow\">CMC &amp; Regulatory Pathway</div><h2>Manufacturing Readiness and Regulatory Planning</h2><p class=\"section-sub\">Chemistry, manufacturi\n+<section class=\"section\" data-update-ticket=\"UPD-0007\"><div class=\"container\"><div class=\"section-eyebrow\">Media Gallery Update</div><h2>Regulatory Pre-IND Package Visual Brief</h2><div class=\"grid-2\" style=\"align-items:\n+</main>\n   <footer class=\"site-footer\">\n     <div class=\"container\">",
       "qa": {
-        "html_link_check": "pending",
-        "playwright_desktop_mobile": "pending",
-        "brand_copy_linter": "pending"
+        "html_link_check": "pass",
+        "playwright_desktop_mobile": "pass",
+        "brand_copy_linter": "pass"
       },
       "error_reason": null,
-      "executed_at": null
+      "executed_at": "2026-12-21T16:07:41.830Z"
     },
     {
       "id": "UPD-0008",
@@ -241,19 +241,19 @@
       "demo_page_url": "./aether-cloud-0221/index.html",
       "workspace_url": "./demo-app/index.html?client=aether-cloud-0221",
       "request_text": "Run a Q4 2026 homepage refresh highlighting Enterprise Inference Cluster and aligning our 2027 investor calendar notice while keeping the footer lockup and on-site IR agent intact.",
-      "stage": "open",
-      "attempts": 0,
-      "duration_ms": null,
-      "cost_usd": null,
-      "summary_of_change": null,
-      "unified_diff": null,
+      "stage": "done",
+      "attempts": 1,
+      "duration_ms": 1487,
+      "cost_usd": 0,
+      "summary_of_change": "Completed Q4 2026 homepage disclosure refresh (Q4 2026 Issuer Refresh: Enterprise Inference Cluster)",
+      "unified_diff": "--- a/aether-cloud-0221/index.html\n+++ b/aether-cloud-0221/index.html\n@@ -68,5 +68,7 @@\n           <div><div class=\"section-eyebrow\">Newsroom</div><h2 style=\"margin-bottom:8px;\">Latest Company Updates</h2><p class=\"section-sub\">Browse Aether Cloud Corp. press releases, quarterly financial results, and invest\n           <div><a class=\"btn btn-primary updates-link\" href=\"news.html\">View Updates</a></div>\n-        </div></div></section></main>\n+        </div></div></section>\n+<section class=\"section\" data-update-ticket=\"UPD-0008\"><div class=\"container\"><div class=\"card\"><div class=\"card-meta\">Q4 2026 Homepage Refresh | 2026-12-17</div><h3>Q4 2026 Issuer Refresh: Enterprise Inference Cluster</\n+</main>\n   <footer class=\"site-footer\">\n     <div class=\"container\">",
       "qa": {
-        "html_link_check": "pending",
-        "playwright_desktop_mobile": "pending",
-        "brand_copy_linter": "pending"
+        "html_link_check": "pass",
+        "playwright_desktop_mobile": "pass",
+        "brand_copy_linter": "pass"
       },
       "error_reason": null,
-      "executed_at": null
+      "executed_at": "2026-12-21T16:07:43.322Z"
     },
     {
       "id": "UPD-0009",
@@ -270,19 +270,19 @@
       "demo_page_url": "./aero-grid-0641/news.html",
       "workspace_url": "./demo-app/index.html?client=aero-grid-0641",
       "request_text": "Publish our Q4 2026 Electrolyzer Efficiency Trial press release to the Newsroom dated 2026-12-18 via LSE RNS and keep the archive order newest-first.",
-      "stage": "open",
-      "attempts": 0,
-      "duration_ms": null,
-      "cost_usd": null,
-      "summary_of_change": null,
-      "unified_diff": null,
+      "stage": "done",
+      "attempts": 1,
+      "duration_ms": 1587,
+      "cost_usd": 0,
+      "summary_of_change": "Added Q4 2026 press release card to Newsroom: Aero Grid Energy Corp. Announces Q4 2026 Electrolyzer Efficiency Trial Update and 2027 Outlook",
+      "unified_diff": "--- a/aero-grid-0641/news.html\n+++ b/aero-grid-0641/news.html\n@@ -32,5 +32,6 @@\n   <main>\n         <section class=\"page-banner\"><div class=\"container\"><div class=\"breadcrumb\"><a href=\"index.html\">Home</a> / Newsroom</div><div class=\"eyebrow\">LSE RNS</div><h1>Aero Grid Energy Corp. Newsroom</h1><p>Full archive \n-        <section class=\"section\"><div class=\"container\"><div class=\"grid-3\"><article class=\"card\" data-news-year=\"2026\"><div class=\"card-meta\">2026-12-14 | LSE RNS</div><h3><a href=\"news/aero-grid-energy-corp-announces-q\n+        <section class=\"section\"><div class=\"container\"><div class=\"grid-3\">\n+<article class=\"card\" data-news-year=\"2026\" data-update-ticket=\"UPD-0009\"><div class=\"card-meta\">2026-12-18 | LSE RNS</div><h3><a href=\"news.html#upd-upd-0009\" id=\"upd-upd-0009\" style=\"color:var(--ink);\">Aero Grid Energy\n   <footer class=\"site-footer\">\n     <div class=\"container\">",
       "qa": {
-        "html_link_check": "pending",
-        "playwright_desktop_mobile": "pending",
-        "brand_copy_linter": "pending"
+        "html_link_check": "pass",
+        "playwright_desktop_mobile": "pass",
+        "brand_copy_linter": "pass"
       },
       "error_reason": null,
-      "executed_at": null
+      "executed_at": "2026-12-21T16:07:44.915Z"
     },
     {
       "id": "UPD-0010",
@@ -299,19 +299,19 @@
       "demo_page_url": "./quarry-logistics-0874/investors.html",
       "workspace_url": "./demo-app/index.html?client=quarry-logistics-0874",
       "request_text": "Swap the corporate presentation version label on the Investors page to Q4 2026 Rev. 3 and note the December 2026 slide refresh for institutional review.",
-      "stage": "open",
-      "attempts": 0,
-      "duration_ms": null,
-      "cost_usd": null,
-      "summary_of_change": null,
-      "unified_diff": null,
+      "stage": "done",
+      "attempts": 1,
+      "duration_ms": 1443,
+      "cost_usd": 0,
+      "summary_of_change": "Swapped investor deck version label on Investors page to Q4 2026 Rev. 3",
+      "unified_diff": "--- a/quarry-logistics-0874/investors.html\n+++ b/quarry-logistics-0874/investors.html\n@@ -38,5 +38,5 @@\n             <tr><td><strong>Exchange &amp; Ticker</strong></td><td>TSXV: RUAQ</td></tr><tr><td><strong>Shares Outstanding</strong></td><td>28.7 million basic</td></tr><tr><td><strong>Market Capitalization</strong></td><t\n             <tr><td><strong>Financial Statements</strong></td><td>Quarterly interim financial statements, annual report, and MD&amp;A filings</td></tr>\n-            <tr><td><strong>Investor Presentation</strong></td><td><a href=\"deck.html\">Interactive 8-slide Corporate Presentation</a></td></tr>\n+            <tr><td><strong>Investor Presentation</strong></td><td><a href=\"deck.html\" data-update-ticket=\"UPD-0010\">Interactive 8-slide Corporate Presentation (Q4 2026 Rev. 3)</a> <span style=\"font-size:0.82rem;color:va\n           </tbody></table></div>\n         </div></section></main>",
       "qa": {
-        "html_link_check": "pending",
-        "playwright_desktop_mobile": "pending",
-        "brand_copy_linter": "pending"
+        "html_link_check": "pass",
+        "playwright_desktop_mobile": "pass",
+        "brand_copy_linter": "pass"
       },
       "error_reason": null,
-      "executed_at": null
+      "executed_at": "2026-12-21T16:07:46.364Z"
     },
     {
       "id": "UPD-0011",
